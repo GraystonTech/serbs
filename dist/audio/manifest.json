@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-09T18:05:11.894651+00:00",
-  "source_sha256": "c28b85d7be173e53016b8deec1175c9d4e9940bce1f691ce2fbde040631c9411",
+  "generated_at": "2026-12-09T19:24:11.962901+00:00",
+  "source_sha256": "fe5ddb1c4a5ed34066699fd044bd4ef6157f0beed5fe24228ebafd07c4fa8c49",
   "generator": {
     "engine": "kokoro-onnx",
     "engine_version": "0.6.1",
@@ -35,10 +35,6 @@
     "Jonny": {
       "am_puck": 0.65,
       "am_fenrir": 0.35
-    },
-    "Graham": {
-      "am_fenrir": 0.65,
-      "am_michael": 0.35
     }
   },
   "synthetic_voices": true,
@@ -48,1352 +44,2614 @@
     "description",
     "character.line",
     "group chat names and messages",
-    "all three choice labels"
+    "choice labels and prerequisite hints"
   ],
   "scenes": {
-    "morning": {
-      "character": "Max",
-      "replies": {
-        "morning-plan": "/audio/reply-morning-morning-plan-60955723ce68.mp3",
-        "morning-hello": "/audio/reply-morning-morning-hello-dfc726dd189f.mp3",
-        "morning-home": "/audio/reply-morning-morning-home-a9a0ca721270.mp3"
-      },
-      "scene": "/audio/scene-morning-7be76350494b.mp3",
-      "sceneSeconds": 71.928,
-      "dialogue": "/audio/dialogue-morning-686bb4a79a64.mp3",
-      "dialogueSeconds": 7.2,
-      "choices": "/audio/choices-morning-f0ffa08f313d.mp3",
-      "choicesSeconds": 16.008
-    },
-    "breakfast": {
-      "character": "Max",
-      "replies": {
-        "breakfast-pancakes": "/audio/reply-breakfast-breakfast-pancakes-e97f9372569e.mp3",
-        "breakfast-toast": "/audio/reply-breakfast-breakfast-toast-6cc102c82eab.mp3",
-        "breakfast-cereal": "/audio/reply-breakfast-breakfast-cereal-88a89167981a.mp3"
-      },
-      "scene": "/audio/scene-breakfast-cc052f66fc53.mp3",
-      "sceneSeconds": 64.488,
-      "dialogue": "/audio/dialogue-breakfast-d173dfc10aa4.mp3",
-      "dialogueSeconds": 8.544,
-      "choices": "/audio/choices-breakfast-cfa1e847ef49.mp3",
-      "choicesSeconds": 14.904
-    },
-    "bus": {
-      "character": "Matt",
-      "replies": {
-        "bus-music": "/audio/reply-bus-bus-music-7a2fd1c931c2.mp3",
-        "bus-sport": "/audio/reply-bus-bus-sport-49a18e4ed8f5.mp3",
-        "bus-ask": "/audio/reply-bus-bus-ask-64c9acf80491.mp3"
-      },
-      "scene": "/audio/scene-bus-c0cd88f608b5.mp3",
-      "sceneSeconds": 63.96,
-      "dialogue": "/audio/dialogue-bus-145a44e9778f.mp3",
-      "dialogueSeconds": 6.768,
-      "choices": "/audio/choices-bus-38aa29717266.mp3",
-      "choicesSeconds": 14.784
-    },
     "arrival": {
-      "character": "Jonny",
+      "character": "Max",
       "replies": {
-        "arrival-help": "/audio/reply-arrival-arrival-help-7737983a25e6.mp3",
-        "arrival-map": "/audio/reply-arrival-arrival-map-9b950b9c661d.mp3",
-        "arrival-team": "/audio/reply-arrival-arrival-team-e272ca17fae8.mp3"
+        "arrival-max": "/audio/reply-arrival-arrival-max-4a3beab746dd.mp3",
+        "arrival-jonny": "/audio/reply-arrival-arrival-jonny-7917bfd0bd11.mp3",
+        "arrival-matt": "/audio/reply-arrival-arrival-matt-02d9cc93488d.mp3"
       },
-      "scene": "/audio/scene-arrival-689d484d7e6f.mp3",
-      "sceneSeconds": 62.256,
-      "dialogue": "/audio/dialogue-arrival-bfbf9d627d27.mp3",
-      "dialogueSeconds": 6.864,
-      "choices": "/audio/choices-arrival-e163f9eaba11.mp3",
-      "choicesSeconds": 15.216
+      "scene": "/audio/scene-arrival-6dbd4faa101e.mp3",
+      "sceneSeconds": 77.928,
+      "dialogue": "/audio/dialogue-arrival-725696816836.mp3",
+      "dialogueSeconds": 10.824,
+      "choices": "/audio/choices-arrival-0a60ae22fe0c.mp3",
+      "choicesSeconds": 13.2
     },
-    "class": {
+    "noticeboard": {
       "character": "Garrett",
       "replies": {
-        "class-share": "/audio/reply-class-class-share-16fad61bdc78.mp3",
-        "class-question": "/audio/reply-class-class-question-3be56eb30a5e.mp3",
-        "class-partner": "/audio/reply-class-class-partner-05126d17409b.mp3"
+        "board-photo": "/audio/reply-noticeboard-board-photo-87c76b0b56c4.mp3",
+        "board-backup": "/audio/reply-noticeboard-board-backup-9877e3783722.mp3",
+        "board-reminder": "/audio/reply-noticeboard-board-reminder-a95f53515301.mp3"
       },
-      "scene": "/audio/scene-class-b0fd8bffc765.mp3",
-      "sceneSeconds": 67.344,
-      "dialogue": "/audio/dialogue-class-839080e313d5.mp3",
-      "dialogueSeconds": 7.488,
-      "choices": "/audio/choices-class-a2ac24427967.mp3",
-      "choicesSeconds": 16.728
+      "scene": "/audio/scene-noticeboard-4dc1a3d64cde.mp3",
+      "sceneSeconds": 63.648,
+      "dialogue": "/audio/dialogue-noticeboard-32a5e49d946a.mp3",
+      "dialogueSeconds": 7.992,
+      "choices": "/audio/choices-noticeboard-5ed6282d1bd8.mp3",
+      "choicesSeconds": 14.688
     },
-    "cafeteria": {
-      "character": "Graham",
-      "replies": {
-        "lunch-new": "/audio/reply-cafeteria-lunch-new-00a770ad9717.mp3",
-        "lunch-friends": "/audio/reply-cafeteria-lunch-friends-ea0d8ff733fe.mp3",
-        "lunch-swap": "/audio/reply-cafeteria-lunch-swap-126ec8405949.mp3"
-      },
-      "scene": "/audio/scene-cafeteria-6f1e3ae4a87e.mp3",
-      "sceneSeconds": 67.536,
-      "dialogue": "/audio/dialogue-cafeteria-4f4959c1a78d.mp3",
-      "dialogueSeconds": 7.704,
-      "choices": "/audio/choices-cafeteria-77fe00561483.mp3",
-      "choicesSeconds": 16.824
-    },
-    "clubs": {
+    "crossroads": {
       "character": "Max",
       "replies": {
-        "club-sports": "/audio/reply-clubs-club-sports-e1fdbb71afb0.mp3",
-        "club-art": "/audio/reply-clubs-club-art-692d7fc2212d.mp3",
-        "club-games": "/audio/reply-clubs-club-games-bcfdab68fb80.mp3"
+        "route-lab": "/audio/reply-crossroads-route-lab-1a052ab59a27.mp3",
+        "route-field": "/audio/reply-crossroads-route-field-ac15d59044ca.mp3",
+        "route-court": "/audio/reply-crossroads-route-court-061551b7eedd.mp3"
       },
-      "scene": "/audio/scene-clubs-67228d323914.mp3",
-      "sceneSeconds": 68.952,
-      "dialogue": "/audio/dialogue-clubs-e4524be94d86.mp3",
-      "dialogueSeconds": 8.496,
-      "choices": "/audio/choices-clubs-6003b0618d1d.mp3",
-      "choicesSeconds": 14.496
+      "scene": "/audio/scene-crossroads-6b0cfda29818.mp3",
+      "sceneSeconds": 60.192,
+      "dialogue": "/audio/dialogue-crossroads-1c61b8bb0782.mp3",
+      "dialogueSeconds": 6.84,
+      "choices": "/audio/choices-crossroads-b858db79565b.mp3",
+      "choicesSeconds": 15.384
     },
-    "afterschool": {
-      "character": "Graham",
+    "lab_entry": {
+      "character": "Jonny",
       "replies": {
-        "after-try": "/audio/reply-afterschool-after-try-cf63377754ae.mp3",
-        "after-partner": "/audio/reply-afterschool-after-partner-5aba3587e7c3.mp3",
-        "after-idea": "/audio/reply-afterschool-after-idea-efc3d1f23950.mp3"
+        "lab-baseline": "/audio/reply-lab-entry-lab-baseline-e18332252c8a.mp3",
+        "lab-variable": "/audio/reply-lab-entry-lab-variable-79f9b47152bc.mp3",
+        "lab-credit": "/audio/reply-lab-entry-lab-credit-a0cee85106d2.mp3"
       },
-      "scene": "/audio/scene-afterschool-59d2332c0845.mp3",
-      "sceneSeconds": 56.496,
-      "dialogue": "/audio/dialogue-afterschool-c302edf37f67.mp3",
-      "dialogueSeconds": 6.144,
-      "choices": "/audio/choices-afterschool-34844a0c078f.mp3",
-      "choicesSeconds": 15.216
+      "scene": "/audio/scene-lab-entry-5fde23c2557e.mp3",
+      "sceneSeconds": 59.256,
+      "dialogue": "/audio/dialogue-lab-entry-0ebb88a44f40.mp3",
+      "dialogueSeconds": 8.664,
+      "choices": "/audio/choices-lab-entry-63bcdcbc07c0.mp3",
+      "choicesSeconds": 14.352
+    },
+    "lab_test": {
+      "character": "Jonny",
+      "replies": {
+        "lab-repeat": "/audio/reply-lab-test-lab-repeat-d91361883fe0.mp3",
+        "lab-limit": "/audio/reply-lab-test-lab-limit-45be4789b63f.mp3",
+        "lab-partner": "/audio/reply-lab-test-lab-partner-c34245da79df.mp3"
+      },
+      "scene": "/audio/scene-lab-test-e44bc78fb93d.mp3",
+      "sceneSeconds": 58.704,
+      "dialogue": "/audio/dialogue-lab-test-bdbf6e2f3e3b.mp3",
+      "dialogueSeconds": 7.992,
+      "choices": "/audio/choices-lab-test-583a2822818b.mp3",
+      "choicesSeconds": 14.424
+    },
+    "lab_result": {
+      "character": "Max",
+      "replies": {
+        "lab-poster": "/audio/reply-lab-result-lab-poster-8a1bea706432.mp3",
+        "lab-kit": "/audio/reply-lab-result-lab-kit-bc68297da855.mp3",
+        "lab-questions": "/audio/reply-lab-result-lab-questions-c7ec1e4da6e7.mp3"
+      },
+      "scene": "/audio/scene-lab-result-c8dc87d66ab8.mp3",
+      "sceneSeconds": 57.096,
+      "dialogue": "/audio/dialogue-lab-result-dd4667b46e21.mp3",
+      "dialogueSeconds": 7.368,
+      "choices": "/audio/choices-lab-result-fa6f446960a5.mp3",
+      "choicesSeconds": 14.232
+    },
+    "field_entry": {
+      "character": "Garrett",
+      "replies": {
+        "field-learn": "/audio/reply-field-entry-field-learn-79fe719ba259.mp3",
+        "field-include": "/audio/reply-field-entry-field-include-7217aa120df4.mp3",
+        "field-paper": "/audio/reply-field-entry-field-paper-a1a0f4521584.mp3"
+      },
+      "scene": "/audio/scene-field-entry-b3f576d30823.mp3",
+      "sceneSeconds": 60.0,
+      "dialogue": "/audio/dialogue-field-entry-b8a83e6ed349.mp3",
+      "dialogueSeconds": 10.296,
+      "choices": "/audio/choices-field-entry-417f68c3ca77.mp3",
+      "choicesSeconds": 13.776
+    },
+    "field_drive": {
+      "character": "Garrett",
+      "replies": {
+        "drive-short": "/audio/reply-field-drive-drive-short-d640757e2746.mp3",
+        "drive-compare": "/audio/reply-field-drive-drive-compare-59295f834b7f.mp3",
+        "drive-simulate": "/audio/reply-field-drive-drive-simulate-45acff66edfd.mp3"
+      },
+      "scene": "/audio/scene-field-drive-ad615df32961.mp3",
+      "sceneSeconds": 62.112,
+      "dialogue": "/audio/dialogue-field-drive-4f1f8f7f4c3a.mp3",
+      "dialogueSeconds": 8.88,
+      "choices": "/audio/choices-field-drive-4caa554c1bb5.mp3",
+      "choicesSeconds": 15.072
+    },
+    "field_result": {
+      "character": "Max",
+      "replies": {
+        "field-credit": "/audio/reply-field-result-field-credit-c38874a40fc2.mp3",
+        "field-guide": "/audio/reply-field-result-field-guide-821be6c64a07.mp3",
+        "field-checkin": "/audio/reply-field-result-field-checkin-1087b1941788.mp3"
+      },
+      "scene": "/audio/scene-field-result-9292b0cc01bb.mp3",
+      "sceneSeconds": 60.576,
+      "dialogue": "/audio/dialogue-field-result-bd9642fa02d1.mp3",
+      "dialogueSeconds": 9.072,
+      "choices": "/audio/choices-field-result-dfaaa0ef173f.mp3",
+      "choicesSeconds": 14.928
+    },
+    "court_entry": {
+      "character": "Garrett",
+      "replies": {
+        "court-data": "/audio/reply-court-entry-court-data-130b73780a2b.mp3",
+        "court-roster": "/audio/reply-court-entry-court-roster-375af5e56ab1.mp3",
+        "court-question": "/audio/reply-court-entry-court-question-8b2c8ded7a71.mp3"
+      },
+      "scene": "/audio/scene-court-entry-cdf840c19f03.mp3",
+      "sceneSeconds": 61.2,
+      "dialogue": "/audio/dialogue-court-entry-41d524d032bf.mp3",
+      "dialogueSeconds": 8.832,
+      "choices": "/audio/choices-court-entry-d2537ebc4d99.mp3",
+      "choicesSeconds": 14.304
+    },
+    "court_plan": {
+      "character": "Max",
+      "replies": {
+        "court-explain": "/audio/reply-court-plan-court-explain-bffe4c90f924.mp3",
+        "court-trials": "/audio/reply-court-plan-court-trials-7885ca41a4db.mp3",
+        "court-uncertainty": "/audio/reply-court-plan-court-uncertainty-7406a4f14073.mp3"
+      },
+      "scene": "/audio/scene-court-plan-604766f4add5.mp3",
+      "sceneSeconds": 63.744,
+      "dialogue": "/audio/dialogue-court-plan-3f592cc843b2.mp3",
+      "dialogueSeconds": 9.96,
+      "choices": "/audio/choices-court-plan-a0e982b69ce9.mp3",
+      "choicesSeconds": 15.96
+    },
+    "court_result": {
+      "character": "Max",
+      "replies": {
+        "court-record": "/audio/reply-court-result-court-record-75a4b91cc2c3.mp3",
+        "court-card": "/audio/reply-court-result-court-card-50a4f199a73e.mp3",
+        "court-invite": "/audio/reply-court-result-court-invite-91804f4e78c1.mp3"
+      },
+      "scene": "/audio/scene-court-result-dac140670455.mp3",
+      "sceneSeconds": 63.288,
+      "dialogue": "/audio/dialogue-court-result-0b423ea3de15.mp3",
+      "dialogueSeconds": 9.408,
+      "choices": "/audio/choices-court-result-744122212291.mp3",
+      "choicesSeconds": 14.136
     },
     "diner": {
-      "character": "Matt",
-      "replies": {
-        "order-grilled": "/audio/reply-diner-order-grilled-3660742fa179.mp3",
-        "order-veggie": "/audio/reply-diner-order-veggie-f77b9405fd6b.mp3",
-        "order-pancakes": "/audio/reply-diner-order-pancakes-6c3a1dc48db4.mp3"
-      },
-      "scene": "/audio/scene-diner-58fc79ddbcaf.mp3",
-      "sceneSeconds": 62.808,
-      "dialogue": "/audio/dialogue-diner-f23080cc1f94.mp3",
-      "dialogueSeconds": 5.808,
-      "choices": "/audio/choices-diner-45c32c26d447.mp3",
-      "choicesSeconds": 16.44
-    },
-    "stadium": {
-      "character": "Garrett",
-      "replies": {
-        "stadium-cheer": "/audio/reply-stadium-stadium-cheer-5e20bbb0e6d9.mp3",
-        "stadium-music": "/audio/reply-stadium-stadium-music-11f0cc59dafa.mp3",
-        "stadium-photo": "/audio/reply-stadium-stadium-photo-6b06fc5dfcca.mp3"
-      },
-      "scene": "/audio/scene-stadium-7c4dde3bb699.mp3",
-      "sceneSeconds": 67.152,
-      "dialogue": "/audio/dialogue-stadium-28d7f04f1b28.mp3",
-      "dialogueSeconds": 8.088,
-      "choices": "/audio/choices-stadium-5c9514946bfa.mp3",
-      "choicesSeconds": 16.512
-    },
-    "holidays": {
-      "character": "Jonny",
-      "replies": {
-        "holiday-ask": "/audio/reply-holidays-holiday-ask-922668df3341.mp3",
-        "holiday-share": "/audio/reply-holidays-holiday-share-33295ec8f499.mp3",
-        "holiday-help": "/audio/reply-holidays-holiday-help-7f678cffbd65.mp3"
-      },
-      "scene": "/audio/scene-holidays-59f34ac7efc9.mp3",
-      "sceneSeconds": 71.16,
-      "dialogue": "/audio/dialogue-holidays-b6a13dacdf72.mp3",
-      "dialogueSeconds": 7.776,
-      "choices": "/audio/choices-holidays-47de43ec9b34.mp3",
-      "choicesSeconds": 17.424
-    },
-    "reflection": {
       "character": "Max",
       "replies": {
-        "reflect-bold": "/audio/reply-reflection-reflect-bold-3b5d5cb3732e.mp3",
-        "reflect-connect": "/audio/reply-reflection-reflect-connect-7fddf85b98d2.mp3",
-        "reflect-curious": "/audio/reply-reflection-reflect-curious-f2b2caeb6d30.mp3"
+        "diner-simple": "/audio/reply-diner-diner-simple-b6017f625e57.mp3",
+        "diner-feast": "/audio/reply-diner-diner-feast-ba56ed728917.mp3",
+        "diner-beans": "/audio/reply-diner-diner-beans-1461266e81d7.mp3"
       },
-      "scene": "/audio/scene-reflection-e9b19eb9b540.mp3",
-      "sceneSeconds": 77.256,
-      "dialogue": "/audio/dialogue-reflection-db4c9b2c77ae.mp3",
-      "dialogueSeconds": 7.368,
-      "choices": "/audio/choices-reflection-ed4545199738.mp3",
-      "choicesSeconds": 16.8
+      "scene": "/audio/scene-diner-f2ece9ba7cf5.mp3",
+      "sceneSeconds": 73.2,
+      "dialogue": "/audio/dialogue-diner-aa515b2cd5be.mp3",
+      "dialogueSeconds": 9.984,
+      "choices": "/audio/choices-diner-654811318c1c.mp3",
+      "choicesSeconds": 17.472
     },
-    "club-sport": {
+    "beans": {
       "character": "Garrett",
       "replies": {
-        "after-try": "/audio/reply-club-sport-after-try-ee381f979f99.mp3",
-        "after-partner": "/audio/reply-club-sport-after-partner-63c943bd7105.mp3",
-        "after-idea": "/audio/reply-club-sport-after-idea-f30f26c2a107.mp3"
+        "beans-check": "/audio/reply-beans-beans-check-a99f25158f24.mp3",
+        "beans-team": "/audio/reply-beans-beans-team-a0c50916286a.mp3",
+        "beans-ask": "/audio/reply-beans-beans-ask-c41af7630c19.mp3"
       },
-      "scene": "/audio/scene-club-sport-6111113f0d01.mp3",
-      "sceneSeconds": 63.528,
-      "dialogue": "/audio/dialogue-club-sport-f2382f0060a8.mp3",
-      "dialogueSeconds": 6.672,
-      "choices": "/audio/choices-club-sport-09fdcf93e5eb.mp3",
-      "choicesSeconds": 15.168
+      "scene": "/audio/scene-beans-da195b3ef225.mp3",
+      "sceneSeconds": 65.52,
+      "dialogue": "/audio/dialogue-beans-4b5c99263eb3.mp3",
+      "dialogueSeconds": 10.416,
+      "choices": "/audio/choices-beans-ee52f811a6cc.mp3",
+      "choicesSeconds": 15.288
     },
-    "club-art": {
-      "character": "Graham",
+    "pouch": {
+      "character": "Max",
       "replies": {
-        "after-try": "/audio/reply-club-art-after-try-0aa4624c9c01.mp3",
-        "after-partner": "/audio/reply-club-art-after-partner-aa7d65f440f8.mp3",
-        "after-idea": "/audio/reply-club-art-after-idea-fa05d2a0db0e.mp3"
+        "pouch-investigate": "/audio/reply-pouch-pouch-investigate-6bddd1ee3114.mp3",
+        "pouch-dog": "/audio/reply-pouch-pouch-dog-090c9c5f06e5.mp3",
+        "pouch-backstage": "/audio/reply-pouch-pouch-backstage-2a8ca3cbda45.mp3"
       },
-      "scene": "/audio/scene-club-art-aff124b5065b.mp3",
-      "sceneSeconds": 65.328,
-      "dialogue": "/audio/dialogue-club-art-e660a1828d46.mp3",
-      "dialogueSeconds": 7.704,
-      "choices": "/audio/choices-club-art-e09a8c88c85e.mp3",
-      "choicesSeconds": 17.808
+      "scene": "/audio/scene-pouch-05a0c8ed227e.mp3",
+      "sceneSeconds": 65.568,
+      "dialogue": "/audio/dialogue-pouch-1457e3574b76.mp3",
+      "dialogueSeconds": 9.432,
+      "choices": "/audio/choices-pouch-6b718617c040.mp3",
+      "choicesSeconds": 14.136
     },
-    "club-games": {
+    "paper_trail": {
       "character": "Jonny",
       "replies": {
-        "after-try": "/audio/reply-club-games-after-try-1f7d1a45857e.mp3",
-        "after-partner": "/audio/reply-club-games-after-partner-c5ec96aa03db.mp3",
-        "after-idea": "/audio/reply-club-games-after-idea-89cf3590ada5.mp3"
+        "trail-master": "/audio/reply-paper-trail-trail-master-62b96e5de7fa.mp3",
+        "trail-differences": "/audio/reply-paper-trail-trail-differences-ef973a312b11.mp3",
+        "trail-running": "/audio/reply-paper-trail-trail-running-4c9592abf247.mp3"
       },
-      "scene": "/audio/scene-club-games-6c77fde2abfe.mp3",
-      "sceneSeconds": 66.048,
-      "dialogue": "/audio/dialogue-club-games-80608c166c2c.mp3",
-      "dialogueSeconds": 6.792,
-      "choices": "/audio/choices-club-games-2d4e34db3e48.mp3",
+      "scene": "/audio/scene-paper-trail-6fa384fac931.mp3",
+      "sceneSeconds": 62.232,
+      "dialogue": "/audio/dialogue-paper-trail-8caed66c5ffc.mp3",
+      "dialogueSeconds": 9.648,
+      "choices": "/audio/choices-paper-trail-0254df4c87f0.mp3",
+      "choicesSeconds": 14.208
+    },
+    "timestamp": {
+      "character": "Garrett",
+      "replies": {
+        "time-log": "/audio/reply-timestamp-time-log-92e9c982bb56.mp3",
+        "time-gap": "/audio/reply-timestamp-time-gap-dcc2d0f4664f.mp3",
+        "time-speak": "/audio/reply-timestamp-time-speak-33bee4e92d85.mp3"
+      },
+      "scene": "/audio/scene-timestamp-35cdff44483c.mp3",
+      "sceneSeconds": 63.384,
+      "dialogue": "/audio/dialogue-timestamp-9cec6f067fb0.mp3",
+      "dialogueSeconds": 9.144,
+      "choices": "/audio/choices-timestamp-55a368bdef61.mp3",
+      "choicesSeconds": 13.752
+    },
+    "witness": {
+      "character": "Max",
+      "replies": {
+        "witness-verify": "/audio/reply-witness-witness-verify-62d82230834d.mp3",
+        "witness-max": "/audio/reply-witness-witness-max-30765c21af3b.mp3",
+        "witness-update": "/audio/reply-witness-witness-update-233257b9cd14.mp3"
+      },
+      "scene": "/audio/scene-witness-6ddfc4060785.mp3",
+      "sceneSeconds": 63.888,
+      "dialogue": "/audio/dialogue-witness-56ad12e0f908.mp3",
+      "dialogueSeconds": 8.952,
+      "choices": "/audio/choices-witness-0f0b90d66c45.mp3",
+      "choicesSeconds": 17.088
+    },
+    "dog_corner": {
+      "character": "Matt",
+      "replies": {
+        "dog-boundary": "/audio/reply-dog-corner-dog-boundary-7e665e6664fe.mp3",
+        "dog-private": "/audio/reply-dog-corner-dog-private-61f7d806b696.mp3",
+        "dog-logistics": "/audio/reply-dog-corner-dog-logistics-bc95b478f345.mp3"
+      },
+      "scene": "/audio/scene-dog-corner-82889fa34d8a.mp3",
+      "sceneSeconds": 60.288,
+      "dialogue": "/audio/dialogue-dog-corner-4d80e5a1b991.mp3",
+      "dialogueSeconds": 8.52,
+      "choices": "/audio/choices-dog-corner-d4b1efb95660.mp3",
+      "choicesSeconds": 14.616
+    },
+    "weights_room": {
+      "character": "Garrett",
+      "replies": {
+        "weights-sequence": "/audio/reply-weights-room-weights-sequence-4ba188dc0f6b.mp3",
+        "weights-math": "/audio/reply-weights-room-weights-math-7a972afd7068.mp3",
+        "weights-observe": "/audio/reply-weights-room-weights-observe-39ef1b3ee56f.mp3"
+      },
+      "scene": "/audio/scene-weights-room-dc837967fa74.mp3",
+      "sceneSeconds": 66.528,
+      "dialogue": "/audio/dialogue-weights-room-1757ed0511f8.mp3",
+      "dialogueSeconds": 11.76,
+      "choices": "/audio/choices-weights-room-ef8f56d4a123.mp3",
+      "choicesSeconds": 15.12
+    },
+    "plate_check": {
+      "character": "Jonny",
+      "replies": {
+        "plate-clip": "/audio/reply-plate-check-plate-clip-6d287754cbbe.mp3",
+        "plate-plan": "/audio/reply-plate-check-plate-plan-9b08fa9a3cdc.mp3",
+        "plate-include": "/audio/reply-plate-check-plate-include-e598f678dbb8.mp3"
+      },
+      "scene": "/audio/scene-plate-check-dbdeda9e9eed.mp3",
+      "sceneSeconds": 65.424,
+      "dialogue": "/audio/dialogue-plate-check-ed06bb3fc4b9.mp3",
+      "dialogueSeconds": 9.912,
+      "choices": "/audio/choices-plate-check-9e09097bf602.mp3",
+      "choicesSeconds": 16.128
+    },
+    "backstage": {
+      "character": "Max",
+      "replies": {
+        "backstage-master": "/audio/reply-backstage-backstage-master-90a707d2eb4f.mp3",
+        "backstage-signs": "/audio/reply-backstage-backstage-signs-3db49b69e590.mp3",
+        "backstage-credits": "/audio/reply-backstage-backstage-credits-0070b75179c8.mp3"
+      },
+      "scene": "/audio/scene-backstage-3de240c1072d.mp3",
+      "sceneSeconds": 63.096,
+      "dialogue": "/audio/dialogue-backstage-0298b1d38436.mp3",
+      "dialogueSeconds": 9.6,
+      "choices": "/audio/choices-backstage-3627ed8461b2.mp3",
+      "choicesSeconds": 15.312
+    },
+    "roster_repair": {
+      "character": "Garrett",
+      "replies": {
+        "roster-print": "/audio/reply-roster-repair-roster-print-04c02c319501.mp3",
+        "roster-handwrite": "/audio/reply-roster-repair-roster-handwrite-93b71965f83d.mp3",
+        "roster-announce": "/audio/reply-roster-repair-roster-announce-8a18de36bf78.mp3"
+      },
+      "scene": "/audio/scene-roster-repair-ff0ba39b2822.mp3",
+      "sceneSeconds": 62.496,
+      "dialogue": "/audio/dialogue-roster-repair-0f3b59739443.mp3",
+      "dialogueSeconds": 9.528,
+      "choices": "/audio/choices-roster-repair-0ea0b7e9c8c2.mp3",
+      "choicesSeconds": 14.64
+    },
+    "tech_fix": {
+      "character": "Jonny",
+      "replies": {
+        "tech-cable": "/audio/reply-tech-fix-tech-cable-741894f2d892.mp3",
+        "tech-paper": "/audio/reply-tech-fix-tech-paper-69a12aac4635.mp3",
+        "tech-mascot": "/audio/reply-tech-fix-tech-mascot-afc815c5800a.mp3"
+      },
+      "scene": "/audio/scene-tech-fix-c248637c2d03.mp3",
+      "sceneSeconds": 67.392,
+      "dialogue": "/audio/dialogue-tech-fix-fc96405283ee.mp3",
+      "dialogueSeconds": 11.352,
+      "choices": "/audio/choices-tech-fix-72825bb69328.mp3",
+      "choicesSeconds": 16.464
+    },
+    "regroup": {
+      "character": "Max",
+      "replies": {
+        "regroup-evidence": "/audio/reply-regroup-regroup-evidence-b90d231cfbbb.mp3",
+        "regroup-jobs": "/audio/reply-regroup-regroup-jobs-830ae6c94783.mp3",
+        "regroup-ask": "/audio/reply-regroup-regroup-ask-20a8bb13b050.mp3"
+      },
+      "scene": "/audio/scene-regroup-c86e0248cd3e.mp3",
+      "sceneSeconds": 86.328,
+      "dialogue": "/audio/dialogue-regroup-e85cd3404d21.mp3",
+      "dialogueSeconds": 9.264,
+      "choices": "/audio/choices-regroup-0a1b5ecb2b64.mp3",
+      "choicesSeconds": 15.936
+    },
+    "showtime": {
+      "character": "Matt",
+      "replies": {
+        "show-private": "/audio/reply-showtime-show-private-539f21aea482.mp3",
+        "show-repair": "/audio/reply-showtime-show-repair-8b1883f488d9.mp3",
+        "show-source": "/audio/reply-showtime-show-source-fa5d9e4bcada.mp3"
+      },
+      "scene": "/audio/scene-showtime-d7cc16a9dcae.mp3",
+      "sceneSeconds": 64.056,
+      "dialogue": "/audio/dialogue-showtime-355647125787.mp3",
+      "dialogueSeconds": 9.864,
+      "choices": "/audio/choices-showtime-9b1c26b10777.mp3",
+      "choicesSeconds": 15.864
+    },
+    "confront_matt": {
+      "character": "Matt",
+      "replies": {
+        "matt-correct": "/audio/reply-confront-matt-matt-correct-323f9ffef2ac.mp3",
+        "matt-role": "/audio/reply-confront-matt-matt-role-7dcbbc6341a6.mp3",
+        "matt-report": "/audio/reply-confront-matt-matt-report-a0371fc70a60.mp3"
+      },
+      "scene": "/audio/scene-confront-matt-8b64367bdd59.mp3",
+      "sceneSeconds": 64.56,
+      "dialogue": "/audio/dialogue-confront-matt-1fc04c9616f1.mp3",
+      "dialogueSeconds": 9.168,
+      "choices": "/audio/choices-confront-matt-24b8ff3f7f99.mp3",
+      "choicesSeconds": 17.664
+    },
+    "restore_roster": {
+      "character": "Max",
+      "replies": {
+        "restore-program": "/audio/reply-restore-roster-restore-program-8c40845d1daa.mp3",
+        "restore-combine": "/audio/reply-restore-roster-restore-combine-a4e365109eb7.mp3",
+        "restore-mascot": "/audio/reply-restore-roster-restore-mascot-8a98a10c8145.mp3"
+      },
+      "scene": "/audio/scene-restore-roster-9029c395d967.mp3",
+      "sceneSeconds": 66.0,
+      "dialogue": "/audio/dialogue-restore-roster-9288f4390bca.mp3",
+      "dialogueSeconds": 9.0,
+      "choices": "/audio/choices-restore-roster-2a8c4bd64a8d.mp3",
       "choicesSeconds": 18.12
+    },
+    "verify_document": {
+      "character": "Max",
+      "replies": {
+        "verify-file": "/audio/reply-verify-document-verify-file-f2a77d36528f.mp3",
+        "verify-times": "/audio/reply-verify-document-verify-times-7b8ebd1dd81c.mp3",
+        "verify-open": "/audio/reply-verify-document-verify-open-e8428499eee4.mp3"
+      },
+      "scene": "/audio/scene-verify-document-a7e42e007089.mp3",
+      "sceneSeconds": 66.192,
+      "dialogue": "/audio/dialogue-verify-document-0c48c0697597.mp3",
+      "dialogueSeconds": 10.92,
+      "choices": "/audio/choices-verify-document-3a13cc6fda72.mp3",
+      "choicesSeconds": 16.464
+    },
+    "stage": {
+      "character": "Max",
+      "replies": {
+        "stage-truth": "/audio/reply-stage-stage-truth-4ef6c51115d7.mp3",
+        "stage-repair": "/audio/reply-stage-stage-repair-cf6aa67e8cc1.mp3",
+        "stage-engineers": "/audio/reply-stage-stage-engineers-ef59f5c50a5f.mp3",
+        "stage-mascot": "/audio/reply-stage-stage-mascot-448711c0ad8b.mp3",
+        "stage-team": "/audio/reply-stage-stage-team-c4d437a5c5f5.mp3",
+        "stage-open": "/audio/reply-stage-stage-open-28a253a46c0f.mp3"
+      },
+      "scene": "/audio/scene-stage-859520ab712d.mp3",
+      "sceneSeconds": 107.76,
+      "dialogue": "/audio/dialogue-stage-7ac91eb7f19a.mp3",
+      "dialogueSeconds": 9.0,
+      "choices": "/audio/choices-stage-236465fde1e0.mp3",
+      "choicesSeconds": 58.344
+    },
+    "ending_truth": {
+      "character": "Max",
+      "replies": {},
+      "scene": "/audio/scene-ending-truth-f1025ed42fed.mp3",
+      "sceneSeconds": 58.176,
+      "dialogue": "/audio/dialogue-ending-truth-3001fe4962af.mp3",
+      "dialogueSeconds": 10.056,
+      "choices": "/audio/choices-ending-truth-a71edcaa7e8d.mp3",
+      "choicesSeconds": 5.712
+    },
+    "ending_second_chance": {
+      "character": "Garrett",
+      "replies": {},
+      "scene": "/audio/scene-ending-second-chance-4a1088913893.mp3",
+      "sceneSeconds": 70.608,
+      "dialogue": "/audio/dialogue-ending-second-chance-279ed9da98e9.mp3",
+      "dialogueSeconds": 9.624,
+      "choices": "/audio/choices-ending-second-chance-a71edcaa7e8d.mp3",
+      "choicesSeconds": 5.712
+    },
+    "ending_engineers": {
+      "character": "Jonny",
+      "replies": {},
+      "scene": "/audio/scene-ending-engineers-6c49e9a5097a.mp3",
+      "sceneSeconds": 58.944,
+      "dialogue": "/audio/dialogue-ending-engineers-ab21d562336c.mp3",
+      "dialogueSeconds": 10.656,
+      "choices": "/audio/choices-ending-engineers-a71edcaa7e8d.mp3",
+      "choicesSeconds": 5.712
+    },
+    "ending_mascot": {
+      "character": "Jonny",
+      "replies": {},
+      "scene": "/audio/scene-ending-mascot-f74eca45ab6d.mp3",
+      "sceneSeconds": 56.16,
+      "dialogue": "/audio/dialogue-ending-mascot-7858cd347dc2.mp3",
+      "dialogueSeconds": 10.392,
+      "choices": "/audio/choices-ending-mascot-a71edcaa7e8d.mp3",
+      "choicesSeconds": 5.712
+    },
+    "ending_team": {
+      "character": "Max",
+      "replies": {},
+      "scene": "/audio/scene-ending-team-000b07dec4ce.mp3",
+      "sceneSeconds": 58.176,
+      "dialogue": "/audio/dialogue-ending-team-e22e343c3f46.mp3",
+      "dialogueSeconds": 10.368,
+      "choices": "/audio/choices-ending-team-a71edcaa7e8d.mp3",
+      "choicesSeconds": 5.712
+    },
+    "ending_open_case": {
+      "character": "Max",
+      "replies": {},
+      "scene": "/audio/scene-ending-open-case-aceda22e0eb3.mp3",
+      "sceneSeconds": 54.6,
+      "dialogue": "/audio/dialogue-ending-open-case-0b0c55257edc.mp3",
+      "dialogueSeconds": 10.416,
+      "choices": "/audio/choices-ending-open-case-a71edcaa7e8d.mp3",
+      "choicesSeconds": 5.712
     }
   },
   "words": {
-    "you're cool with that?": "/audio/word-you-re-cool-with-that-c1e1f11f0b7c.mp3",
-    "count me in": "/audio/word-count-me-in-9a47cfcbc959.mp3",
-    "what's the plan?": "/audio/word-what-s-the-plan-71c8e915d6b8.mp3",
-    "i've got it": "/audio/word-i-ve-got-it-36374552efe1.mp3",
-    "running late": "/audio/word-running-late-781642fdc423.mp3",
-    "give me a second": "/audio/word-give-me-a-second-6cd20ed153e0.mp3",
-    "i didn't catch that": "/audio/word-i-didn-t-catch-that-e7c6844cbe16.mp3",
-    "are you joking?": "/audio/word-are-you-joking-86c8d535b185.mp3",
-    "no worries": "/audio/word-no-worries-3575949d7535.mp3",
-    "i'm not comfortable with that": "/audio/word-i-m-not-comfortable-with-that-d4a2775da37f.mp3",
-    "could we use something else?": "/audio/word-could-we-use-something-else-a1d4c0b9cee9.mp3",
-    "my bad": "/audio/word-my-bad-527ac21d9ab7.mp3",
-    "i'm stuck on...": "/audio/word-i-m-stuck-on-e80c0851640b.mp3",
-    "catch up": "/audio/word-catch-up-30783cb39ec3.mp3",
-    "due": "/audio/word-due-1b8d58912281.mp3",
-    "to be fair...": "/audio/word-to-be-fair-e821a0197a68.mp3",
-    "that's not what i meant": "/audio/word-that-s-not-what-i-meant-7e9563a1b8c6.mp3",
-    "fair point": "/audio/word-fair-point-ee16774b41b7.mp3",
-    "i'm in": "/audio/word-i-m-in-2e4b8e46ccb3.mp3",
-    "what if we...?": "/audio/word-what-if-we-309e979244c9.mp3",
-    "good enough for now": "/audio/word-good-enough-for-now-058b3d80fa32.mp3",
-    "rough cut": "/audio/word-rough-cut-68871019b815.mp3",
-    "separate checks, please": "/audio/word-separate-checks-please-5282160c8a2d.mp3",
-    "split the bill": "/audio/word-split-the-bill-4bc90d67cdfd.mp3",
-    "i'm on a budget": "/audio/word-i-m-on-a-budget-9a5728a009fe.mp3",
-    "i'm here for...": "/audio/word-i-m-here-for-cf8240653bdf.mp3",
-    "touchdown": "/audio/word-touchdown-0ebd48d80bbe.mp3",
-    "hang out": "/audio/word-hang-out-3c428e880a5c.mp3",
-    "give someone credit": "/audio/word-give-someone-credit-1124db1113fc.mp3",
-    "on my way": "/audio/word-on-my-way-6f0aaaa7401d.mp3",
-    "keep me posted": "/audio/word-keep-me-posted-9f5082260f6d.mp3"
+    "show me around": "/audio/word-show-me-around-8cb05aa0ca1a.mp3",
+    "can we check that?": "/audio/word-can-we-check-that-ca206a5ba416.mp3",
+    "count me in": "/audio/word-count-me-in-3785ffedc951.mp3",
+    "what are we comparing?": "/audio/word-what-are-we-comparing-859a18df6b86.mp3",
+    "inconclusive": "/audio/word-inconclusive-7269b0e22d0b.mp3",
+    "give someone credit": "/audio/word-give-someone-credit-b275c32c483b.mp3",
+    "walk me through it": "/audio/word-walk-me-through-it-87230a444034.mp3",
+    "what's the tradeoff?": "/audio/word-what-s-the-tradeoff-ba0313bb1d76.mp3",
+    "is everyone included?": "/audio/word-is-everyone-included-cc2a7b5ffeab.mp3",
+    "what's the point of it?": "/audio/word-what-s-the-point-of-it-7978a555455d.mp3",
+    "on average": "/audio/word-on-average-b2905b7cebc4.mp3",
+    "could you include...?": "/audio/word-could-you-include-4669c0632c17.mp3",
+    "before we order...": "/audio/word-before-we-order-5250c2a987ac.mp3",
+    "does that add up?": "/audio/word-does-that-add-up-a66259b89e94.mp3",
+    "that doesn't prove why": "/audio/word-that-doesn-t-prove-why-069d4ee91b82.mp3",
+    "as far as we know": "/audio/word-as-far-as-we-know-e42950586b3b.mp3",
+    "what happened first?": "/audio/word-what-happened-first-d212f096003d.mp3",
+    "i can confirm that": "/audio/word-i-can-confirm-that-6ec4ed14fb1c.mp3",
+    "don't take it out on me": "/audio/word-don-t-take-it-out-on-me-c10cf188e393.mp3",
+    "can you check this setup?": "/audio/word-can-you-check-this-setup-d7e634189f1a.mp3",
+    "both sides": "/audio/word-both-sides-54fc49f4d3d8.mp3",
+    "what needs doing first?": "/audio/word-what-needs-doing-first-856b1e16a1b3.mp3",
+    "give them credit": "/audio/word-give-them-credit-4e47fbf56c82.mp3",
+    "we can work with that": "/audio/word-we-can-work-with-that-82821cd910f7.mp3",
+    "here's where we are": "/audio/word-here-s-where-we-are-3e08664a172c.mp3",
+    "can we talk for a minute?": "/audio/word-can-we-talk-for-a-minute-4f941c5b4059.mp3",
+    "own up to it": "/audio/word-own-up-to-it-95d22c928a74.mp3",
+    "put me down for that": "/audio/word-put-me-down-for-that-e0cc789161da.mp3",
+    "the evidence supports...": "/audio/word-the-evidence-supports-2b9eda98aa4a.mp3",
+    "you've got the floor": "/audio/word-you-ve-got-the-floor-ef7b47b9b891.mp3"
   },
   "clips": [
     {
-      "key": "morning",
-      "kind": "scene",
-      "url": "/audio/scene-morning-7be76350494b.mp3",
-      "seconds": 71.928,
-      "bytes": 863468,
-      "text_sha256": "3ec7bec65358476955a5c931db2853ba970266a1ed7cc8be3a68c7eef49aae11",
-      "fingerprint": "7be76350494b329eb4ff6b5c11a338e3a02453676738af7a835d31c5c03eb00e"
-    },
-    {
-      "key": "morning",
-      "kind": "dialogue",
-      "url": "/audio/dialogue-morning-686bb4a79a64.mp3",
-      "seconds": 7.2,
-      "bytes": 86732,
-      "text_sha256": "848e6a23263ecf361443243b63cef4d3a97da36f022ae30f3f1bf974647c08d3",
-      "fingerprint": "686bb4a79a64a84eda1aff575aebf7b4f7de19f3b41ca9723edd0a50b1adbe55"
-    },
-    {
-      "key": "morning",
-      "kind": "choices",
-      "url": "/audio/choices-morning-f0ffa08f313d.mp3",
-      "seconds": 16.008,
-      "bytes": 192428,
-      "text_sha256": "6266fc0ac704be6450626c9aeca7c165246929543f2ac04c3ddff34d8d77e832",
-      "fingerprint": "f0ffa08f313d8e6b84ba3671fea045ba906bb5d3d041d3e97b9a00a716fa92c8"
-    },
-    {
-      "key": "morning",
-      "kind": "reply",
-      "url": "/audio/reply-morning-morning-plan-60955723ce68.mp3",
-      "seconds": 10.128,
-      "bytes": 121868,
-      "text_sha256": "235913c92a587394200664f3a4d13a7f93ffefe8b084c018fcccf1472d96ac03",
-      "fingerprint": "60955723ce68dd948d8e2c6e92f3c8356ade2b1d5eb078d7d08a7e6a8d2210ea"
-    },
-    {
-      "key": "morning",
-      "kind": "reply",
-      "url": "/audio/reply-morning-morning-hello-dfc726dd189f.mp3",
-      "seconds": 7.632,
-      "bytes": 91916,
-      "text_sha256": "519cc6a5e7e2743e7c762a2347e373aa1d47fcebea77fda09f035d2635584f8e",
-      "fingerprint": "dfc726dd189fa0c162b262c20a374b4d1908ffe26917377bea271e6651f7a47d"
-    },
-    {
-      "key": "morning",
-      "kind": "reply",
-      "url": "/audio/reply-morning-morning-home-a9a0ca721270.mp3",
-      "seconds": 9.936,
-      "bytes": 119564,
-      "text_sha256": "aed7370683ab72b3a093665ec05bdc73d42213ce6c1ba3d562d80021d56ab09e",
-      "fingerprint": "a9a0ca721270a36265fb27c910e125872b7c8c5e1bff1e63cb7105f551e7da59"
-    },
-    {
-      "key": "breakfast",
-      "kind": "scene",
-      "url": "/audio/scene-breakfast-cc052f66fc53.mp3",
-      "seconds": 64.488,
-      "bytes": 774188,
-      "text_sha256": "500fb3c8c6caaea24d900d5c864d8ec09c30d63af9696a2651da5d00e30a64ea",
-      "fingerprint": "cc052f66fc53c97980f7189fc2d391687192861fb16f41baed31376d0a273e26"
-    },
-    {
-      "key": "breakfast",
-      "kind": "dialogue",
-      "url": "/audio/dialogue-breakfast-d173dfc10aa4.mp3",
-      "seconds": 8.544,
-      "bytes": 102860,
-      "text_sha256": "5ee27f900c849186c76270ff387b400a5503fdd3a04aa809776b4d9b0c94e7fc",
-      "fingerprint": "d173dfc10aa42fe8dce4586fb7a1ee083bd12441f9d295f79b93378f6bb15318"
-    },
-    {
-      "key": "breakfast",
-      "kind": "choices",
-      "url": "/audio/choices-breakfast-cfa1e847ef49.mp3",
-      "seconds": 14.904,
-      "bytes": 179180,
-      "text_sha256": "7a492ba5d032975d77690205387efcedab7534cdb83556a5404b431153b54e51",
-      "fingerprint": "cfa1e847ef4953f241660a9bd6852e3da61c6d923aba4725c6eeda99c91b87c4"
-    },
-    {
-      "key": "breakfast",
-      "kind": "reply",
-      "url": "/audio/reply-breakfast-breakfast-pancakes-e97f9372569e.mp3",
-      "seconds": 10.368,
-      "bytes": 124748,
-      "text_sha256": "40730a440dab38ce26d61b9a8fbaa5e274f95818f7d8da89c4d3f7894c444ea5",
-      "fingerprint": "e97f9372569e1b94a37d7136907a8a216997bbd64745938d88970f3931f83f61"
-    },
-    {
-      "key": "breakfast",
-      "kind": "reply",
-      "url": "/audio/reply-breakfast-breakfast-toast-6cc102c82eab.mp3",
-      "seconds": 10.56,
-      "bytes": 127052,
-      "text_sha256": "9a8c913ef9e037bf08f9db3b1f7f6e715b21d7f8f224cf652ca7d59e0b062c92",
-      "fingerprint": "6cc102c82eabec1dc3e3215c07c060c9f1b2183874e31bd83c580e376c5991ab"
-    },
-    {
-      "key": "breakfast",
-      "kind": "reply",
-      "url": "/audio/reply-breakfast-breakfast-cereal-88a89167981a.mp3",
-      "seconds": 11.376,
-      "bytes": 136844,
-      "text_sha256": "869bef8cf383932209c6aa434bca8db13ac6f35e1f4c7b2796173c3166f3baad",
-      "fingerprint": "88a89167981a4cdd4128a402ee8ef6f18cc606a5f7374b8db5f1c757f66a4d77"
-    },
-    {
-      "key": "bus",
-      "kind": "scene",
-      "url": "/audio/scene-bus-c0cd88f608b5.mp3",
-      "seconds": 63.96,
-      "bytes": 767852,
-      "text_sha256": "1943d6e2f01410bb536b24b312a164156592460d7200aa0839859c35184e3248",
-      "fingerprint": "c0cd88f608b51984c4318a7cdd29eba80f7be67144fefa61f0e42abc43f62ebb"
-    },
-    {
-      "key": "bus",
-      "kind": "dialogue",
-      "url": "/audio/dialogue-bus-145a44e9778f.mp3",
-      "seconds": 6.768,
-      "bytes": 81548,
-      "text_sha256": "92e26e85f4af5e95896850617a3162c3cef5d26a01494a74c49ce946fa0eb5ff",
-      "fingerprint": "145a44e9778f0deccbd727c8c7753acbed052d64198c47b437218373c6dc106d"
-    },
-    {
-      "key": "bus",
-      "kind": "choices",
-      "url": "/audio/choices-bus-38aa29717266.mp3",
-      "seconds": 14.784,
-      "bytes": 177740,
-      "text_sha256": "6217c4c1c23256293fa360c85115b021ced461a39f8589e5d2dcd8ddc22df0d2",
-      "fingerprint": "38aa2971726664af4fb054c03aeff9773c96e753cb0d8d1fa030bb327a165061"
-    },
-    {
-      "key": "bus",
-      "kind": "reply",
-      "url": "/audio/reply-bus-bus-music-7a2fd1c931c2.mp3",
-      "seconds": 9.744,
-      "bytes": 117260,
-      "text_sha256": "89dc78090b2e318abc32d777b39ea8b55cc077f5b7b97fe00c8ff14ea475f6a8",
-      "fingerprint": "7a2fd1c931c2fa023801ce2864ef2f9bfc89b6c15e275909c9e5884371256b39"
-    },
-    {
-      "key": "bus",
-      "kind": "reply",
-      "url": "/audio/reply-bus-bus-sport-49a18e4ed8f5.mp3",
-      "seconds": 9.984,
-      "bytes": 120140,
-      "text_sha256": "7be03ef5692e300ac42e9aebd51b3eea366897f0f190e9f3fa9f9d8c45f8ea40",
-      "fingerprint": "49a18e4ed8f51e8c0c8597857b7e18e06e273ef64ece7d6258aaeacd27e55d21"
-    },
-    {
-      "key": "bus",
-      "kind": "reply",
-      "url": "/audio/reply-bus-bus-ask-64c9acf80491.mp3",
-      "seconds": 7.584,
-      "bytes": 91340,
-      "text_sha256": "6c5236aa77e163054635e424a104f2e2408b96cee8a25e9fe550f2b524954ce2",
-      "fingerprint": "64c9acf80491b931157dfa7141a7c740f90bf45cadc43c39160496bd5fe2a88a"
-    },
-    {
       "key": "arrival",
       "kind": "scene",
-      "url": "/audio/scene-arrival-689d484d7e6f.mp3",
-      "seconds": 62.256,
-      "bytes": 747404,
-      "text_sha256": "e24e88ce429abe5041e2ee719e3ea5d20903bba957922c3226596270ed765f9d",
-      "fingerprint": "689d484d7e6f84475901c960ddb586e2cd2eaf93ce1939c998a7977772afd9ca"
+      "url": "/audio/scene-arrival-6dbd4faa101e.mp3",
+      "seconds": 77.928,
+      "bytes": 935468,
+      "text_sha256": "9a033d417940785d326f617a0ebff4c4fcd3cfb6006342b06f705cfa76f3db17",
+      "fingerprint": "6dbd4faa101eda61b212eebf6bc1114444291a8b656f05552d62c53be0580c6c"
     },
     {
       "key": "arrival",
       "kind": "dialogue",
-      "url": "/audio/dialogue-arrival-bfbf9d627d27.mp3",
-      "seconds": 6.864,
-      "bytes": 82700,
-      "text_sha256": "3d753c6c19216a11c2d190ca4b309e2e687587ed1be2e27209deedeeb10a0117",
-      "fingerprint": "bfbf9d627d27b5bf2906542152ba26e3cb03e585e9ca57cbf4b94ba6afebef9a"
+      "url": "/audio/dialogue-arrival-725696816836.mp3",
+      "seconds": 10.824,
+      "bytes": 130220,
+      "text_sha256": "1d7bb04e9729e2e030ce551cb02fede51753e58519c80b252c9eb76f2ca12b96",
+      "fingerprint": "7256968168366c6d4c6a7b7e96f9a442df40a425bf60ce6426c19ab34b1706b8"
     },
     {
       "key": "arrival",
       "kind": "choices",
-      "url": "/audio/choices-arrival-e163f9eaba11.mp3",
-      "seconds": 15.216,
-      "bytes": 182924,
-      "text_sha256": "3fe75a8f9dac23d3479a1ccdb0ece0df67560bb283784fa77b0b63f2db6aa693",
-      "fingerprint": "e163f9eaba1163462f9358304a33f48594af2fadb145b9d3c71df7a5208944da"
+      "url": "/audio/choices-arrival-0a60ae22fe0c.mp3",
+      "seconds": 13.2,
+      "bytes": 158732,
+      "text_sha256": "2d14da6d56202c1223f412855666666b3aeabe6a013a56fa91654173a0bcc1da",
+      "fingerprint": "0a60ae22fe0cf008b4f5ca683f2904c55ef9f4f9310aeb26916f9edcc5ed3d9b"
     },
     {
       "key": "arrival",
       "kind": "reply",
-      "url": "/audio/reply-arrival-arrival-help-7737983a25e6.mp3",
-      "seconds": 10.488,
-      "bytes": 126188,
-      "text_sha256": "d00345974d1934c095cb2beca54f40345b8477685ebd652c36f96c5cd28c5806",
-      "fingerprint": "7737983a25e695275e7b3b0aebd1cf52afc934cf9fa10cb4a9ed7c3ba7ef6d22"
+      "url": "/audio/reply-arrival-arrival-max-4a3beab746dd.mp3",
+      "seconds": 11.568,
+      "bytes": 139148,
+      "text_sha256": "fa1d3ad7985e179208769a2d78d0ed1063a013ab4c08a59bdf79dbe97e5f1c29",
+      "fingerprint": "4a3beab746dd575c4d0f044d98ddc2bfd981fbd51d8118119429a0909c496169"
     },
     {
       "key": "arrival",
       "kind": "reply",
-      "url": "/audio/reply-arrival-arrival-map-9b950b9c661d.mp3",
-      "seconds": 9.216,
-      "bytes": 110924,
-      "text_sha256": "81a75083ce53477c645fdc2f683117a94d05d0c2a0564df7a97c73ba87c9571c",
-      "fingerprint": "9b950b9c661da90505913f9b8e1bc68d77c5dcc0db68e0de6197ac420cb90d2a"
-    },
-    {
-      "key": "arrival",
-      "kind": "reply",
-      "url": "/audio/reply-arrival-arrival-team-e272ca17fae8.mp3",
-      "seconds": 11.064,
-      "bytes": 133100,
-      "text_sha256": "d09c811a174b0f44d450ba77114a94a71e196ef0dd4b2a5f0af184928ff36986",
-      "fingerprint": "e272ca17fae891b5da1499f8e24157c3d9d060a6e77528583d7e9913b42d5f2c"
-    },
-    {
-      "key": "class",
-      "kind": "scene",
-      "url": "/audio/scene-class-b0fd8bffc765.mp3",
-      "seconds": 67.344,
-      "bytes": 808460,
-      "text_sha256": "cb8196deb2b2cd59d177f648e33ede9e564f7f143e0c29eba03e9537bcbd7c0c",
-      "fingerprint": "b0fd8bffc765cabd6681fb1b733eabc4ddb9f9da808c14538f6c1777d779ee52"
-    },
-    {
-      "key": "class",
-      "kind": "dialogue",
-      "url": "/audio/dialogue-class-839080e313d5.mp3",
-      "seconds": 7.488,
-      "bytes": 90188,
-      "text_sha256": "14a99eb5940d24c94c551cef7f59b82df8bbd5d48cfa5453aa20d78b835a8e0f",
-      "fingerprint": "839080e313d5d42867462a1a7772ca1b5d2f1f8914776c5548215316706f15ed"
-    },
-    {
-      "key": "class",
-      "kind": "choices",
-      "url": "/audio/choices-class-a2ac24427967.mp3",
-      "seconds": 16.728,
-      "bytes": 201068,
-      "text_sha256": "2a90f7234e4cd68513bb7cd7adafbeb1e69f52fb9c05c1d7aeee09dc12300a8b",
-      "fingerprint": "a2ac24427967b1b349c21febe1b1078b63ed15ccf399ba71af92574342c768bb"
-    },
-    {
-      "key": "class",
-      "kind": "reply",
-      "url": "/audio/reply-class-class-share-16fad61bdc78.mp3",
-      "seconds": 12.12,
-      "bytes": 145772,
-      "text_sha256": "8860441bb4106ee94a5ce518aa3a18ec4ac0357b2301ba4394a826eec6bae773",
-      "fingerprint": "16fad61bdc78f086048fd995cdb17a45866c3ba9fcf01f801b281fbfc039987f"
-    },
-    {
-      "key": "class",
-      "kind": "reply",
-      "url": "/audio/reply-class-class-question-3be56eb30a5e.mp3",
-      "seconds": 12.672,
-      "bytes": 152396,
-      "text_sha256": "ecb0488dad371ec0b5b3bfcf1ec771abc53c65221e0e0e09408f57efb4789c8d",
-      "fingerprint": "3be56eb30a5e5aac52d95251b928046218552c00a686975196589ebc0408ad3a"
-    },
-    {
-      "key": "class",
-      "kind": "reply",
-      "url": "/audio/reply-class-class-partner-05126d17409b.mp3",
-      "seconds": 12.072,
-      "bytes": 145196,
-      "text_sha256": "a43ee3e00b8f44ef32574eae85c52cae3e30e3941c775ccf52ef06e47a56cffa",
-      "fingerprint": "05126d17409be7aaab49211ee16f5ebce8a7b90015a25942428d6304da235eeb"
-    },
-    {
-      "key": "cafeteria",
-      "kind": "scene",
-      "url": "/audio/scene-cafeteria-6f1e3ae4a87e.mp3",
-      "seconds": 67.536,
-      "bytes": 810764,
-      "text_sha256": "1f7ec5a50ad337f5efa1d1ca27ca816bb8f5106b05eefb82b6f17e989e628477",
-      "fingerprint": "6f1e3ae4a87e20bd23b0f24bf1195edffc7ccb2d7e320c6dc8c41be4b0f81d23"
-    },
-    {
-      "key": "cafeteria",
-      "kind": "dialogue",
-      "url": "/audio/dialogue-cafeteria-4f4959c1a78d.mp3",
-      "seconds": 7.704,
-      "bytes": 92780,
-      "text_sha256": "2631cb20e0adb3fb2b9674148eeb481db8a16ec3cffbd410985ddd5cc0c5b3da",
-      "fingerprint": "4f4959c1a78d65f56016e206ac126c25707263332f947412aeb5049fec91fb52"
-    },
-    {
-      "key": "cafeteria",
-      "kind": "choices",
-      "url": "/audio/choices-cafeteria-77fe00561483.mp3",
-      "seconds": 16.824,
-      "bytes": 202220,
-      "text_sha256": "0556beb7c934b4a420f194f0a46c92eb2bcf2683e96942ab3eaf44e4bab670e5",
-      "fingerprint": "77fe00561483246ceb6bdadf84b45368b2e02c90618512ca33e338d00a24e6f9"
-    },
-    {
-      "key": "cafeteria",
-      "kind": "reply",
-      "url": "/audio/reply-cafeteria-lunch-new-00a770ad9717.mp3",
-      "seconds": 10.512,
-      "bytes": 126476,
-      "text_sha256": "41d38e575943b9d87e409c8f8a6eca79e0c303e86fac6d3e8fc2625006d03e15",
-      "fingerprint": "00a770ad9717481b8260d78b4b420773e862b9af4ca7c653890d1d5b1fc380b7"
-    },
-    {
-      "key": "cafeteria",
-      "kind": "reply",
-      "url": "/audio/reply-cafeteria-lunch-friends-ea0d8ff733fe.mp3",
-      "seconds": 11.904,
-      "bytes": 143180,
-      "text_sha256": "e91186cff5fe8a4fa974dd2fdcc459486489b72d31b272e3f65994fd388be9cb",
-      "fingerprint": "ea0d8ff733fe792388aaa84b26fedb632760952cae24980166203848f9f334b6"
-    },
-    {
-      "key": "cafeteria",
-      "kind": "reply",
-      "url": "/audio/reply-cafeteria-lunch-swap-126ec8405949.mp3",
-      "seconds": 11.784,
-      "bytes": 141740,
-      "text_sha256": "5eff28c28ca863957d7d9b3720558a5e68944ea7a4f1d3425836bd9c4f497151",
-      "fingerprint": "126ec84059496a705a08e930d9cb226f9aba577c6a8d343cf90c6d5f23181ae1"
-    },
-    {
-      "key": "clubs",
-      "kind": "scene",
-      "url": "/audio/scene-clubs-67228d323914.mp3",
-      "seconds": 68.952,
-      "bytes": 827756,
-      "text_sha256": "7d526e3e99c293e982a5a6fc1c70fb385ba7b762fe340f2abb492a8fe7d57cdd",
-      "fingerprint": "67228d323914a9d3ad2870c9aaceb8a1f508fdede352d9b05e09579ee22c38ce"
-    },
-    {
-      "key": "clubs",
-      "kind": "dialogue",
-      "url": "/audio/dialogue-clubs-e4524be94d86.mp3",
-      "seconds": 8.496,
-      "bytes": 102284,
-      "text_sha256": "13009d0fb6d5e87379afc7c8d373517e57db7bcb96e94a77696ee6ca299ed6a4",
-      "fingerprint": "e4524be94d8669e2fdc8a47ea5871157854abbe34d8d4cf87d0c550899ab5556"
-    },
-    {
-      "key": "clubs",
-      "kind": "choices",
-      "url": "/audio/choices-clubs-6003b0618d1d.mp3",
-      "seconds": 14.496,
-      "bytes": 174284,
-      "text_sha256": "67a5cdcc166dcf8719c57ddd764db6262511d79ebf438468a96fc271468dee94",
-      "fingerprint": "6003b0618d1ddb1b47d354f2a81ae2732950d195e1c752a0491342ee243afa6a"
-    },
-    {
-      "key": "clubs",
-      "kind": "reply",
-      "url": "/audio/reply-clubs-club-sports-e1fdbb71afb0.mp3",
-      "seconds": 9.792,
-      "bytes": 117836,
-      "text_sha256": "12bd8e8b24f787b342a34054db3ee6738af0de821df76244d44006426e326daa",
-      "fingerprint": "e1fdbb71afb0d3dac24066b9f47c1ede9149993d64318bb9b53fbe902cfca3ed"
-    },
-    {
-      "key": "clubs",
-      "kind": "reply",
-      "url": "/audio/reply-clubs-club-art-692d7fc2212d.mp3",
-      "seconds": 9.648,
-      "bytes": 116108,
-      "text_sha256": "398a1d39deede296dafd6ad7629792ad4a53c6e189d8a35bee3b82230c5add63",
-      "fingerprint": "692d7fc2212db0e50641ee16fc40a052c8ac2e867d40d50814eb99eeefcecffe"
-    },
-    {
-      "key": "clubs",
-      "kind": "reply",
-      "url": "/audio/reply-clubs-club-games-bcfdab68fb80.mp3",
-      "seconds": 12.048,
-      "bytes": 144908,
-      "text_sha256": "d8d003933a37a14f0ac0d46641db2591631636155e9389f05497ee6f1f2986d7",
-      "fingerprint": "bcfdab68fb805ef118b45f71ab3a04c0dd9ab3e91054dd95693feeb9a6934c1c"
-    },
-    {
-      "key": "afterschool",
-      "kind": "scene",
-      "url": "/audio/scene-afterschool-59d2332c0845.mp3",
-      "seconds": 56.496,
-      "bytes": 678284,
-      "text_sha256": "f7867d3aad793df92415743ec453262927881366c62e5d2a6a11778407e79cc8",
-      "fingerprint": "59d2332c0845bbe6a1c28cb77a65af118b96d45eab90b1863eb57aae2d6740dc"
-    },
-    {
-      "key": "afterschool",
-      "kind": "dialogue",
-      "url": "/audio/dialogue-afterschool-c302edf37f67.mp3",
-      "seconds": 6.144,
-      "bytes": 74060,
-      "text_sha256": "c688f89fdfc763272e5ddddbf9dcec15347f39783a0434acc001a6683c505936",
-      "fingerprint": "c302edf37f67db4f938246c1332b7c3f048b7067e35d71a1e7d857f983981c79"
-    },
-    {
-      "key": "afterschool",
-      "kind": "choices",
-      "url": "/audio/choices-afterschool-34844a0c078f.mp3",
-      "seconds": 15.216,
-      "bytes": 182924,
-      "text_sha256": "f4f649397c662b3beca080edcf060de7c03dea92ca6218753e6553e3e9b7aab3",
-      "fingerprint": "34844a0c078f05c4b37806b533b47cf6c92977bdbaf34bd30a71da4cacd9bbc8"
-    },
-    {
-      "key": "afterschool",
-      "kind": "reply",
-      "url": "/audio/reply-afterschool-after-try-cf63377754ae.mp3",
-      "seconds": 8.112,
-      "bytes": 97676,
-      "text_sha256": "cafad4a65634aa742d8b0fbdc9eee7ad5387d1b252a830d86c1ef06112b13b8f",
-      "fingerprint": "cf63377754ae2c3f75c12104da4d98e5336b1b2e48bbc4dc614202deda7140c3"
-    },
-    {
-      "key": "afterschool",
-      "kind": "reply",
-      "url": "/audio/reply-afterschool-after-partner-5aba3587e7c3.mp3",
-      "seconds": 6.768,
-      "bytes": 81548,
-      "text_sha256": "f479954a0fda98d988ec564d7522794c2bb76f44516a26cb83ad66bd5d5f4053",
-      "fingerprint": "5aba3587e7c3914e46e3aa3ff8735b73db9ab6ec30fd072dbd7b29c1c0dbf8e2"
-    },
-    {
-      "key": "afterschool",
-      "kind": "reply",
-      "url": "/audio/reply-afterschool-after-idea-efc3d1f23950.mp3",
-      "seconds": 7.32,
-      "bytes": 88172,
-      "text_sha256": "f27ba818fba35e7475020554e5c83276e33d747b31d29b8f989e2a138301bcfc",
-      "fingerprint": "efc3d1f23950b2690e7f8e9c635d6d99cc325dac0f516d5ae8ff296bea714159"
-    },
-    {
-      "key": "diner",
-      "kind": "scene",
-      "url": "/audio/scene-diner-58fc79ddbcaf.mp3",
-      "seconds": 62.808,
-      "bytes": 754028,
-      "text_sha256": "ca97627ac8d27602192f9af0ba391ba4736e9f792f34777cbed327371219562d",
-      "fingerprint": "58fc79ddbcaf92ab79f9668379a128d6685c08bcc08bf8f80d3a8908b5c592f3"
-    },
-    {
-      "key": "diner",
-      "kind": "dialogue",
-      "url": "/audio/dialogue-diner-f23080cc1f94.mp3",
-      "seconds": 5.808,
-      "bytes": 70028,
-      "text_sha256": "76a8fe814a514681607b8ae1b0e582d834643837440203d46c4852f9d9b7abc6",
-      "fingerprint": "f23080cc1f94bf34bc167842a529db3e9e41f098693e6e109a5293a2f23c32bf"
-    },
-    {
-      "key": "diner",
-      "kind": "choices",
-      "url": "/audio/choices-diner-45c32c26d447.mp3",
-      "seconds": 16.44,
-      "bytes": 197612,
-      "text_sha256": "2d601718363745d3b0795b5ced1f271a748703345ca92ed80fb65dc319e2a5d0",
-      "fingerprint": "45c32c26d4478f3beeb4a2ca14cf97025c14ec1b6aac3132da194513644c1bb4"
-    },
-    {
-      "key": "diner",
-      "kind": "reply",
-      "url": "/audio/reply-diner-order-grilled-3660742fa179.mp3",
-      "seconds": 11.616,
-      "bytes": 139724,
-      "text_sha256": "198eb54ef5b0f2384563a5e8a28a0a82c6e6cb8e6daad620453565a3620e79f9",
-      "fingerprint": "3660742fa179402c69f2b803f696480f3b1e338efce8292c0be5b39ceaea9ab9"
-    },
-    {
-      "key": "diner",
-      "kind": "reply",
-      "url": "/audio/reply-diner-order-veggie-f77b9405fd6b.mp3",
-      "seconds": 10.704,
-      "bytes": 128780,
-      "text_sha256": "392b29b58a1efbdb9c84f1f7183084482110bd4dce65d428718bc386c21765bc",
-      "fingerprint": "f77b9405fd6b32ef9567c19a8f8c7aece26febc3ac2f79e31f6ca24cdd834c59"
-    },
-    {
-      "key": "diner",
-      "kind": "reply",
-      "url": "/audio/reply-diner-order-pancakes-6c3a1dc48db4.mp3",
-      "seconds": 10.992,
-      "bytes": 132236,
-      "text_sha256": "2cf2cc2b4c66a13dc2610e49fdf1cd8af07b7cb612fdd3b9c9ffd128719bb0f3",
-      "fingerprint": "6c3a1dc48db43879b53c57c76bea18200151d6a34e1e9b24dfa871bdb9d38f2c"
-    },
-    {
-      "key": "stadium",
-      "kind": "scene",
-      "url": "/audio/scene-stadium-7c4dde3bb699.mp3",
-      "seconds": 67.152,
-      "bytes": 806156,
-      "text_sha256": "095e290d18fd6ce7748931e9b8243b48ce2ac6ce41f5534377657fcf5bc97e37",
-      "fingerprint": "7c4dde3bb6996febc22aa354dd7a37068eaf4a8caf214e625eccbfdbba870a69"
-    },
-    {
-      "key": "stadium",
-      "kind": "dialogue",
-      "url": "/audio/dialogue-stadium-28d7f04f1b28.mp3",
-      "seconds": 8.088,
-      "bytes": 97388,
-      "text_sha256": "9e6e82c6a707590e1b41eccddbd6de8c7199770f591c143a68fd156473562f0f",
-      "fingerprint": "28d7f04f1b285a92f8562b3850565bb9e4217692980d41823321fa49fccc4a7c"
-    },
-    {
-      "key": "stadium",
-      "kind": "choices",
-      "url": "/audio/choices-stadium-5c9514946bfa.mp3",
-      "seconds": 16.512,
-      "bytes": 198476,
-      "text_sha256": "a12aeec4cbde2500f53c1c8b9accbd772d8c8ae6e48622695094e49cec22563e",
-      "fingerprint": "5c9514946bfa3bbe53b1a09c5c0a9d814aae28864b4a7ce302c73114ae708741"
-    },
-    {
-      "key": "stadium",
-      "kind": "reply",
-      "url": "/audio/reply-stadium-stadium-cheer-5e20bbb0e6d9.mp3",
+      "url": "/audio/reply-arrival-arrival-jonny-7917bfd0bd11.mp3",
       "seconds": 10.44,
       "bytes": 125612,
-      "text_sha256": "c09622ea47799061f421734667df4ae4abe4be3cc1c9be45ef6416fc7fb5bcda",
-      "fingerprint": "5e20bbb0e6d90ffd4ce01920cb44499103fd06acb998a648996449f7efb83808"
+      "text_sha256": "fb5e4027b588411a61f056bf50bb445e04876cc8f0dc2deda615b920e6b98a6f",
+      "fingerprint": "7917bfd0bd1121c2311e42c4098b4276dab20c7a02fb8847016e7c01cd162c37"
     },
     {
-      "key": "stadium",
+      "key": "arrival",
       "kind": "reply",
-      "url": "/audio/reply-stadium-stadium-music-11f0cc59dafa.mp3",
-      "seconds": 10.968,
-      "bytes": 131948,
-      "text_sha256": "4f047e11ddc7caaf76beb58a45379d7dd4fbc510da54124dd94817a9cf46e61d",
-      "fingerprint": "11f0cc59dafa0d30a7af28f64e6bd9d1dfe84a335621beea7ec489a5d6b54034"
+      "url": "/audio/reply-arrival-arrival-matt-02d9cc93488d.mp3",
+      "seconds": 12.816,
+      "bytes": 154124,
+      "text_sha256": "4a732928981eb93fe7d53945752569be7680d4cee1b222f7bab30a94244b7655",
+      "fingerprint": "02d9cc93488d2a69c6d9f946732398b16fa56be30c1e06d30af93fca9dad1b87"
     },
     {
-      "key": "stadium",
-      "kind": "reply",
-      "url": "/audio/reply-stadium-stadium-photo-6b06fc5dfcca.mp3",
-      "seconds": 13.344,
-      "bytes": 160460,
-      "text_sha256": "0103aed9174fd81d048ccc55d390009a7bcec0918df53c7694b477b3fbc5212e",
-      "fingerprint": "6b06fc5dfcca0e58564b3fbea05d36e5a66a37d807346f3463d2879240f95fad"
-    },
-    {
-      "key": "holidays",
+      "key": "noticeboard",
       "kind": "scene",
-      "url": "/audio/scene-holidays-59f34ac7efc9.mp3",
-      "seconds": 71.16,
-      "bytes": 854252,
-      "text_sha256": "7fc503926af3374fb2aa3298112838b00ae50f59557ef7355d0897864f4293ae",
-      "fingerprint": "59f34ac7efc929668d47a93fd53e1b0b5d6b6e89cf2b4b2a65932cbd358a29c3"
+      "url": "/audio/scene-noticeboard-4dc1a3d64cde.mp3",
+      "seconds": 63.648,
+      "bytes": 764108,
+      "text_sha256": "dd899ea256c85fd610abd08bc1877c1975155ef3bf981cd0189d0345890be115",
+      "fingerprint": "4dc1a3d64cdec78db030fdf8c770c7837d83f48c6dee8ff11b14d279404668ea"
     },
     {
-      "key": "holidays",
+      "key": "noticeboard",
       "kind": "dialogue",
-      "url": "/audio/dialogue-holidays-b6a13dacdf72.mp3",
-      "seconds": 7.776,
-      "bytes": 93644,
-      "text_sha256": "7f10119cb526215606e7c6f29c7dd67f11028423902c4f1227150213f379f341",
-      "fingerprint": "b6a13dacdf72c54377034755b5014a1b5e05ebaa51215252b52a94bd66a45f6d"
+      "url": "/audio/dialogue-noticeboard-32a5e49d946a.mp3",
+      "seconds": 7.992,
+      "bytes": 96236,
+      "text_sha256": "efec6d292bf8d2e556cdecd8d982d0d33e09310e1bc516c390bb7d73a4e8a16b",
+      "fingerprint": "32a5e49d946a27a41ccdebc919a0269c580782ff17be88df6b793fb5c4cbf942"
     },
     {
-      "key": "holidays",
+      "key": "noticeboard",
       "kind": "choices",
-      "url": "/audio/choices-holidays-47de43ec9b34.mp3",
-      "seconds": 17.424,
-      "bytes": 209420,
-      "text_sha256": "c0f03fa488ee5d032f1bc9d6f0df43e833abfa250bd63eb137688215f9989742",
-      "fingerprint": "47de43ec9b342819cc75e8fe7f37296f4e0289ffb2c57891d7abb71a6cf62aaa"
+      "url": "/audio/choices-noticeboard-5ed6282d1bd8.mp3",
+      "seconds": 14.688,
+      "bytes": 176588,
+      "text_sha256": "446c22151e98406a204bf3c9fd9bbb9e8750840473d3c8dbf5878d2c6c183279",
+      "fingerprint": "5ed6282d1bd8231ecb25a2b7ce3d993b7f4afeae6566ca3289b07662ad2af87c"
     },
     {
-      "key": "holidays",
+      "key": "noticeboard",
       "kind": "reply",
-      "url": "/audio/reply-holidays-holiday-ask-922668df3341.mp3",
-      "seconds": 13.104,
-      "bytes": 157580,
-      "text_sha256": "bcd37bc4cf16b189c7cf77381a4c2c5534b448fd194eb721a6c49252812b990a",
-      "fingerprint": "922668df3341cd6544d8c3cbf766f7be0dbe53c3a3eee43f667746084c297008"
+      "url": "/audio/reply-noticeboard-board-photo-87c76b0b56c4.mp3",
+      "seconds": 10.056,
+      "bytes": 121004,
+      "text_sha256": "18c9412255f57a647be29d3e3347aadc4ed27f7d76ebf352cf633630f9fe5927",
+      "fingerprint": "87c76b0b56c43f2f40c621f8b7708124f4f7327987c7ba2b712a9018b80df88d"
     },
     {
-      "key": "holidays",
+      "key": "noticeboard",
       "kind": "reply",
-      "url": "/audio/reply-holidays-holiday-share-33295ec8f499.mp3",
-      "seconds": 11.928,
-      "bytes": 143468,
-      "text_sha256": "f596e5b333d283f7a1f77dd8f04ad6db3af352a8a212081a6aec6a9bcd6b329f",
-      "fingerprint": "33295ec8f4999c141f590529d41151dce36270437a93e511cf579d8d3cc794ab"
+      "url": "/audio/reply-noticeboard-board-backup-9877e3783722.mp3",
+      "seconds": 10.08,
+      "bytes": 121292,
+      "text_sha256": "18bae14a5b7debd4b63c15b43be1f78362619de3d81033e6d465e80b4604af91",
+      "fingerprint": "9877e378372230398097340d8ed13d80ffcfc4912b5485d2b9171beba4950bea"
     },
     {
-      "key": "holidays",
+      "key": "noticeboard",
       "kind": "reply",
-      "url": "/audio/reply-holidays-holiday-help-7f678cffbd65.mp3",
-      "seconds": 13.464,
-      "bytes": 161900,
-      "text_sha256": "0954c0adcd887d82e517ddd990d09c41035c9a8324971c97142fc642deb1fb56",
-      "fingerprint": "7f678cffbd65b61a0b32a580a7bcff5dbc19815df47b4f787340ff7ea08c78ce"
+      "url": "/audio/reply-noticeboard-board-reminder-a95f53515301.mp3",
+      "seconds": 10.728,
+      "bytes": 129068,
+      "text_sha256": "9ed07592e119c74623fd3d4a78e680d91d671f1ca05c50d3c9bb0d4e65cb5362",
+      "fingerprint": "a95f5351530133b8f36f66d5c13a542349d59f90488c1a957132e38f110b0d17"
     },
     {
-      "key": "reflection",
+      "key": "crossroads",
       "kind": "scene",
-      "url": "/audio/scene-reflection-e9b19eb9b540.mp3",
-      "seconds": 77.256,
-      "bytes": 927404,
-      "text_sha256": "a5f74f9482a05055f415cc4bffcd7101e2a7fef810edb3e2dd8b8b50cbfece52",
-      "fingerprint": "e9b19eb9b5407c15f63fcf3fb786e20aae41e541b4a4424001c77da865aff9b6"
+      "url": "/audio/scene-crossroads-6b0cfda29818.mp3",
+      "seconds": 60.192,
+      "bytes": 722636,
+      "text_sha256": "c858fc965a4c3c67be8b5753b935ae70398c46b7b5c55c351afd778046a91f8e",
+      "fingerprint": "6b0cfda29818fb9f1f102b1998bfbb8abd7e4215dd01a486749531e60e101d97"
     },
     {
-      "key": "reflection",
+      "key": "crossroads",
       "kind": "dialogue",
-      "url": "/audio/dialogue-reflection-db4c9b2c77ae.mp3",
-      "seconds": 7.368,
-      "bytes": 88748,
-      "text_sha256": "0fcc80b964b5b771824cf08d769ac6b39f91a5796c1bc798b92763026ff2766e",
-      "fingerprint": "db4c9b2c77ae0dc32ed5cb748b647aebc5e487b982483aaaae90a21b9e3df1f4"
+      "url": "/audio/dialogue-crossroads-1c61b8bb0782.mp3",
+      "seconds": 6.84,
+      "bytes": 82412,
+      "text_sha256": "62359e6153443346bedc42f24e4551065e109f9088d864b31b7e39b77cde2477",
+      "fingerprint": "1c61b8bb078213ddcc8a64ef2f698e4be424ea733554c7d4b4acb5cea2514680"
     },
     {
-      "key": "reflection",
+      "key": "crossroads",
       "kind": "choices",
-      "url": "/audio/choices-reflection-ed4545199738.mp3",
-      "seconds": 16.8,
-      "bytes": 201932,
-      "text_sha256": "7395d73d7df3db0c5f6bf3daaf0b8f1c17aef9151197c9697bd331f82b65b44e",
-      "fingerprint": "ed454519973838ab4c8280e3f1ebd38818de1a852ed78dafd9b4b1c6b81895c5"
+      "url": "/audio/choices-crossroads-b858db79565b.mp3",
+      "seconds": 15.384,
+      "bytes": 184940,
+      "text_sha256": "a7e30966b4bd36e896dbd713bd07edca176d73edb62b2c9aa98401af245aa974",
+      "fingerprint": "b858db79565b2dc6c3be3cc62e84584eed461e691ede156fc0b7e59f7afb6367"
     },
     {
-      "key": "reflection",
+      "key": "crossroads",
       "kind": "reply",
-      "url": "/audio/reply-reflection-reflect-bold-3b5d5cb3732e.mp3",
-      "seconds": 10.296,
-      "bytes": 123884,
-      "text_sha256": "48bfac65d8811ef8b2e98d38771435b90d312203c911d7a0c4a7d2da825c5192",
-      "fingerprint": "3b5d5cb3732e547cc64fa3269acc8dbaad2f903e80d6614bff8f5dcd74df9ebb"
+      "url": "/audio/reply-crossroads-route-lab-1a052ab59a27.mp3",
+      "seconds": 8.76,
+      "bytes": 105452,
+      "text_sha256": "6ec5484a4a180f4ff32832bdf2859080b25e077a784af41ca7522d41831f9084",
+      "fingerprint": "1a052ab59a27f7066d9b05e63f75862b753e3486898ec00f0e1aca636b954b23"
     },
     {
-      "key": "reflection",
+      "key": "crossroads",
       "kind": "reply",
-      "url": "/audio/reply-reflection-reflect-connect-7fddf85b98d2.mp3",
-      "seconds": 11.736,
-      "bytes": 141164,
-      "text_sha256": "7d24e8f49819a79c7bc7a6c9a18a77592c72db2bd0fd13da1a4454f551728700",
-      "fingerprint": "7fddf85b98d2b6879b94618ec9f6d267440d4f0c9ffab4fe643b2a0c6a75f303"
+      "url": "/audio/reply-crossroads-route-field-ac15d59044ca.mp3",
+      "seconds": 10.776,
+      "bytes": 129644,
+      "text_sha256": "f432a58713347d74a0c4d95bca44012d3086464574e7a6d07ea1f16552480fb0",
+      "fingerprint": "ac15d59044cadfca622adf0bb401ad7d3fb6225637e1cacf91b9ff8d539928a7"
     },
     {
-      "key": "reflection",
+      "key": "crossroads",
       "kind": "reply",
-      "url": "/audio/reply-reflection-reflect-curious-f2b2caeb6d30.mp3",
-      "seconds": 11.16,
-      "bytes": 134252,
-      "text_sha256": "c26581d0d5997767891505831c6ae0a1a0b1062acc7411b1d87285a87b9fb386",
-      "fingerprint": "f2b2caeb6d30883be5c25a3513b5c14ed07dfe82ca779d2e43397f378e32e5c5"
+      "url": "/audio/reply-crossroads-route-court-061551b7eedd.mp3",
+      "seconds": 9.816,
+      "bytes": 118124,
+      "text_sha256": "eaeec9409a894b042179e1bdf0930acae1d60586a00c9aad334ead8c8f6b37e1",
+      "fingerprint": "061551b7eeddc55cd3c4737636223e2f2528c9bb61e8b880a11cefc1171d0763"
     },
     {
-      "key": "club-sport",
+      "key": "lab_entry",
       "kind": "scene",
-      "url": "/audio/scene-club-sport-6111113f0d01.mp3",
-      "seconds": 63.528,
-      "bytes": 762668,
-      "text_sha256": "1cd1a20fdbf7964aa1135cde9af9393a66ca7a3a02655b939b56af35e38dd7ce",
-      "fingerprint": "6111113f0d0115948b49a39847a96e3a9a9b96fb9fc59b2983d65eafbbf3cb9e"
+      "url": "/audio/scene-lab-entry-5fde23c2557e.mp3",
+      "seconds": 59.256,
+      "bytes": 711404,
+      "text_sha256": "df9ecbb6411df83c071a8293618451e4d5a1c1456325e51d86d7ecad9889365b",
+      "fingerprint": "5fde23c2557e0e61aa48fc458fb4316591c56191b73cacc3901a690992d9dd63"
     },
     {
-      "key": "club-sport",
+      "key": "lab_entry",
       "kind": "dialogue",
-      "url": "/audio/dialogue-club-sport-f2382f0060a8.mp3",
-      "seconds": 6.672,
-      "bytes": 80396,
-      "text_sha256": "23631f223013ecb702beb54e868e231ea5d086608d7a52a0ec459af7e851cb16",
-      "fingerprint": "f2382f0060a802b1e9bee34de06ea331afe88a0b543a39cc07828e384bffa41b"
+      "url": "/audio/dialogue-lab-entry-0ebb88a44f40.mp3",
+      "seconds": 8.664,
+      "bytes": 104300,
+      "text_sha256": "33addb660530fb43e30f9c17e0dd529684bff2e66fb417b15ff739e87748d810",
+      "fingerprint": "0ebb88a44f40dbb626dc6bc128dab333479507470301a99dc43d69b043e53b04"
     },
     {
-      "key": "club-sport",
+      "key": "lab_entry",
       "kind": "choices",
-      "url": "/audio/choices-club-sport-09fdcf93e5eb.mp3",
-      "seconds": 15.168,
-      "bytes": 182348,
-      "text_sha256": "f0a152ed6bff9a610e1be2dc70470734d22b0a924cada43ed6c6268f4e984c30",
-      "fingerprint": "09fdcf93e5eb9ee4c1c7155b5f2d01e8dd9e758d5018c955823b2d73ffbfe1c1"
+      "url": "/audio/choices-lab-entry-63bcdcbc07c0.mp3",
+      "seconds": 14.352,
+      "bytes": 172556,
+      "text_sha256": "f40715a9de7eb9d73c4593dd523159e826c42d0684e16a153d24d9daaaae3e7a",
+      "fingerprint": "63bcdcbc07c0e2379c73f4b562d26439e48ec95ce426cc513826a0574e14f822"
     },
     {
-      "key": "club-sport",
+      "key": "lab_entry",
       "kind": "reply",
-      "url": "/audio/reply-club-sport-after-try-ee381f979f99.mp3",
-      "seconds": 11.28,
-      "bytes": 135692,
-      "text_sha256": "01018ae5ac44d0fa10353532a5801a47450e370be39f54ac5c46efd84d083871",
-      "fingerprint": "ee381f979f99ad05a81c74872bc3a2cf69c19e249f5079d3f709affa424a0398"
+      "url": "/audio/reply-lab-entry-lab-baseline-e18332252c8a.mp3",
+      "seconds": 9.36,
+      "bytes": 112652,
+      "text_sha256": "f0c55007b75d227a31706f6affb7d5a1870121499aed5566233540023333ea2e",
+      "fingerprint": "e18332252c8a7044fd56c0900b5765c989f12bab115ff8fd350bf099d30dfd88"
     },
     {
-      "key": "club-sport",
+      "key": "lab_entry",
       "kind": "reply",
-      "url": "/audio/reply-club-sport-after-partner-63c943bd7105.mp3",
-      "seconds": 9.768,
-      "bytes": 117548,
-      "text_sha256": "19eb383f33e9dbf7e8b569d9e21278edfcc89a2bbbac696b5ebe922bb0c69530",
-      "fingerprint": "63c943bd7105e1fd9a99d2200c1ac35f4a754c143df9a69205ee597bb4701d91"
-    },
-    {
-      "key": "club-sport",
-      "kind": "reply",
-      "url": "/audio/reply-club-sport-after-idea-f30f26c2a107.mp3",
-      "seconds": 10.488,
-      "bytes": 126188,
-      "text_sha256": "9390d185cc6ec7d05d39cfcdf6ce0819d7c3de4d22257871459dbedeb0e1296f",
-      "fingerprint": "f30f26c2a1077a0c28574c0ceabba9b9000f94b0645f7b5029f42318e9f88878"
-    },
-    {
-      "key": "club-art",
-      "kind": "scene",
-      "url": "/audio/scene-club-art-aff124b5065b.mp3",
-      "seconds": 65.328,
-      "bytes": 784268,
-      "text_sha256": "b571885d5fb1cdf51c49bfcd99ec9d93c2c1807ed863f91dc92aaf5b672e16d7",
-      "fingerprint": "aff124b5065b33902880ab5c2b90c0710d37414842943337f06b9834854799c4"
-    },
-    {
-      "key": "club-art",
-      "kind": "dialogue",
-      "url": "/audio/dialogue-club-art-e660a1828d46.mp3",
+      "url": "/audio/reply-lab-entry-lab-variable-79f9b47152bc.mp3",
       "seconds": 7.704,
       "bytes": 92780,
-      "text_sha256": "83679f1b2370c2204d89a8e51c8485166c832de23622292019bd1b25a4add494",
-      "fingerprint": "e660a1828d465022841025f17c8c896ced878918ff2e1589ebf7f18c68a617c6"
+      "text_sha256": "4ecb121d9b29dec3c827c8e25807efdaff27662ac8209a387dbda9b97d9f6d91",
+      "fingerprint": "79f9b47152bcd18e65793fc56642a685236295b837383fa8de0300aeb9ab3af9"
     },
     {
-      "key": "club-art",
-      "kind": "choices",
-      "url": "/audio/choices-club-art-e09a8c88c85e.mp3",
-      "seconds": 17.808,
-      "bytes": 214028,
-      "text_sha256": "ea1d6edb7a604731904cff214fbf130981ff689da8754dc88fd6d806c3da7491",
-      "fingerprint": "e09a8c88c85e1a87ed0a265f4f99a50563b875f6e9fc3898f6731bc3bfffbba1"
-    },
-    {
-      "key": "club-art",
+      "key": "lab_entry",
       "kind": "reply",
-      "url": "/audio/reply-club-art-after-try-0aa4624c9c01.mp3",
-      "seconds": 10.752,
-      "bytes": 129356,
-      "text_sha256": "c28b9ea415a09f76207996a1422ae9a66b4df57d213020ae252d5979115f8871",
-      "fingerprint": "0aa4624c9c0141170c96afe2dc9c70e32afe1eec83c84746652db506c14dd4e8"
+      "url": "/audio/reply-lab-entry-lab-credit-a0cee85106d2.mp3",
+      "seconds": 10.68,
+      "bytes": 128492,
+      "text_sha256": "c561056972f074e75bc22acfe22d897d61e93467551d24bcd95f4c4022bb13db",
+      "fingerprint": "a0cee85106d24b4eb1e50a429443e1992ff8847b3ce21ca948b87771f473ec0a"
     },
     {
-      "key": "club-art",
-      "kind": "reply",
-      "url": "/audio/reply-club-art-after-partner-aa7d65f440f8.mp3",
-      "seconds": 9.792,
-      "bytes": 117836,
-      "text_sha256": "d1bf894bac0a2b63a34572cc1d4dac805cae0a71bba55f76d9fd9eda5322b02e",
-      "fingerprint": "aa7d65f440f8192aa64245ecf40dcdf93feb2df36effbc2bc830e74d45ca6648"
-    },
-    {
-      "key": "club-art",
-      "kind": "reply",
-      "url": "/audio/reply-club-art-after-idea-fa05d2a0db0e.mp3",
-      "seconds": 10.464,
-      "bytes": 125900,
-      "text_sha256": "33e93b19fe77099e9b19159f1e417498396f5782ef032d17c51ab4aa68efc785",
-      "fingerprint": "fa05d2a0db0ed281e536a489d24337f198585edb3eda3131cd6777aacb3420a0"
-    },
-    {
-      "key": "club-games",
+      "key": "lab_test",
       "kind": "scene",
-      "url": "/audio/scene-club-games-6c77fde2abfe.mp3",
-      "seconds": 66.048,
-      "bytes": 792908,
-      "text_sha256": "74139383fb4c5824fe618f3651a6066c3b06f06173c002c0d79c30f773247104",
-      "fingerprint": "6c77fde2abfe53f715ac3f422ba952d31e915b3af43e497a6bb59a286618f1be"
+      "url": "/audio/scene-lab-test-e44bc78fb93d.mp3",
+      "seconds": 58.704,
+      "bytes": 704780,
+      "text_sha256": "43651ee884fae7f1603097836d2dc3cfdf61ec3b12a6cc3fe2f87e29e2efd0a8",
+      "fingerprint": "e44bc78fb93d8faeaeb5d7fa5b48003480c0af5b3720e9c9cf1d2e016f4c163a"
     },
     {
-      "key": "club-games",
+      "key": "lab_test",
       "kind": "dialogue",
-      "url": "/audio/dialogue-club-games-80608c166c2c.mp3",
-      "seconds": 6.792,
-      "bytes": 81836,
-      "text_sha256": "ab1453a55461e73ab031327dd99be259aff84e5c9329f99ef48ba62607997532",
-      "fingerprint": "80608c166c2c2ee699464e347c7caa7759d6960c83294e6cca85e3cb075a04d1"
+      "url": "/audio/dialogue-lab-test-bdbf6e2f3e3b.mp3",
+      "seconds": 7.992,
+      "bytes": 96236,
+      "text_sha256": "9467256b2a8ae7c38dccf0169ff758460b2608b20bd1b276064812c4644bd002",
+      "fingerprint": "bdbf6e2f3e3bfc1f0738ef385e3d9e1984e7868a66a126375359918490371773"
     },
     {
-      "key": "club-games",
+      "key": "lab_test",
       "kind": "choices",
-      "url": "/audio/choices-club-games-2d4e34db3e48.mp3",
-      "seconds": 18.12,
-      "bytes": 217772,
-      "text_sha256": "abb8e8105e9f0aee80d7109cd4ec7d383c402f5dc458af93c7b37910052c7706",
-      "fingerprint": "2d4e34db3e48991c8f7959ab5fb8b24a3aa33fa57c5438106fee4a8ab829c448"
+      "url": "/audio/choices-lab-test-583a2822818b.mp3",
+      "seconds": 14.424,
+      "bytes": 173420,
+      "text_sha256": "e610fc8e2b03175c2d0c59bbb207306c8d6fa27accb8112037d72dbd60f6c887",
+      "fingerprint": "583a2822818b656d0fe0c5dadc48684eba2da8e561f4972bf0d00453cfcd4207"
     },
     {
-      "key": "club-games",
+      "key": "lab_test",
       "kind": "reply",
-      "url": "/audio/reply-club-games-after-try-1f7d1a45857e.mp3",
-      "seconds": 11.304,
-      "bytes": 135980,
-      "text_sha256": "b985c4e835233a8d6a18ab7776a90d363908bd51e1d9f18ba0506c3aacc46c12",
-      "fingerprint": "1f7d1a45857e92a762b8f88cb0a6841df4cd01754f8f729357b2955f4307edf5"
+      "url": "/audio/reply-lab-test-lab-repeat-d91361883fe0.mp3",
+      "seconds": 8.664,
+      "bytes": 104300,
+      "text_sha256": "7788c65973f048973b88c31a82aa5ec213e5fdc602e255128911e87592a51b9f",
+      "fingerprint": "d91361883fe0caa6a7f8c449afb784a6aa8f195c79aff08abfd404bde1ae9040"
     },
     {
-      "key": "club-games",
+      "key": "lab_test",
       "kind": "reply",
-      "url": "/audio/reply-club-games-after-partner-c5ec96aa03db.mp3",
-      "seconds": 8.904,
-      "bytes": 107180,
-      "text_sha256": "7a8c0d5724dbce17083033dac9cddeeda4b471211506a58dec6d5c52d1de85d9",
-      "fingerprint": "c5ec96aa03dbadebb8d6aababb9e7c2fe211e8a64a5a2b7613c22b962c612734"
+      "url": "/audio/reply-lab-test-lab-limit-45be4789b63f.mp3",
+      "seconds": 11.208,
+      "bytes": 134828,
+      "text_sha256": "033a475330a8ba8d50aca5773984a0d1f4e45e938fa54be9700500675f60c80f",
+      "fingerprint": "45be4789b63fed27a06f25ecce3f122d47cbdc8fdb10fae2375d8c3fd3631fa5"
     },
     {
-      "key": "club-games",
+      "key": "lab_test",
       "kind": "reply",
-      "url": "/audio/reply-club-games-after-idea-89cf3590ada5.mp3",
-      "seconds": 11.424,
-      "bytes": 137420,
-      "text_sha256": "b60f12d987f5835e0091dad241f2f35bfd63264b0d35974881fe1de89b69c9a1",
-      "fingerprint": "89cf3590ada595592944b0aa2854e4822db1d2bcdaf8e8306ea0afd5d05df57a"
+      "url": "/audio/reply-lab-test-lab-partner-c34245da79df.mp3",
+      "seconds": 9.528,
+      "bytes": 114668,
+      "text_sha256": "57ec3bc5fed92e5c9cc0a72757fe3b20714a4d4d1ea10a3064b6087d07f59fce",
+      "fingerprint": "c34245da79dfb361a846c202e35c83fa18a9f780c99e338b13b3e9c38202aa07"
     },
     {
-      "key": "you're cool with that?",
-      "kind": "word",
-      "url": "/audio/word-you-re-cool-with-that-c1e1f11f0b7c.mp3",
+      "key": "lab_result",
+      "kind": "scene",
+      "url": "/audio/scene-lab-result-c8dc87d66ab8.mp3",
+      "seconds": 57.096,
+      "bytes": 685484,
+      "text_sha256": "303d81780cff5b3916f03d4669bd37b691c961bb347ca2c76e10d3757a8a79dc",
+      "fingerprint": "c8dc87d66ab8c8095ff05202bd9f4fe82fc38ecff623e82a701963c8988ffcba"
+    },
+    {
+      "key": "lab_result",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-lab-result-dd4667b46e21.mp3",
+      "seconds": 7.368,
+      "bytes": 88748,
+      "text_sha256": "071bf4487d474c76210c9e53007d869d6823ef5b058d4db086bb2c8257e2192a",
+      "fingerprint": "dd4667b46e212ab863d73af73a6a4af02994d2d5022c29377fe3da7ae9d06ca1"
+    },
+    {
+      "key": "lab_result",
+      "kind": "choices",
+      "url": "/audio/choices-lab-result-fa6f446960a5.mp3",
+      "seconds": 14.232,
+      "bytes": 171116,
+      "text_sha256": "0c8bfcd63235e589160cc06e5597d526efddb206c7f82d9e8b6cfe9be5222af8",
+      "fingerprint": "fa6f446960a589504224fc3162a80f29d95549995eeb49f251f5bf93b1cffe4f"
+    },
+    {
+      "key": "lab_result",
+      "kind": "reply",
+      "url": "/audio/reply-lab-result-lab-poster-8a1bea706432.mp3",
+      "seconds": 8.4,
+      "bytes": 101132,
+      "text_sha256": "f18da6fc0f0dcab8bb7f19f327fab0af181e6aa6e4c8264cf3167b2306136dbd",
+      "fingerprint": "8a1bea706432d47c3a05b7fd202b39cca49f2ae62fc39614f6c50226377dc697"
+    },
+    {
+      "key": "lab_result",
+      "kind": "reply",
+      "url": "/audio/reply-lab-result-lab-kit-bc68297da855.mp3",
+      "seconds": 7.848,
+      "bytes": 94508,
+      "text_sha256": "eb637ce1c866f882b7b1a23bb5b21597bbb5a1d1efd95db89f58c63ed82204e8",
+      "fingerprint": "bc68297da855edf24d5c135964530f17083b44990b78234b9e54a97f026733d3"
+    },
+    {
+      "key": "lab_result",
+      "kind": "reply",
+      "url": "/audio/reply-lab-result-lab-questions-c7ec1e4da6e7.mp3",
+      "seconds": 9.024,
+      "bytes": 108620,
+      "text_sha256": "4af0d585e3c6a3efb184a98800530578c8f2d11e706813648e2e02540c91b7f5",
+      "fingerprint": "c7ec1e4da6e7b1d597caff51751af1c38258a7fdaec04571dcc66ffc65902732"
+    },
+    {
+      "key": "field_entry",
+      "kind": "scene",
+      "url": "/audio/scene-field-entry-b3f576d30823.mp3",
+      "seconds": 60.0,
+      "bytes": 720332,
+      "text_sha256": "80f5838cdbd116a6ec6e72c731064e4c3601bb7a81208b4ec23f5a40a6567159",
+      "fingerprint": "b3f576d3082324442ce51eea5d5602f4397cff1fa944221d57ecefab5e3580e7"
+    },
+    {
+      "key": "field_entry",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-field-entry-b8a83e6ed349.mp3",
+      "seconds": 10.296,
+      "bytes": 123884,
+      "text_sha256": "3fe2d89310f6d0a2ba0fa3ce7d3fe969120b7b084aede1d72bc289ef35d1e060",
+      "fingerprint": "b8a83e6ed3494c447db9a427fcc9cc8af54aeb2b93064c8f78d8e85d8d930519"
+    },
+    {
+      "key": "field_entry",
+      "kind": "choices",
+      "url": "/audio/choices-field-entry-417f68c3ca77.mp3",
+      "seconds": 13.776,
+      "bytes": 165644,
+      "text_sha256": "086b96ccf460c64890c3bf9add10de30924bec99487b6daf8bb0c660856ca63f",
+      "fingerprint": "417f68c3ca77f46ff4cdc8d2b39f1d8dee6211f41aea87dfae0623944c43d5f6"
+    },
+    {
+      "key": "field_entry",
+      "kind": "reply",
+      "url": "/audio/reply-field-entry-field-learn-79fe719ba259.mp3",
+      "seconds": 8.328,
+      "bytes": 100268,
+      "text_sha256": "41c659d8b5b5305bb6877eb697691d292b8fdcd8b8ee878b4548a10b09b20c17",
+      "fingerprint": "79fe719ba259ccd2765cfde30b33051d2d38c3fb3b274924e9917eabe5bf3dc5"
+    },
+    {
+      "key": "field_entry",
+      "kind": "reply",
+      "url": "/audio/reply-field-entry-field-include-7217aa120df4.mp3",
+      "seconds": 7.32,
+      "bytes": 88172,
+      "text_sha256": "c0d8ef3c2fe73fa3993426b09b701b0f8bdd424dcde29352190b0e276a38ad08",
+      "fingerprint": "7217aa120df44153bf190af7dac9c5ed9cc7c64495e681061d30acfa44c2296e"
+    },
+    {
+      "key": "field_entry",
+      "kind": "reply",
+      "url": "/audio/reply-field-entry-field-paper-a1a0f4521584.mp3",
+      "seconds": 10.896,
+      "bytes": 131084,
+      "text_sha256": "7064783a80aeb32011b962d4673306789a2124b0cd1fc4937b9af04f96759ba3",
+      "fingerprint": "a1a0f4521584b21d892c81cbe054cc210a3b5b2231422033fbcc658f1163b562"
+    },
+    {
+      "key": "field_drive",
+      "kind": "scene",
+      "url": "/audio/scene-field-drive-ad615df32961.mp3",
+      "seconds": 62.112,
+      "bytes": 745676,
+      "text_sha256": "403d5eb26b16d4d067155eb8851eb25e170f0c82ce20c32edc02df1216416071",
+      "fingerprint": "ad615df32961c93a17772119a1375a9ecb7dbe95b9c0bf271a239faac7c28960"
+    },
+    {
+      "key": "field_drive",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-field-drive-4f1f8f7f4c3a.mp3",
+      "seconds": 8.88,
+      "bytes": 106892,
+      "text_sha256": "66fbd794aeaa8ea48ac038a5583a4d91aed8da24978ac4437f32bc8ae7090b8b",
+      "fingerprint": "4f1f8f7f4c3ab475a5ba72d1b53bdb900b6b1c85e15b9f5cc4374d8a9df715cc"
+    },
+    {
+      "key": "field_drive",
+      "kind": "choices",
+      "url": "/audio/choices-field-drive-4caa554c1bb5.mp3",
+      "seconds": 15.072,
+      "bytes": 181196,
+      "text_sha256": "800cfc7effa64114c367b863233c187ae377d8c85ca4a7a07d193a87f31c7f6a",
+      "fingerprint": "4caa554c1bb586af1dca857779f25b999a8e5aad2ab37a39f58f73f214c18b19"
+    },
+    {
+      "key": "field_drive",
+      "kind": "reply",
+      "url": "/audio/reply-field-drive-drive-short-d640757e2746.mp3",
+      "seconds": 7.848,
+      "bytes": 94508,
+      "text_sha256": "1ac3d44f6bd2001e72ef5dd9184aaddbe1bb12aca071b993887ad6726366ed7a",
+      "fingerprint": "d640757e27468fe49345e9a6eaaed7fa4e1ca78c25d29c2c620b2b99a80c6715"
+    },
+    {
+      "key": "field_drive",
+      "kind": "reply",
+      "url": "/audio/reply-field-drive-drive-compare-59295f834b7f.mp3",
+      "seconds": 8.4,
+      "bytes": 101132,
+      "text_sha256": "961dccedb3d5eb6db7bd293cd2668d93b96b7207427e313d466c6aa90ab59b2c",
+      "fingerprint": "59295f834b7f8fcfb5efeaab1b88dd257e220eff4699f4d815704b4048b2f58a"
+    },
+    {
+      "key": "field_drive",
+      "kind": "reply",
+      "url": "/audio/reply-field-drive-drive-simulate-45acff66edfd.mp3",
+      "seconds": 8.352,
+      "bytes": 100556,
+      "text_sha256": "2ba88d8eb2dcff39e8c415d67cb70d2d2259dadd3ffd5db4df98386a86a21f50",
+      "fingerprint": "45acff66edfd609c615557883e8b133c52967dba0310989ccc31ed2291e4408e"
+    },
+    {
+      "key": "field_result",
+      "kind": "scene",
+      "url": "/audio/scene-field-result-9292b0cc01bb.mp3",
+      "seconds": 60.576,
+      "bytes": 727244,
+      "text_sha256": "0578c03cddae6252e6381c22459d77048dcb373cdd19fab2db0a7745631526f8",
+      "fingerprint": "9292b0cc01bb097cf9e6289889fd40c68da0e5a65e3f20280b47cae3ab237eb1"
+    },
+    {
+      "key": "field_result",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-field-result-bd9642fa02d1.mp3",
+      "seconds": 9.072,
+      "bytes": 109196,
+      "text_sha256": "7abd7a7981bd6e0727b3613a03d766cbe08a9f6484084e557b42a07c5797ed42",
+      "fingerprint": "bd9642fa02d13db41d15fde1fcbc5063a5f07b314d49212069106e72220b609f"
+    },
+    {
+      "key": "field_result",
+      "kind": "choices",
+      "url": "/audio/choices-field-result-dfaaa0ef173f.mp3",
+      "seconds": 14.928,
+      "bytes": 179468,
+      "text_sha256": "917ff8829811923c13643565c00056396e91e42d4578b71d6c9b46d579545968",
+      "fingerprint": "dfaaa0ef173ff85f6454d52e0b9176cb9cd4195964256d4a4950c962e3b12513"
+    },
+    {
+      "key": "field_result",
+      "kind": "reply",
+      "url": "/audio/reply-field-result-field-credit-c38874a40fc2.mp3",
+      "seconds": 7.464,
+      "bytes": 89900,
+      "text_sha256": "19d12b552e6938a910065a5e83388d6f755c07d0ad62912c3d2680781c2ab9f0",
+      "fingerprint": "c38874a40fc2d01868096de069fa311ccc836a8cdb8ad6e95592abd089fad3e3"
+    },
+    {
+      "key": "field_result",
+      "kind": "reply",
+      "url": "/audio/reply-field-result-field-guide-821be6c64a07.mp3",
+      "seconds": 6.984,
+      "bytes": 84140,
+      "text_sha256": "38e9a9da0103c841d8c33ae62acb3a0fa49bd375895fc90cfa17aa9a3b416b15",
+      "fingerprint": "821be6c64a071ffc71d6503f32dc2300796406900ff4520e85529f0e120c55b6"
+    },
+    {
+      "key": "field_result",
+      "kind": "reply",
+      "url": "/audio/reply-field-result-field-checkin-1087b1941788.mp3",
+      "seconds": 10.584,
+      "bytes": 127340,
+      "text_sha256": "e7b8d3e31459a3d876472d4ea0ea3b2fab8665cc3fc8cc2069a736aa64291249",
+      "fingerprint": "1087b19417885fe30a0919da091c570b5d343917e3a98462c98a75bb4d724ee6"
+    },
+    {
+      "key": "court_entry",
+      "kind": "scene",
+      "url": "/audio/scene-court-entry-cdf840c19f03.mp3",
+      "seconds": 61.2,
+      "bytes": 734732,
+      "text_sha256": "c37b4ac633cc90c4f0ea4bc65d252da1cca72bed239c3064176bb54c91f55046",
+      "fingerprint": "cdf840c19f0375f344dd078626956c7cf641a5d68a451b9c33f8a5257c7be965"
+    },
+    {
+      "key": "court_entry",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-court-entry-41d524d032bf.mp3",
+      "seconds": 8.832,
+      "bytes": 106316,
+      "text_sha256": "4c654db348dcd1fd28abc0aad5c51fd1e772fead6e2b3adff82926ce114c0b60",
+      "fingerprint": "41d524d032bf1000504ab1182de346de9c2d1e1a84b1684756c22cc85b84eaa0"
+    },
+    {
+      "key": "court_entry",
+      "kind": "choices",
+      "url": "/audio/choices-court-entry-d2537ebc4d99.mp3",
+      "seconds": 14.304,
+      "bytes": 171980,
+      "text_sha256": "db7337a0e6572ea97d2a0b767b523ba96311293c4776a34b2e49410158265df1",
+      "fingerprint": "d2537ebc4d99275f5ad03f44e636b76287581f38ef245d24fe6e69aea3fb3e8b"
+    },
+    {
+      "key": "court_entry",
+      "kind": "reply",
+      "url": "/audio/reply-court-entry-court-data-130b73780a2b.mp3",
+      "seconds": 6.72,
+      "bytes": 80972,
+      "text_sha256": "7f0173fb70f2a941d9a0d7d38479c2c2672c7c25f3ab9d9c070d8436ae213353",
+      "fingerprint": "130b73780a2bfd6db236700e5054969612eb9f19756111ef0095a29145377957"
+    },
+    {
+      "key": "court_entry",
+      "kind": "reply",
+      "url": "/audio/reply-court-entry-court-roster-375af5e56ab1.mp3",
+      "seconds": 9.888,
+      "bytes": 118988,
+      "text_sha256": "d6fc561514536f6f7e620fc54fd3aea72990481da28ee725a7af878b252a8e48",
+      "fingerprint": "375af5e56ab18685fae93d769b8be3c464b91b0706e628392d6e4f5cfcdb484e"
+    },
+    {
+      "key": "court_entry",
+      "kind": "reply",
+      "url": "/audio/reply-court-entry-court-question-8b2c8ded7a71.mp3",
+      "seconds": 9.984,
+      "bytes": 120140,
+      "text_sha256": "3c88ec10e668f615792ca202f85cc3ad0d52cf1a5560c1a5569e9530674f3962",
+      "fingerprint": "8b2c8ded7a71b3641c1d2d6e9c6d326eeb388c2b45fcf3a2d99dc27692ebe3d0"
+    },
+    {
+      "key": "court_plan",
+      "kind": "scene",
+      "url": "/audio/scene-court-plan-604766f4add5.mp3",
+      "seconds": 63.744,
+      "bytes": 765260,
+      "text_sha256": "f2b73ac5bd8588698532ab6fb2607ade635af7b9e6cc4dc85c1ae664a39a289d",
+      "fingerprint": "604766f4add5ba7007b9bfd2bf33abca18da46500135f9a04932168b5157ca76"
+    },
+    {
+      "key": "court_plan",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-court-plan-3f592cc843b2.mp3",
+      "seconds": 9.96,
+      "bytes": 119852,
+      "text_sha256": "59b3405fd6909d63266218efc303fb0246dbc5e561654a3b791bc55e0fd43381",
+      "fingerprint": "3f592cc843b28c96be44ce185535a1959694c339537d0dc587a66f207c64c893"
+    },
+    {
+      "key": "court_plan",
+      "kind": "choices",
+      "url": "/audio/choices-court-plan-a0e982b69ce9.mp3",
+      "seconds": 15.96,
+      "bytes": 191852,
+      "text_sha256": "34df1d3ff8272265a1f0d7ad4cdeedf640be85760fad35692af6c486f9b7e478",
+      "fingerprint": "a0e982b69ce954cccc674d44ef85accf2f59b25e1e724e66b9de0b5cfa2788ef"
+    },
+    {
+      "key": "court_plan",
+      "kind": "reply",
+      "url": "/audio/reply-court-plan-court-explain-bffe4c90f924.mp3",
+      "seconds": 11.184,
+      "bytes": 134540,
+      "text_sha256": "d748dceb8ec8ff5ed9061068f3212b603225c0149fc5b09433da234d09c70833",
+      "fingerprint": "bffe4c90f924b959868dd9b1024293299f6c9434ea25b7c346d7459cd50f59a7"
+    },
+    {
+      "key": "court_plan",
+      "kind": "reply",
+      "url": "/audio/reply-court-plan-court-trials-7885ca41a4db.mp3",
+      "seconds": 8.472,
+      "bytes": 101996,
+      "text_sha256": "6053c3b806b7c11796ce6fbf9027981b88ec50717d10ed8f7f642290dedf400e",
+      "fingerprint": "7885ca41a4dbc1ed1c78cac38171ce56f80007b0ed1c8eaf224d204612154aa8"
+    },
+    {
+      "key": "court_plan",
+      "kind": "reply",
+      "url": "/audio/reply-court-plan-court-uncertainty-7406a4f14073.mp3",
+      "seconds": 10.176,
+      "bytes": 122444,
+      "text_sha256": "b3cb9ade0d676d9d659064319c8d141ed476d4910521226b04a41d3ef98d368b",
+      "fingerprint": "7406a4f140730631a0e2c51fbd21adbf106190e99d777f1178333c9c2221f556"
+    },
+    {
+      "key": "court_result",
+      "kind": "scene",
+      "url": "/audio/scene-court-result-dac140670455.mp3",
+      "seconds": 63.288,
+      "bytes": 759788,
+      "text_sha256": "e1111107fd07766ce9e976f00f879e393b0a01a26dcca1c6aaa2b40604deebfa",
+      "fingerprint": "dac140670455d7485cf38c257b30cdf991c9ac4a780af12350eb9d493fea19f1"
+    },
+    {
+      "key": "court_result",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-court-result-0b423ea3de15.mp3",
+      "seconds": 9.408,
+      "bytes": 113228,
+      "text_sha256": "dd876911efaa2f1392a146fcb6c29fd9f9ccd65f5ceac92da6648ba6f8bfceba",
+      "fingerprint": "0b423ea3de153edaa63fe181c69c8858e8a1d9bfb8637802f64080b0eeee1fc6"
+    },
+    {
+      "key": "court_result",
+      "kind": "choices",
+      "url": "/audio/choices-court-result-744122212291.mp3",
+      "seconds": 14.136,
+      "bytes": 169964,
+      "text_sha256": "a64bb84ef0b63b4769e12d8526b5515f38f8e4d08db5b0f95033354e0a78af1c",
+      "fingerprint": "744122212291f0b657482ded77a8ed8dd08ce0f57d13a0b75a241b52cd5375de"
+    },
+    {
+      "key": "court_result",
+      "kind": "reply",
+      "url": "/audio/reply-court-result-court-record-75a4b91cc2c3.mp3",
+      "seconds": 9.024,
+      "bytes": 108620,
+      "text_sha256": "a69794f7d8c4275a37946c4550e90929ea1961afcaff21c4f63518b4a03c3bef",
+      "fingerprint": "75a4b91cc2c3a0c02575347a20cb116be63e6190a445ccc7cf8fc3f74d72c6c2"
+    },
+    {
+      "key": "court_result",
+      "kind": "reply",
+      "url": "/audio/reply-court-result-court-card-50a4f199a73e.mp3",
+      "seconds": 8.976,
+      "bytes": 108044,
+      "text_sha256": "ad764b4fe1a65ca7a34e8eb6e7fd5281ee2c2aef84490f69dd050d258b31faa6",
+      "fingerprint": "50a4f199a73edc21ef685fc5af041b43209271146dee56667bea02fa35dfe389"
+    },
+    {
+      "key": "court_result",
+      "kind": "reply",
+      "url": "/audio/reply-court-result-court-invite-91804f4e78c1.mp3",
+      "seconds": 9.816,
+      "bytes": 118124,
+      "text_sha256": "8441ed54d6908c71214f5a27fd2df3015de369576417bff5954032d23071a0d8",
+      "fingerprint": "91804f4e78c1e159a157c5baff4098277fc6b1c57a6d83191267fa8c59b99a56"
+    },
+    {
+      "key": "diner",
+      "kind": "scene",
+      "url": "/audio/scene-diner-f2ece9ba7cf5.mp3",
+      "seconds": 73.2,
+      "bytes": 878732,
+      "text_sha256": "c41b8f13abd220ba5bb6b3a14d63303dd2d71c16b8c3ebacada9e0a2bc65f8db",
+      "fingerprint": "f2ece9ba7cf51df96750f682de689591bf1b266003b84611fa1c34171f2ea934"
+    },
+    {
+      "key": "diner",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-diner-aa515b2cd5be.mp3",
+      "seconds": 9.984,
+      "bytes": 120140,
+      "text_sha256": "cc663abde6b7b6662fb07bb39fce9bb57ba7295cd81fbf5eac8c6df654a5efc8",
+      "fingerprint": "aa515b2cd5be60f3add7ae14d51bb23df76c81621c7ce848415d8728b427f48a"
+    },
+    {
+      "key": "diner",
+      "kind": "choices",
+      "url": "/audio/choices-diner-654811318c1c.mp3",
+      "seconds": 17.472,
+      "bytes": 209996,
+      "text_sha256": "e7b4cdd58f3d04aa788115f71c9dc940c81cc5b85356967993d0e40e33f71f9b",
+      "fingerprint": "654811318c1c00083d5d257e30fa70cfe1abf61ae27215b1fdfc0acb4a7984bc"
+    },
+    {
+      "key": "diner",
+      "kind": "reply",
+      "url": "/audio/reply-diner-diner-simple-b6017f625e57.mp3",
+      "seconds": 12.216,
+      "bytes": 146924,
+      "text_sha256": "cde4b4d2a2cc367785b36e13e3695d608c84bc07f1498f438d55f1051984ea3b",
+      "fingerprint": "b6017f625e57979d1a1d46149834076cedcd2d6c16f7d21d8f59e40cf4cbd36f"
+    },
+    {
+      "key": "diner",
+      "kind": "reply",
+      "url": "/audio/reply-diner-diner-feast-ba56ed728917.mp3",
+      "seconds": 9.408,
+      "bytes": 113228,
+      "text_sha256": "8953364a7d9ef012203c0dc924841fcbdb8c5b1d4759774e9ecf0e9760a50fc8",
+      "fingerprint": "ba56ed728917f4db2222cbc6a24ec89ff51ee030d84484107ea2bafaa12b9bae"
+    },
+    {
+      "key": "diner",
+      "kind": "reply",
+      "url": "/audio/reply-diner-diner-beans-1461266e81d7.mp3",
+      "seconds": 13.152,
+      "bytes": 158156,
+      "text_sha256": "036aebe84ef8c0361ecd34a412ec213f7d4103c65cb9a681fa05986e7a7e483a",
+      "fingerprint": "1461266e81d7b4f972322bf47ff20bb1a6ed85cbbdc4dd567671ef9cfd4d6b01"
+    },
+    {
+      "key": "beans",
+      "kind": "scene",
+      "url": "/audio/scene-beans-da195b3ef225.mp3",
+      "seconds": 65.52,
+      "bytes": 786572,
+      "text_sha256": "bf07fb66c04c18d7a895f03c13bfa747df3caee750f58f9cca19d864a07e5b89",
+      "fingerprint": "da195b3ef2257f23260fdd760e593564a7cc951d9e31e7b25e07cc95d61445cb"
+    },
+    {
+      "key": "beans",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-beans-4b5c99263eb3.mp3",
+      "seconds": 10.416,
+      "bytes": 125324,
+      "text_sha256": "f9f8e1291c7b1b285c5a7b7ed4defb8b82935213fc97ee03f6171e7c12dfe4c2",
+      "fingerprint": "4b5c99263eb3a45f71f0c1c627c3680b5817cccd92b7daff7c9a078d0c5b0800"
+    },
+    {
+      "key": "beans",
+      "kind": "choices",
+      "url": "/audio/choices-beans-ee52f811a6cc.mp3",
+      "seconds": 15.288,
+      "bytes": 183788,
+      "text_sha256": "b53961afd3eca7d30689041c2350f95c8c9cc83e0aac91befe3bbd93129502e3",
+      "fingerprint": "ee52f811a6cc617df4b6c406acac0eaf22652ef2527f077f77491d9ea00c4697"
+    },
+    {
+      "key": "beans",
+      "kind": "reply",
+      "url": "/audio/reply-beans-beans-check-a99f25158f24.mp3",
+      "seconds": 8.184,
+      "bytes": 98540,
+      "text_sha256": "7ec006ce9877c00fbe31fb7070b8f716d3f502c5682de13fad6ecb2b7db625d2",
+      "fingerprint": "a99f25158f24394239f00db3863b32566e51881dca953f7cf8e1232f318c7f84"
+    },
+    {
+      "key": "beans",
+      "kind": "reply",
+      "url": "/audio/reply-beans-beans-team-a0c50916286a.mp3",
+      "seconds": 11.208,
+      "bytes": 134828,
+      "text_sha256": "4a65ad07417bf598fa5d08368798e70ce1be11266055fcb61b27cb8024a8d233",
+      "fingerprint": "a0c50916286adde72b0715920337e8dd08a14e63cecd71438e716638bd04b3ca"
+    },
+    {
+      "key": "beans",
+      "kind": "reply",
+      "url": "/audio/reply-beans-beans-ask-c41af7630c19.mp3",
+      "seconds": 9.48,
+      "bytes": 114092,
+      "text_sha256": "4d4fb465ff46bd01c35dc9c8587ecb7b4d1414e5a42533f8f0d2e08672f7e98b",
+      "fingerprint": "c41af7630c19bb3a9a18afa8cc32dbf0441fdd15cff590ec01ee08473bd73a69"
+    },
+    {
+      "key": "pouch",
+      "kind": "scene",
+      "url": "/audio/scene-pouch-05a0c8ed227e.mp3",
+      "seconds": 65.568,
+      "bytes": 787148,
+      "text_sha256": "6ce4d6eb4df0c0a86b60418b4d2e0f11dc7e3fe81d6cbb0b23c0fb8854a16ec1",
+      "fingerprint": "05a0c8ed227eb3d25eff7726ce6d06c93ff823cc69c89334ba003ac35a16ccd7"
+    },
+    {
+      "key": "pouch",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-pouch-1457e3574b76.mp3",
+      "seconds": 9.432,
+      "bytes": 113516,
+      "text_sha256": "0918c6345359cf544c64535705115ba77522b0c62f84a3118060241715b61107",
+      "fingerprint": "1457e3574b768ceefd03fd579e6725f953ee39b3d503691b408df5f5a01b4253"
+    },
+    {
+      "key": "pouch",
+      "kind": "choices",
+      "url": "/audio/choices-pouch-6b718617c040.mp3",
+      "seconds": 14.136,
+      "bytes": 169964,
+      "text_sha256": "1e49e1e611b06dd437e6c5375c2056913354e14075d943fb97e07d52ffd5f0b5",
+      "fingerprint": "6b718617c04030e41a5db5fa96a73019681b580e7fd12853b4c193c8add628bc"
+    },
+    {
+      "key": "pouch",
+      "kind": "reply",
+      "url": "/audio/reply-pouch-pouch-investigate-6bddd1ee3114.mp3",
+      "seconds": 7.632,
+      "bytes": 91916,
+      "text_sha256": "632f89c58cb24231b395a718bcee3f083dde30f20975baa75a7d712472f67901",
+      "fingerprint": "6bddd1ee3114fbfda6922630f0d684fc015e7dd8bfff9ae2742347d140bcedfc"
+    },
+    {
+      "key": "pouch",
+      "kind": "reply",
+      "url": "/audio/reply-pouch-pouch-dog-090c9c5f06e5.mp3",
+      "seconds": 10.368,
+      "bytes": 124748,
+      "text_sha256": "d19783886dc9a91a0a4bfb3a0028ff88469db1c4f34ab26f356dcab49f1be93c",
+      "fingerprint": "090c9c5f06e5825a2d303f893158d5a20ac291f3b7a9014f3f72495a4857e3da"
+    },
+    {
+      "key": "pouch",
+      "kind": "reply",
+      "url": "/audio/reply-pouch-pouch-backstage-2a8ca3cbda45.mp3",
+      "seconds": 7.56,
+      "bytes": 91052,
+      "text_sha256": "0351d00300cedbff06dc01464f6044433a5c0cae5ab7d1f220a82c8865693bce",
+      "fingerprint": "2a8ca3cbda45bf3acde22955b461c4f19f1fc036f50e01a31d53a8bdcdcddc7b"
+    },
+    {
+      "key": "paper_trail",
+      "kind": "scene",
+      "url": "/audio/scene-paper-trail-6fa384fac931.mp3",
+      "seconds": 62.232,
+      "bytes": 747116,
+      "text_sha256": "0d805dc229162b8ce4df0a1c264d2e929c914262edb62a2d8f3da3b18007e7cd",
+      "fingerprint": "6fa384fac931baf2ce855b3165879094ce08df8c503dbf0006e8bb8d40ef4419"
+    },
+    {
+      "key": "paper_trail",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-paper-trail-8caed66c5ffc.mp3",
+      "seconds": 9.648,
+      "bytes": 116108,
+      "text_sha256": "0f0cb9d6f1a5cb749e894a01454a10f6093f836bdef1312443d9c117ee0bfb29",
+      "fingerprint": "8caed66c5ffcf59039069cf0cae789bd2d02048485de1c99a675b53738653304"
+    },
+    {
+      "key": "paper_trail",
+      "kind": "choices",
+      "url": "/audio/choices-paper-trail-0254df4c87f0.mp3",
+      "seconds": 14.208,
+      "bytes": 170828,
+      "text_sha256": "5f31cd429e8f835130bcefef0ade96ffe911a00b92aa8b137473b4fde6eefac9",
+      "fingerprint": "0254df4c87f044941b3dc3462e7a80a4f3fd0cd6b5ab028ed46a28a13963be89"
+    },
+    {
+      "key": "paper_trail",
+      "kind": "reply",
+      "url": "/audio/reply-paper-trail-trail-master-62b96e5de7fa.mp3",
+      "seconds": 10.008,
+      "bytes": 120428,
+      "text_sha256": "12660c1764b8385631f539a2ec430466d51816fee8485d1affdeeca292e5e314",
+      "fingerprint": "62b96e5de7fa3e520003a9532c862caade9562131776108b46f6d49634d58a2a"
+    },
+    {
+      "key": "paper_trail",
+      "kind": "reply",
+      "url": "/audio/reply-paper-trail-trail-differences-ef973a312b11.mp3",
+      "seconds": 10.992,
+      "bytes": 132236,
+      "text_sha256": "7fd1ff67806d359d01c7b610d7cd113ba34412dba31cf6806b1b532feddba297",
+      "fingerprint": "ef973a312b11972048df98a4525643e05c6cfe770a3f9bcf3d50b9a236cf10f5"
+    },
+    {
+      "key": "paper_trail",
+      "kind": "reply",
+      "url": "/audio/reply-paper-trail-trail-running-4c9592abf247.mp3",
+      "seconds": 8.4,
+      "bytes": 101132,
+      "text_sha256": "ca4397728ab5bf90d1ecc81917f124d15452ff867a3e67ac0f25a9c45bb4d5ee",
+      "fingerprint": "4c9592abf24761f818a2f460d90618cb56946a9cb6d058466cc9f9089d6befa6"
+    },
+    {
+      "key": "timestamp",
+      "kind": "scene",
+      "url": "/audio/scene-timestamp-35cdff44483c.mp3",
+      "seconds": 63.384,
+      "bytes": 760940,
+      "text_sha256": "cf041cdc8cc715aabfb603ba5d960b20482353f7e80d8fd48b51febe3555b299",
+      "fingerprint": "35cdff44483c1e9e57af2d306c78474b8159c0f89f860592a0b1bfb6d764aded"
+    },
+    {
+      "key": "timestamp",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-timestamp-9cec6f067fb0.mp3",
+      "seconds": 9.144,
+      "bytes": 110060,
+      "text_sha256": "8ee9c9595b97c573ef79472d0de0d2176aaca65679a41abc1f41390557a64c75",
+      "fingerprint": "9cec6f067fb0c42dcf652dd0d0d6a7f9e9e99d0e6a823f9bf11b74aa9e83a7f4"
+    },
+    {
+      "key": "timestamp",
+      "kind": "choices",
+      "url": "/audio/choices-timestamp-55a368bdef61.mp3",
+      "seconds": 13.752,
+      "bytes": 165356,
+      "text_sha256": "bf61ba970be9cd93ecc8c83457b33db55674b266cb90c0fe4625febbfd0237a8",
+      "fingerprint": "55a368bdef61d1b07f477fc44c7d4cf4e3aa2563f583e3244b762c22e3ac2c84"
+    },
+    {
+      "key": "timestamp",
+      "kind": "reply",
+      "url": "/audio/reply-timestamp-time-log-92e9c982bb56.mp3",
+      "seconds": 11.064,
+      "bytes": 133100,
+      "text_sha256": "d0b58d9027f0c60e62f8f366afda00d86948496fc325de54bd83e0aeed5d70d4",
+      "fingerprint": "92e9c982bb567c13134109928c05e363024a405fa14f5018873de6a5aee8b819"
+    },
+    {
+      "key": "timestamp",
+      "kind": "reply",
+      "url": "/audio/reply-timestamp-time-gap-dcc2d0f4664f.mp3",
+      "seconds": 8.664,
+      "bytes": 104300,
+      "text_sha256": "45cc1bda1ad052a7eb98366888210c22abcc87d01488efb1ea22072555ee0bbb",
+      "fingerprint": "dcc2d0f4664f9125e6e49b2648044e992b1eb8ce0e84a59fd70d662a462bb857"
+    },
+    {
+      "key": "timestamp",
+      "kind": "reply",
+      "url": "/audio/reply-timestamp-time-speak-33bee4e92d85.mp3",
+      "seconds": 8.688,
+      "bytes": 104588,
+      "text_sha256": "6122e904763e165a396adaf9e78b03560b98df09431ac44fe9a27892ae25d635",
+      "fingerprint": "33bee4e92d85e5fa218364a3af62c244097f12659f737930a2256533fde8b3a3"
+    },
+    {
+      "key": "witness",
+      "kind": "scene",
+      "url": "/audio/scene-witness-6ddfc4060785.mp3",
+      "seconds": 63.888,
+      "bytes": 766988,
+      "text_sha256": "e08e5f32a4727e0c5401f0df0e99116ac1bb591823ee2a2fd6684efaac6345e4",
+      "fingerprint": "6ddfc40607855d72f586c885065abdcdb1c3f0e22f95ebdab74d56ccc08c5045"
+    },
+    {
+      "key": "witness",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-witness-56ad12e0f908.mp3",
+      "seconds": 8.952,
+      "bytes": 107756,
+      "text_sha256": "edd70c996fa1244ac41e339f6ba3c75c7b60b135ee3f517c8b71f05c9acc5707",
+      "fingerprint": "56ad12e0f908da585ad3460c94d4702824c9c13de86ddce0c293cea8b99defd5"
+    },
+    {
+      "key": "witness",
+      "kind": "choices",
+      "url": "/audio/choices-witness-0f0b90d66c45.mp3",
+      "seconds": 17.088,
+      "bytes": 205388,
+      "text_sha256": "46718c4de7192b8d335e915fca6c8f89a465316432aada16c27758804f6ee15e",
+      "fingerprint": "0f0b90d66c459f15541d706c1228960c11c3442012b02f2245e8dc493a528782"
+    },
+    {
+      "key": "witness",
+      "kind": "reply",
+      "url": "/audio/reply-witness-witness-verify-62d82230834d.mp3",
+      "seconds": 12.648,
+      "bytes": 152108,
+      "text_sha256": "4ba5a87bb34bceead387bc19893f39cac3bea920327f009dc3eb2931a09c0a7c",
+      "fingerprint": "62d82230834d7b0fbc4b38b6ea3ab0a0513264c88ee55e65d9e3055539927d62"
+    },
+    {
+      "key": "witness",
+      "kind": "reply",
+      "url": "/audio/reply-witness-witness-max-30765c21af3b.mp3",
+      "seconds": 7.536,
+      "bytes": 90764,
+      "text_sha256": "bbc2eec30a8454b75d51cd5f4f7f082d95de2a3996977b8afeb53ef4af2aedaf",
+      "fingerprint": "30765c21af3b2c2cd17ebf66a9a72f54e23f7e5710c9b0f115e9d85dc8fd979b"
+    },
+    {
+      "key": "witness",
+      "kind": "reply",
+      "url": "/audio/reply-witness-witness-update-233257b9cd14.mp3",
+      "seconds": 9.12,
+      "bytes": 109772,
+      "text_sha256": "1c7d5dd423bc8e26f2eef5d2b279df6a829649d80e9673dfcec0ee5b31a2af4a",
+      "fingerprint": "233257b9cd1448d939a2863f30744b79d962f2fc81c00f6ae25a2a178c54f29e"
+    },
+    {
+      "key": "dog_corner",
+      "kind": "scene",
+      "url": "/audio/scene-dog-corner-82889fa34d8a.mp3",
+      "seconds": 60.288,
+      "bytes": 723788,
+      "text_sha256": "8942f3d11c730bc770a2123e043cc98d938bbc086f0a5668c5d156ed3e2153ba",
+      "fingerprint": "82889fa34d8a5fccd944a057b5330268c030dfd5dcfd7462de5d89f5165898b0"
+    },
+    {
+      "key": "dog_corner",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-dog-corner-4d80e5a1b991.mp3",
+      "seconds": 8.52,
+      "bytes": 102572,
+      "text_sha256": "c4e3e0d059073ba6d89d53688f1d52e2c48bb91855b24260f46ccdd76e639382",
+      "fingerprint": "4d80e5a1b991708a9e1bd511e57f54e416738ab8cc27767f476e057a08e97408"
+    },
+    {
+      "key": "dog_corner",
+      "kind": "choices",
+      "url": "/audio/choices-dog-corner-d4b1efb95660.mp3",
+      "seconds": 14.616,
+      "bytes": 175724,
+      "text_sha256": "3ee57aac222fcfbde236db75c4aefc97640d58d76581422c431d04828ed40653",
+      "fingerprint": "d4b1efb9566093be2ed51cf9828b23fb4612254b67d5a9d7a91ac4a9749ac9b3"
+    },
+    {
+      "key": "dog_corner",
+      "kind": "reply",
+      "url": "/audio/reply-dog-corner-dog-boundary-7e665e6664fe.mp3",
+      "seconds": 8.976,
+      "bytes": 108044,
+      "text_sha256": "47a21c397770510cf5565c43a2ef58c3b6bad3acab5abd42d2236130297503c7",
+      "fingerprint": "7e665e6664fe04d896b83df0c7d9eb05122b8ea8110f2e7df48639aa9f9eb502"
+    },
+    {
+      "key": "dog_corner",
+      "kind": "reply",
+      "url": "/audio/reply-dog-corner-dog-private-61f7d806b696.mp3",
+      "seconds": 9.048,
+      "bytes": 108908,
+      "text_sha256": "af8cdaf67274602ada033a510887c044d15b6d42eaea3b25d6324b38d4ae2988",
+      "fingerprint": "61f7d806b696a13e8afe6c78a8ef74da9d5e6fad251c743306e004792ce4869d"
+    },
+    {
+      "key": "dog_corner",
+      "kind": "reply",
+      "url": "/audio/reply-dog-corner-dog-logistics-bc95b478f345.mp3",
+      "seconds": 10.152,
+      "bytes": 122156,
+      "text_sha256": "9b91379eeb510becc9def4bdb07910a2fd67292e63cf02d0fed5873f4b00695a",
+      "fingerprint": "bc95b478f345bf3b47d40c59e11a41be0befad58b3dd958c8de0bdd5f358f2ec"
+    },
+    {
+      "key": "weights_room",
+      "kind": "scene",
+      "url": "/audio/scene-weights-room-dc837967fa74.mp3",
+      "seconds": 66.528,
+      "bytes": 798668,
+      "text_sha256": "978bd149216c9eb9fcaf3c5e02516a2d18d8049ef2667e6a4a4918684194bbd1",
+      "fingerprint": "dc837967fa74ec3f6c0a586992c70af08d12f0e411cee37477ce3d447452ec85"
+    },
+    {
+      "key": "weights_room",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-weights-room-1757ed0511f8.mp3",
+      "seconds": 11.76,
+      "bytes": 141452,
+      "text_sha256": "83fb35850e6b60cc1df475cb66b595f8e14c46076505a628ef84dc9b1a42db61",
+      "fingerprint": "1757ed0511f858ff0cba90051360a6e2a28a5aee42d68ad0577ffa2d27df141f"
+    },
+    {
+      "key": "weights_room",
+      "kind": "choices",
+      "url": "/audio/choices-weights-room-ef8f56d4a123.mp3",
+      "seconds": 15.12,
+      "bytes": 181772,
+      "text_sha256": "a798080d4d5d631d14dd59a06902a56e67d948fb269ebfe83b05d5dcd101fac0",
+      "fingerprint": "ef8f56d4a1232beb5a27baff43ed9f316f8f086c7609bd3b5cf3648fd741030d"
+    },
+    {
+      "key": "weights_room",
+      "kind": "reply",
+      "url": "/audio/reply-weights-room-weights-sequence-4ba188dc0f6b.mp3",
+      "seconds": 6.936,
+      "bytes": 83564,
+      "text_sha256": "ef20a7da91d58860e32c39d9a85fb1dbb7be4783081807d15851b59aab79d80f",
+      "fingerprint": "4ba188dc0f6b5ff88b81dec3066ec190bf7ac30022b4ff80ac787c32b94491ed"
+    },
+    {
+      "key": "weights_room",
+      "kind": "reply",
+      "url": "/audio/reply-weights-room-weights-math-7a972afd7068.mp3",
+      "seconds": 11.496,
+      "bytes": 138284,
+      "text_sha256": "67ad56ddd8560b0f2d5f373ef45c44b8499487da9be133b877180604ce25adf0",
+      "fingerprint": "7a972afd7068109f727994db5e613a726338878e41f86c8f3069f2f9bdc6565d"
+    },
+    {
+      "key": "weights_room",
+      "kind": "reply",
+      "url": "/audio/reply-weights-room-weights-observe-39ef1b3ee56f.mp3",
+      "seconds": 8.928,
+      "bytes": 107468,
+      "text_sha256": "f842b0bd7be9d991a6dd0fce2f2c42bc427a2ee5cb96ef15abb6e1ed1d9c580a",
+      "fingerprint": "39ef1b3ee56f2a31ce6881164e4c9a3e9171865c23b98acd8b450cdfc953605a"
+    },
+    {
+      "key": "plate_check",
+      "kind": "scene",
+      "url": "/audio/scene-plate-check-dbdeda9e9eed.mp3",
+      "seconds": 65.424,
+      "bytes": 785420,
+      "text_sha256": "2469da87a68f85daade81afeabcd813af6299cedabf3bdb591a97b8f328d5471",
+      "fingerprint": "dbdeda9e9eedb9915008a027097d468d929e7f47770264f0e959f97b449d3ae2"
+    },
+    {
+      "key": "plate_check",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-plate-check-ed06bb3fc4b9.mp3",
+      "seconds": 9.912,
+      "bytes": 119276,
+      "text_sha256": "023921d312f5ea1c4e51bc770077e4a7780eb19d4dcc48748f5ae7db5729f2fe",
+      "fingerprint": "ed06bb3fc4b96511256f392928903a617e55d4cedec48fdf11f78a2e2ea18eb6"
+    },
+    {
+      "key": "plate_check",
+      "kind": "choices",
+      "url": "/audio/choices-plate-check-9e09097bf602.mp3",
+      "seconds": 16.128,
+      "bytes": 193868,
+      "text_sha256": "cc8706287c9658489a7d8cf318ae92cbd195d037ce94b5e49610eaa5df383d4a",
+      "fingerprint": "9e09097bf602ffb6f26dc069d451ae957e2e61051c852077b769379af1f11416"
+    },
+    {
+      "key": "plate_check",
+      "kind": "reply",
+      "url": "/audio/reply-plate-check-plate-clip-6d287754cbbe.mp3",
+      "seconds": 7.464,
+      "bytes": 89900,
+      "text_sha256": "aebfbbe37d433eccc7ec644c55cb9e16baa9bbc5aa37ebf2882c0d24fbec6ac7",
+      "fingerprint": "6d287754cbbea57dc689a04004871aa1297ea64a0d931eba4a7dea78ef34ef78"
+    },
+    {
+      "key": "plate_check",
+      "kind": "reply",
+      "url": "/audio/reply-plate-check-plate-plan-9b08fa9a3cdc.mp3",
+      "seconds": 9.312,
+      "bytes": 112076,
+      "text_sha256": "ed794eca590759849258e97362ae205a86002a6041873b49c17eff739a39c6b6",
+      "fingerprint": "9b08fa9a3cdc182f25dc1be9c4150015d8c0e187b172b37084261e5a83e72737"
+    },
+    {
+      "key": "plate_check",
+      "kind": "reply",
+      "url": "/audio/reply-plate-check-plate-include-e598f678dbb8.mp3",
+      "seconds": 9.528,
+      "bytes": 114668,
+      "text_sha256": "d9094ac7f60c8b17a1ef30e59c39d1b06f3a0d2f35af48b3b51570db2eecf65a",
+      "fingerprint": "e598f678dbb8e309db7741cca6e1e175ffa37bfa5105b87fe19a251c8da02110"
+    },
+    {
+      "key": "backstage",
+      "kind": "scene",
+      "url": "/audio/scene-backstage-3de240c1072d.mp3",
+      "seconds": 63.096,
+      "bytes": 757484,
+      "text_sha256": "a2b8b26e73b3d78dc8905cc70f3a3f58044bd6cd5cd9855529350c5ecd06285f",
+      "fingerprint": "3de240c1072de6b9b487d855880412a19b2a98d3da07bb9b752b12a1abc3fe11"
+    },
+    {
+      "key": "backstage",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-backstage-0298b1d38436.mp3",
+      "seconds": 9.6,
+      "bytes": 115532,
+      "text_sha256": "1e291ca7cdcedf47c6dc3772333bc0b137e90cb53ed79fa26a08749a98b2dee2",
+      "fingerprint": "0298b1d3843650e9fd82080411137d7b56ab81724540c8d8519a94ee7ee1ea42"
+    },
+    {
+      "key": "backstage",
+      "kind": "choices",
+      "url": "/audio/choices-backstage-3627ed8461b2.mp3",
+      "seconds": 15.312,
+      "bytes": 184076,
+      "text_sha256": "9cabdc1b635a23bd36c256c159ceb0f1e0f64bac787e6c491c043ac5bb0a049b",
+      "fingerprint": "3627ed8461b2c880b2517cfa760ea59b6f0644caf9b2d9fc1927efd8ef378b0d"
+    },
+    {
+      "key": "backstage",
+      "kind": "reply",
+      "url": "/audio/reply-backstage-backstage-master-90a707d2eb4f.mp3",
+      "seconds": 6.768,
+      "bytes": 81548,
+      "text_sha256": "f572e26faafa97eb76df33f0d50e7e2a0c21f0aa70e3956ad8de20a0fdcb5500",
+      "fingerprint": "90a707d2eb4fbba631505ea7c0c1a66b9cde5d083572892708f6d7d7499eb706"
+    },
+    {
+      "key": "backstage",
+      "kind": "reply",
+      "url": "/audio/reply-backstage-backstage-signs-3db49b69e590.mp3",
+      "seconds": 8.136,
+      "bytes": 97964,
+      "text_sha256": "451d997a93d3a2ab536b06b7179e193165d00da21016a127b3acfe0cb7b7d64f",
+      "fingerprint": "3db49b69e59075b1077d8581c41d95a643bb4414bd6fada2e60a0d6f05a133dc"
+    },
+    {
+      "key": "backstage",
+      "kind": "reply",
+      "url": "/audio/reply-backstage-backstage-credits-0070b75179c8.mp3",
+      "seconds": 9.12,
+      "bytes": 109772,
+      "text_sha256": "85714a3ce4ec3c1d6508cdf3383418321c243511c38b99dcd5b6493554b67b37",
+      "fingerprint": "0070b75179c8b48291b5bc49f23fe484f669af259dd67c646491f3b2017dfe99"
+    },
+    {
+      "key": "roster_repair",
+      "kind": "scene",
+      "url": "/audio/scene-roster-repair-ff0ba39b2822.mp3",
+      "seconds": 62.496,
+      "bytes": 750284,
+      "text_sha256": "ad7f5a762912c7ad949f63f1b60879e7fe399c593ec2ea5541e428ca60c2aa4c",
+      "fingerprint": "ff0ba39b2822eaebaca1eefa071b8b68f7a6a9de7a035cfdc7742be7d23709e9"
+    },
+    {
+      "key": "roster_repair",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-roster-repair-0f3b59739443.mp3",
+      "seconds": 9.528,
+      "bytes": 114668,
+      "text_sha256": "46850fe4186cb9f9ce8f08c7216695c41e3e31bef52a67677025f82574577129",
+      "fingerprint": "0f3b5973944389a152b72305a6116467cf6ff674c590e131ba81d297e5a2e5de"
+    },
+    {
+      "key": "roster_repair",
+      "kind": "choices",
+      "url": "/audio/choices-roster-repair-0ea0b7e9c8c2.mp3",
+      "seconds": 14.64,
+      "bytes": 176012,
+      "text_sha256": "096d109c9bd3155023502a082a1cfb27bd4f4b202c6c814f2e1c51673b242148",
+      "fingerprint": "0ea0b7e9c8c216116e5ccf3173533db4c9781a54afa5463ac9e7c00cc2729481"
+    },
+    {
+      "key": "roster_repair",
+      "kind": "reply",
+      "url": "/audio/reply-roster-repair-roster-print-04c02c319501.mp3",
+      "seconds": 7.848,
+      "bytes": 94508,
+      "text_sha256": "25ed74bb4919de506bbec0382ee446fa401982283891887e042ae2672a68c67a",
+      "fingerprint": "04c02c3195010fc634ab825e1450db4a27c1987cad6632d4dcd9d70cb17d9cc8"
+    },
+    {
+      "key": "roster_repair",
+      "kind": "reply",
+      "url": "/audio/reply-roster-repair-roster-handwrite-93b71965f83d.mp3",
+      "seconds": 6.864,
+      "bytes": 82700,
+      "text_sha256": "e15ee0411dbd9d5d49a69825289d589ab956e472473913c1ec5ec6b33685cc7c",
+      "fingerprint": "93b71965f83d89a4adbddd9431866dcb8b0b82455e4b445d6ae0ba57df8d74d1"
+    },
+    {
+      "key": "roster_repair",
+      "kind": "reply",
+      "url": "/audio/reply-roster-repair-roster-announce-8a18de36bf78.mp3",
+      "seconds": 10.248,
+      "bytes": 123308,
+      "text_sha256": "109fb20520eded2acf94f7ff19213fa3ee88928a524274918fca17b2c265fd7a",
+      "fingerprint": "8a18de36bf78e6dfeae4c726ec33d450fefae080087e1ea247f608b84d50796f"
+    },
+    {
+      "key": "tech_fix",
+      "kind": "scene",
+      "url": "/audio/scene-tech-fix-c248637c2d03.mp3",
+      "seconds": 67.392,
+      "bytes": 809036,
+      "text_sha256": "2ce10062031edaa2426d91330e6780a10083b920e6d5911d45c147c7ce9eb8ff",
+      "fingerprint": "c248637c2d0348030bfdfa0e2ba39cea3bd20a1ca8dec127a5a6bc04b5b15c5d"
+    },
+    {
+      "key": "tech_fix",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-tech-fix-fc96405283ee.mp3",
+      "seconds": 11.352,
+      "bytes": 136556,
+      "text_sha256": "904d4e21e7feb397193657f9ff667d63caf9cdc4011617903eaa147edf7f8853",
+      "fingerprint": "fc96405283eec49ff3f24574473013b7e3ff06de48e57b5a0981264bc276b97b"
+    },
+    {
+      "key": "tech_fix",
+      "kind": "choices",
+      "url": "/audio/choices-tech-fix-72825bb69328.mp3",
+      "seconds": 16.464,
+      "bytes": 197900,
+      "text_sha256": "8626d00f04028c95c7bf3cb5331ddae1a25dbe95f49b086ad2e21ebec22cee96",
+      "fingerprint": "72825bb693288bc6155650533b0e243b2a967c8338e8916f97efff34a4633792"
+    },
+    {
+      "key": "tech_fix",
+      "kind": "reply",
+      "url": "/audio/reply-tech-fix-tech-cable-741894f2d892.mp3",
+      "seconds": 8.352,
+      "bytes": 100556,
+      "text_sha256": "d19e02bf9d843755ac3716962cfc2d5f021735c3def40c536794fd9b239ae809",
+      "fingerprint": "741894f2d892b12c5426ce3ee60175c0d258245289080a639d4ab205bfa65828"
+    },
+    {
+      "key": "tech_fix",
+      "kind": "reply",
+      "url": "/audio/reply-tech-fix-tech-paper-69a12aac4635.mp3",
+      "seconds": 9.48,
+      "bytes": 114092,
+      "text_sha256": "4a17df505729d2c99134990a3a04e4eb3888f08a2f621185d94f05db13948341",
+      "fingerprint": "69a12aac46353bcb092aaa97458ee2c5f8ca0dc5e9051c81bfbb199d67a5c79d"
+    },
+    {
+      "key": "tech_fix",
+      "kind": "reply",
+      "url": "/audio/reply-tech-fix-tech-mascot-afc815c5800a.mp3",
+      "seconds": 9.36,
+      "bytes": 112652,
+      "text_sha256": "ae6d2f17e144c06556e9a1ac054d3c1b586f6af8c1366d864ca3ab7dcbd6290f",
+      "fingerprint": "afc815c5800a39ecb90ec67715409e469b496bebf5b3b2a954ba27d000ee1cfe"
+    },
+    {
+      "key": "regroup",
+      "kind": "scene",
+      "url": "/audio/scene-regroup-c86e0248cd3e.mp3",
+      "seconds": 86.328,
+      "bytes": 1036268,
+      "text_sha256": "51f83523b0beb63eea9ba1468dce3215cd63dcaff8e5ff16c38a7fb0df77e951",
+      "fingerprint": "c86e0248cd3e6eeb8bb94b8d1797b0a55bca8a703799c572d1863f90ae429ef4"
+    },
+    {
+      "key": "regroup",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-regroup-e85cd3404d21.mp3",
+      "seconds": 9.264,
+      "bytes": 111500,
+      "text_sha256": "5dd443abd008db47c827b918866b9afab85ce0283d5b3e2f954f65bee36acbc4",
+      "fingerprint": "e85cd3404d219cca27cb88b3cb5d4ee5b9e0d89a7e8d195b618bf91c7238c136"
+    },
+    {
+      "key": "regroup",
+      "kind": "choices",
+      "url": "/audio/choices-regroup-0a1b5ecb2b64.mp3",
+      "seconds": 15.936,
+      "bytes": 191564,
+      "text_sha256": "a70390302979d7552dd8fa3a89ad4edaa05a3ba9f3e6e03974b88eca9a4b83a7",
+      "fingerprint": "0a1b5ecb2b642ea6196b59bf8fecbd281462069c6aad7e5039e6771170ce320d"
+    },
+    {
+      "key": "regroup",
+      "kind": "reply",
+      "url": "/audio/reply-regroup-regroup-evidence-b90d231cfbbb.mp3",
+      "seconds": 11.16,
+      "bytes": 134252,
+      "text_sha256": "545e99597199fd944ab769c51f08922e0553651a1d04af9f3c5bdb337e73b245",
+      "fingerprint": "b90d231cfbbbf693bafb6847d3e996e106bb88b5bf5f1e2b4ccfb963495cecb0"
+    },
+    {
+      "key": "regroup",
+      "kind": "reply",
+      "url": "/audio/reply-regroup-regroup-jobs-830ae6c94783.mp3",
+      "seconds": 9.432,
+      "bytes": 113516,
+      "text_sha256": "6c240865677604620bc25d62ad72fe7636dcd9b43815f93861433e7df41dbb92",
+      "fingerprint": "830ae6c947836bddd00cbdf5e50d9725396af5b15a653e3242a9c8399ed26a0c"
+    },
+    {
+      "key": "regroup",
+      "kind": "reply",
+      "url": "/audio/reply-regroup-regroup-ask-20a8bb13b050.mp3",
+      "seconds": 7.752,
+      "bytes": 93356,
+      "text_sha256": "5393a1fb684be46f7649a1e6ff68494b32af1b7b5f201ef60f1d0a250f4b4da5",
+      "fingerprint": "20a8bb13b050f1e538425f163aeec493b829a5bc0ccbe888db7da8008cf5f114"
+    },
+    {
+      "key": "showtime",
+      "kind": "scene",
+      "url": "/audio/scene-showtime-d7cc16a9dcae.mp3",
+      "seconds": 64.056,
+      "bytes": 769004,
+      "text_sha256": "3cee90f60071cb7afe409ffc7714e18521c63eb97f39525046e232519b4784ab",
+      "fingerprint": "d7cc16a9dcae0118e58fd23c66030a25913ba1be27397cc26ff0c4f2ef4f228a"
+    },
+    {
+      "key": "showtime",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-showtime-355647125787.mp3",
+      "seconds": 9.864,
+      "bytes": 118700,
+      "text_sha256": "152a9a96a07903751bc73d089d267a52126f98fd32ead03305799e8a70baeb9d",
+      "fingerprint": "355647125787ddf723d4b5721a9384f5ac8cf79235a68b2e2bae0332d91d17d8"
+    },
+    {
+      "key": "showtime",
+      "kind": "choices",
+      "url": "/audio/choices-showtime-9b1c26b10777.mp3",
+      "seconds": 15.864,
+      "bytes": 190700,
+      "text_sha256": "e8c402fedee43e7ef0c4d5e2eb861149ad5e61bde150d3bf2626d9f3d2e6a6dd",
+      "fingerprint": "9b1c26b10777e4ec4cc94c7b1c43c6759f9894cc0c888af7a399ca991e3595eb"
+    },
+    {
+      "key": "showtime",
+      "kind": "reply",
+      "url": "/audio/reply-showtime-show-private-539f21aea482.mp3",
+      "seconds": 7.44,
+      "bytes": 89612,
+      "text_sha256": "5c78336d56e72d16b423b5f5f87fbe1297b4cdcc92905c37a50df919beea87ca",
+      "fingerprint": "539f21aea482fa8cc654be8fa1dc27fd3f0f78892a86bc348ca3480c97cf1be1"
+    },
+    {
+      "key": "showtime",
+      "kind": "reply",
+      "url": "/audio/reply-showtime-show-repair-8b1883f488d9.mp3",
+      "seconds": 9.816,
+      "bytes": 118124,
+      "text_sha256": "bbf5d13d6e52717d00664fc76a18d1896383dd55eff48733418b00356b7a53c5",
+      "fingerprint": "8b1883f488d95a50197d7b78db43cae9b4830a73d48a2575a2f979a558264389"
+    },
+    {
+      "key": "showtime",
+      "kind": "reply",
+      "url": "/audio/reply-showtime-show-source-fa5d9e4bcada.mp3",
       "seconds": 7.2,
       "bytes": 86732,
-      "text_sha256": "8e56216407d0ac3518d9abb92aaffac3362970fe90afd2abed2c759611b2007e",
-      "fingerprint": "c1e1f11f0b7c7d48127e5b053d447d7921d26540b31890d7ab04d38ceb2ac6f3"
+      "text_sha256": "3f931ca6d05dddf38a7c72e61ea064885b88de9a9271b128e2ed087e130c39c6",
+      "fingerprint": "fa5d9e4bcada80012a5caa2838cbee9cbac2cacbb41637619f702dbc8b8e5510"
+    },
+    {
+      "key": "confront_matt",
+      "kind": "scene",
+      "url": "/audio/scene-confront-matt-8b64367bdd59.mp3",
+      "seconds": 64.56,
+      "bytes": 775052,
+      "text_sha256": "ee392524d79301197283d4d3e95983889d4c4376f1df6aa3dd0009ac1d7d67ea",
+      "fingerprint": "8b64367bdd59d588b06e92873040822ccce3f2129d32c5c82536671cd1b3bcc4"
+    },
+    {
+      "key": "confront_matt",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-confront-matt-1fc04c9616f1.mp3",
+      "seconds": 9.168,
+      "bytes": 110348,
+      "text_sha256": "00e92ca2e5718d30a030aadd26c134225b3c497f722a0f9eb8579b31ecf713ad",
+      "fingerprint": "1fc04c9616f1c3cdeeedffe7e8756d7272de1927784f6793969d6aea0eff8c8a"
+    },
+    {
+      "key": "confront_matt",
+      "kind": "choices",
+      "url": "/audio/choices-confront-matt-24b8ff3f7f99.mp3",
+      "seconds": 17.664,
+      "bytes": 212300,
+      "text_sha256": "97801ed6d3e6891206fff38537dfe3068a23734be351e724b00891843afa4ba3",
+      "fingerprint": "24b8ff3f7f99f80e8a6f559a39b1bfa67fd34a38d1a19661fa345dd1bd647dec"
+    },
+    {
+      "key": "confront_matt",
+      "kind": "reply",
+      "url": "/audio/reply-confront-matt-matt-correct-323f9ffef2ac.mp3",
+      "seconds": 11.28,
+      "bytes": 135692,
+      "text_sha256": "f46ca12271507cdc4756553e4feac999253073f9652dfb175e44e0b218a4d1c6",
+      "fingerprint": "323f9ffef2acd8faa10752c2965c16561bd3e4ca7236f6c2210658870a05e52e"
+    },
+    {
+      "key": "confront_matt",
+      "kind": "reply",
+      "url": "/audio/reply-confront-matt-matt-role-7dcbbc6341a6.mp3",
+      "seconds": 10.8,
+      "bytes": 129932,
+      "text_sha256": "6064305ca690260d600a9ab76c30b6788060c317561852b2dd82c21de96287a4",
+      "fingerprint": "7dcbbc6341a67d33e6b482cd6dde76f82bc22a7569e943659e308eb8b0e191ed"
+    },
+    {
+      "key": "confront_matt",
+      "kind": "reply",
+      "url": "/audio/reply-confront-matt-matt-report-a0371fc70a60.mp3",
+      "seconds": 9.936,
+      "bytes": 119564,
+      "text_sha256": "f0e88c745d586c686d3787016972b2eb6fae2d3b4934713bc072640040666f26",
+      "fingerprint": "a0371fc70a6016bc96784f1e717bbc1c9ae3224619fe585268239eec2961aa78"
+    },
+    {
+      "key": "restore_roster",
+      "kind": "scene",
+      "url": "/audio/scene-restore-roster-9029c395d967.mp3",
+      "seconds": 66.0,
+      "bytes": 792332,
+      "text_sha256": "ec520579a7ae030fd7cfb1c7a7f8d792f6e7632d2ebe1f4e9f652b50222590b5",
+      "fingerprint": "9029c395d9679c2dc8dfb067cd1bbf0e9100886955b008777710c2ac0022a221"
+    },
+    {
+      "key": "restore_roster",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-restore-roster-9288f4390bca.mp3",
+      "seconds": 9.0,
+      "bytes": 108332,
+      "text_sha256": "2feef53bf9378e8e0f15235c8773b09ce155ed268faa5a34dc38729c87b09c26",
+      "fingerprint": "9288f4390bca32075c27f71c8a9f50260baa5ba05d9e27a6121338c8f3b95f99"
+    },
+    {
+      "key": "restore_roster",
+      "kind": "choices",
+      "url": "/audio/choices-restore-roster-2a8c4bd64a8d.mp3",
+      "seconds": 18.12,
+      "bytes": 217772,
+      "text_sha256": "718800ac51bcba322a06b090f06290757731b9bd808bdc10ec5e92feb568be7f",
+      "fingerprint": "2a8c4bd64a8d8fae5db1e7d39d055dd4a1cde8be6065b5507c59fb618df040cf"
+    },
+    {
+      "key": "restore_roster",
+      "kind": "reply",
+      "url": "/audio/reply-restore-roster-restore-program-8c40845d1daa.mp3",
+      "seconds": 9.312,
+      "bytes": 112076,
+      "text_sha256": "62ac5318f065d8f3e1a3ab1a2783aedffc5c1b9c91b0565e0acae62ef9ad8bf1",
+      "fingerprint": "8c40845d1daa76bcc6020d8e9859951f1ac9869c774cbc00e4bb50a405be1316"
+    },
+    {
+      "key": "restore_roster",
+      "kind": "reply",
+      "url": "/audio/reply-restore-roster-restore-combine-a4e365109eb7.mp3",
+      "seconds": 10.776,
+      "bytes": 129644,
+      "text_sha256": "001d83c4c66999a85e5b88a16f9b4f7fd9a9446a235bd2069c426b99d7262809",
+      "fingerprint": "a4e365109eb72507bf23a1022cab3f0579e4d24a7a81cdeaadabe155476823e2"
+    },
+    {
+      "key": "restore_roster",
+      "kind": "reply",
+      "url": "/audio/reply-restore-roster-restore-mascot-8a98a10c8145.mp3",
+      "seconds": 11.64,
+      "bytes": 140012,
+      "text_sha256": "2b49ea6fac6e4d7763aa09e5b5ffc3566edaa138db706a296b399f2d326003ad",
+      "fingerprint": "8a98a10c8145cb93a679cfedf56a3b714d81678898f2acadcd963e008b5e5cc2"
+    },
+    {
+      "key": "verify_document",
+      "kind": "scene",
+      "url": "/audio/scene-verify-document-a7e42e007089.mp3",
+      "seconds": 66.192,
+      "bytes": 794636,
+      "text_sha256": "fea05446ec2fa2509ca8329c10c78ec38230c31b7d63df74d9763507158a2131",
+      "fingerprint": "a7e42e0070890966d9e01e674b2a7e5716c11c78864622828974ce80f7334fdf"
+    },
+    {
+      "key": "verify_document",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-verify-document-0c48c0697597.mp3",
+      "seconds": 10.92,
+      "bytes": 131372,
+      "text_sha256": "c2459023653024356bb9724237789a7487ad9a79c5042c332fad1d38efacd3a1",
+      "fingerprint": "0c48c069759723f93f977191200a9b4742126e668626e1fd1bc024a6ddf94cce"
+    },
+    {
+      "key": "verify_document",
+      "kind": "choices",
+      "url": "/audio/choices-verify-document-3a13cc6fda72.mp3",
+      "seconds": 16.464,
+      "bytes": 197900,
+      "text_sha256": "1b7fe0c01b657a319ea5639d1c8c8d84b806855f8d8046527ddea8194155312d",
+      "fingerprint": "3a13cc6fda72464ce2c8b23de13908040f28354577b6d282b00c9088a917cd09"
+    },
+    {
+      "key": "verify_document",
+      "kind": "reply",
+      "url": "/audio/reply-verify-document-verify-file-f2a77d36528f.mp3",
+      "seconds": 10.608,
+      "bytes": 127628,
+      "text_sha256": "9b6646f8490b88eeae3a4b60f64dd30bb7baf66eb5013d639038cb6c0abd58ef",
+      "fingerprint": "f2a77d36528f7eb4827c435f4d663f31f7fa1a263c2e8302fe1338f60e5fa107"
+    },
+    {
+      "key": "verify_document",
+      "kind": "reply",
+      "url": "/audio/reply-verify-document-verify-times-7b8ebd1dd81c.mp3",
+      "seconds": 9.888,
+      "bytes": 118988,
+      "text_sha256": "01cfdafe290ba2c4f1075b24b3b1a0f432d511cf3b82c6cb384f631922be7fa7",
+      "fingerprint": "7b8ebd1dd81ce7b5b24615a46e8295aaeb74a13de560aecdae945cd8ad6e91d9"
+    },
+    {
+      "key": "verify_document",
+      "kind": "reply",
+      "url": "/audio/reply-verify-document-verify-open-e8428499eee4.mp3",
+      "seconds": 9.936,
+      "bytes": 119564,
+      "text_sha256": "ae8d1fd61a46ca25d375a0a827a4cecfd6fc454a1ef6c96d9da1db8901541f44",
+      "fingerprint": "e8428499eee4eb7f7853904404594ef37df6a2535d2b07a66fe4d96e3025f59c"
+    },
+    {
+      "key": "stage",
+      "kind": "scene",
+      "url": "/audio/scene-stage-859520ab712d.mp3",
+      "seconds": 107.76,
+      "bytes": 1293452,
+      "text_sha256": "b3be24ec39dc4369b7eb6593084ff155739b1ef0b727e781d886d8621c795d68",
+      "fingerprint": "859520ab712df8d47c43f6981fd92aa97e63240fcd8704a1e152572ae934b7b5"
+    },
+    {
+      "key": "stage",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-stage-7ac91eb7f19a.mp3",
+      "seconds": 9.0,
+      "bytes": 108332,
+      "text_sha256": "3ee11917a79571d70831b919ce6250269cb4e0c836337ecfacd3db84adcdb4d7",
+      "fingerprint": "7ac91eb7f19a3dd3258cb04e1ab4d7bc6dff5d86aa0881f50ba628b2d9c231bc"
+    },
+    {
+      "key": "stage",
+      "kind": "choices",
+      "url": "/audio/choices-stage-236465fde1e0.mp3",
+      "seconds": 58.344,
+      "bytes": 700460,
+      "text_sha256": "0bacaa5b0af1defbec58a55e8f45505bd05455cd9f168c75706a1efd5f44ebcb",
+      "fingerprint": "236465fde1e0a07e497c95119b6fa678ba165bdce892cab0bddf81bdaea29d68"
+    },
+    {
+      "key": "stage",
+      "kind": "reply",
+      "url": "/audio/reply-stage-stage-truth-4ef6c51115d7.mp3",
+      "seconds": 10.44,
+      "bytes": 125612,
+      "text_sha256": "a01018a13cb0322279b2dcf8c94fedc3b509e6bbc054ed5ee7495f471a6e16b6",
+      "fingerprint": "4ef6c51115d71aa74bc31143244c2ea3d7aa94f660c05d4826f96bfde94e421d"
+    },
+    {
+      "key": "stage",
+      "kind": "reply",
+      "url": "/audio/reply-stage-stage-repair-cf6aa67e8cc1.mp3",
+      "seconds": 8.112,
+      "bytes": 97676,
+      "text_sha256": "cd4483ba3b17112e344ca4f091c33b3d1c47055d352e392e139706d7266ebde6",
+      "fingerprint": "cf6aa67e8cc198d91ba5f36bedfae51b78988e688d62eef1df5aeb452f5ffa32"
+    },
+    {
+      "key": "stage",
+      "kind": "reply",
+      "url": "/audio/reply-stage-stage-engineers-ef59f5c50a5f.mp3",
+      "seconds": 9.264,
+      "bytes": 111500,
+      "text_sha256": "daddacf9cdf752a6c82f02eee528774505927204ab092e0128b245423cb834b3",
+      "fingerprint": "ef59f5c50a5fac2895b828ae2d1ef43fba1c46e7da282cefc0b231ccf8c85b76"
+    },
+    {
+      "key": "stage",
+      "kind": "reply",
+      "url": "/audio/reply-stage-stage-mascot-448711c0ad8b.mp3",
+      "seconds": 10.32,
+      "bytes": 124172,
+      "text_sha256": "b995b97801904dc3e9f7513d9e40cdafff130d87a222827a4bb81438c4e3d232",
+      "fingerprint": "448711c0ad8b3d2af298e137a58c5b4985a9c10cd2798c05d777408cdbeaed0e"
+    },
+    {
+      "key": "stage",
+      "kind": "reply",
+      "url": "/audio/reply-stage-stage-team-c4d437a5c5f5.mp3",
+      "seconds": 11.16,
+      "bytes": 134252,
+      "text_sha256": "f9ca336aae5b5cb2c3e4d6a67caef14e90b3b721b8b7fe22a967b073dca3e987",
+      "fingerprint": "c4d437a5c5f516ae412869307df91ebbe3850319d4d513df567ef7cb4b12c61b"
+    },
+    {
+      "key": "stage",
+      "kind": "reply",
+      "url": "/audio/reply-stage-stage-open-28a253a46c0f.mp3",
+      "seconds": 9.72,
+      "bytes": 116972,
+      "text_sha256": "7b568f09786ed365d6e2f97037fa09e5b52b6ed32e7a9480b23f0c6cf9e24afb",
+      "fingerprint": "28a253a46c0f38b8df34935380dbc1e5dbfe57b512511dce3aa1312373ce196e"
+    },
+    {
+      "key": "ending_truth",
+      "kind": "scene",
+      "url": "/audio/scene-ending-truth-f1025ed42fed.mp3",
+      "seconds": 58.176,
+      "bytes": 698444,
+      "text_sha256": "de88f6895542a4b9ff7e0e57af0ec67d55e76a7567c099c14d5a2c3a2a03f9ea",
+      "fingerprint": "f1025ed42fedbeb5a4401ce04e6f6f218ae58ef313d10779d1d22c162aac296a"
+    },
+    {
+      "key": "ending_truth",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-ending-truth-3001fe4962af.mp3",
+      "seconds": 10.056,
+      "bytes": 121004,
+      "text_sha256": "1003b90b1bb351a621dacfbd68c79c979c190979db8e31ff3e7da83b55058a31",
+      "fingerprint": "3001fe4962af36432de326914efc78682345c71c8ed7e67bb697c9b197d5bc61"
+    },
+    {
+      "key": "ending_truth",
+      "kind": "choices",
+      "url": "/audio/choices-ending-truth-a71edcaa7e8d.mp3",
+      "seconds": 5.712,
+      "bytes": 68876,
+      "text_sha256": "18a197390b305d7311f390971c945d22c597d5e9c6a07ff98d58175f84ba38af",
+      "fingerprint": "a71edcaa7e8d312493c37fe667491176be75a5d2a395835e9b1abcf577445cd4"
+    },
+    {
+      "key": "ending_second_chance",
+      "kind": "scene",
+      "url": "/audio/scene-ending-second-chance-4a1088913893.mp3",
+      "seconds": 70.608,
+      "bytes": 847628,
+      "text_sha256": "57b1aa102faecbe203255f7eacff837e73ea48e194a2c2c2b805caa7767f09af",
+      "fingerprint": "4a10889138934296b234d70aee1004a871d15f8278b92cd8d8c8180cebca5167"
+    },
+    {
+      "key": "ending_second_chance",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-ending-second-chance-279ed9da98e9.mp3",
+      "seconds": 9.624,
+      "bytes": 115820,
+      "text_sha256": "59cc1d0b6226d5c33d07dd9fdf34716a36a8fde1a74514cc6a1b39d3404b4a98",
+      "fingerprint": "279ed9da98e9065fe1236cec65d46f89fc368a7972f443491b016114aa082961"
+    },
+    {
+      "key": "ending_second_chance",
+      "kind": "choices",
+      "url": "/audio/choices-ending-second-chance-a71edcaa7e8d.mp3",
+      "seconds": 5.712,
+      "bytes": 68876,
+      "text_sha256": "18a197390b305d7311f390971c945d22c597d5e9c6a07ff98d58175f84ba38af",
+      "fingerprint": "a71edcaa7e8d312493c37fe667491176be75a5d2a395835e9b1abcf577445cd4"
+    },
+    {
+      "key": "ending_engineers",
+      "kind": "scene",
+      "url": "/audio/scene-ending-engineers-6c49e9a5097a.mp3",
+      "seconds": 58.944,
+      "bytes": 707660,
+      "text_sha256": "4d70821d08bddf2511d1bd56d8308df2afc54b1da8473f3e7e71ae5999f7197c",
+      "fingerprint": "6c49e9a5097a71a661f618713f9827b3e3fa4577ede082d2c4c6ea3f4fbf0db2"
+    },
+    {
+      "key": "ending_engineers",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-ending-engineers-ab21d562336c.mp3",
+      "seconds": 10.656,
+      "bytes": 128204,
+      "text_sha256": "7ec8ea35217571fdbff6daa59352b8bb303aaaf0a7e7c7d9926d0f90daf13cac",
+      "fingerprint": "ab21d562336c48fff361ea9353d77ed23345ede1752545537e08d4c5f1fcbc95"
+    },
+    {
+      "key": "ending_engineers",
+      "kind": "choices",
+      "url": "/audio/choices-ending-engineers-a71edcaa7e8d.mp3",
+      "seconds": 5.712,
+      "bytes": 68876,
+      "text_sha256": "18a197390b305d7311f390971c945d22c597d5e9c6a07ff98d58175f84ba38af",
+      "fingerprint": "a71edcaa7e8d312493c37fe667491176be75a5d2a395835e9b1abcf577445cd4"
+    },
+    {
+      "key": "ending_mascot",
+      "kind": "scene",
+      "url": "/audio/scene-ending-mascot-f74eca45ab6d.mp3",
+      "seconds": 56.16,
+      "bytes": 674252,
+      "text_sha256": "21700b4bd5201b870d975f15b5a91edbbb5d7b36a19d92c126f962663be41c62",
+      "fingerprint": "f74eca45ab6dce0bd80290a6e2e2c0e0fe4bc8e965924f87bc6bf0137a364ea9"
+    },
+    {
+      "key": "ending_mascot",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-ending-mascot-7858cd347dc2.mp3",
+      "seconds": 10.392,
+      "bytes": 125036,
+      "text_sha256": "8fb3df84873c91318c67fbf8ee20ce71ec54f4583ec24e29048d46852891bc44",
+      "fingerprint": "7858cd347dc21e85cced1ddc988b6c1dfaa1ec94842fae453d24ea040a5ac549"
+    },
+    {
+      "key": "ending_mascot",
+      "kind": "choices",
+      "url": "/audio/choices-ending-mascot-a71edcaa7e8d.mp3",
+      "seconds": 5.712,
+      "bytes": 68876,
+      "text_sha256": "18a197390b305d7311f390971c945d22c597d5e9c6a07ff98d58175f84ba38af",
+      "fingerprint": "a71edcaa7e8d312493c37fe667491176be75a5d2a395835e9b1abcf577445cd4"
+    },
+    {
+      "key": "ending_team",
+      "kind": "scene",
+      "url": "/audio/scene-ending-team-000b07dec4ce.mp3",
+      "seconds": 58.176,
+      "bytes": 698444,
+      "text_sha256": "8f9f6e0279feb74d03ff284f3116039f12e91d124b338fbd8c11569fec770ce3",
+      "fingerprint": "000b07dec4ce7a121837b002d4e5aeb28786a01ec5beab5a8ffc4ecd31b28b62"
+    },
+    {
+      "key": "ending_team",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-ending-team-e22e343c3f46.mp3",
+      "seconds": 10.368,
+      "bytes": 124748,
+      "text_sha256": "f111cd93fd9c6fa7afbafc0ec1515a82bef313688a64ff3f960bd9e57531ac7c",
+      "fingerprint": "e22e343c3f4683419fd5f639f8fcfad1f92f692285599983b0c44405e703cc77"
+    },
+    {
+      "key": "ending_team",
+      "kind": "choices",
+      "url": "/audio/choices-ending-team-a71edcaa7e8d.mp3",
+      "seconds": 5.712,
+      "bytes": 68876,
+      "text_sha256": "18a197390b305d7311f390971c945d22c597d5e9c6a07ff98d58175f84ba38af",
+      "fingerprint": "a71edcaa7e8d312493c37fe667491176be75a5d2a395835e9b1abcf577445cd4"
+    },
+    {
+      "key": "ending_open_case",
+      "kind": "scene",
+      "url": "/audio/scene-ending-open-case-aceda22e0eb3.mp3",
+      "seconds": 54.6,
+      "bytes": 655532,
+      "text_sha256": "8d4ead70720b9a5325051ffbc32911868cc6f398d47ea3bdb82c40b664eb89e1",
+      "fingerprint": "aceda22e0eb33ccd1f0a3911954b308d2cfee37810389aeb3d473d37885150c6"
+    },
+    {
+      "key": "ending_open_case",
+      "kind": "dialogue",
+      "url": "/audio/dialogue-ending-open-case-0b0c55257edc.mp3",
+      "seconds": 10.416,
+      "bytes": 125324,
+      "text_sha256": "61424dc09d76a1ca1bae2a81fce0f25491e2c4edac1a59e3d393230d4a424e9d",
+      "fingerprint": "0b0c55257edc5d1167e23d6aab537abb6a5e83c795e4a251cfb2eec3ceec6694"
+    },
+    {
+      "key": "ending_open_case",
+      "kind": "choices",
+      "url": "/audio/choices-ending-open-case-a71edcaa7e8d.mp3",
+      "seconds": 5.712,
+      "bytes": 68876,
+      "text_sha256": "18a197390b305d7311f390971c945d22c597d5e9c6a07ff98d58175f84ba38af",
+      "fingerprint": "a71edcaa7e8d312493c37fe667491176be75a5d2a395835e9b1abcf577445cd4"
+    },
+    {
+      "key": "show me around",
+      "kind": "word",
+      "url": "/audio/word-show-me-around-8cb05aa0ca1a.mp3",
+      "seconds": 6.456,
+      "bytes": 77804,
+      "text_sha256": "b23492ad33f2560ca0541264e7f349fd470d8383baacaccc3988b8d2759f369c",
+      "fingerprint": "8cb05aa0ca1a93a682f118e237b2ade6e1d39ce6e23b4eb30d5ae531d2279f79"
+    },
+    {
+      "key": "can we check that?",
+      "kind": "word",
+      "url": "/audio/word-can-we-check-that-ca206a5ba416.mp3",
+      "seconds": 8.16,
+      "bytes": 98252,
+      "text_sha256": "ec3628d9c251df76f86d34f7d1040785628ae863b357de73c114a406cbf9cb2b",
+      "fingerprint": "ca206a5ba416d69696dd0c5b24e9f7beb571a3136e059c8051b3b1906ffa0d87"
     },
     {
       "key": "count me in",
       "kind": "word",
-      "url": "/audio/word-count-me-in-9a47cfcbc959.mp3",
-      "seconds": 5.952,
-      "bytes": 71756,
-      "text_sha256": "5281985e21fff3f05061afb8d1bfcffed982aba28d5f647d3869cf7c512eee3c",
-      "fingerprint": "9a47cfcbc95964131f5ee490acd9cbd2e6b524696b058c91fe87c1f818a07d4f"
+      "url": "/audio/word-count-me-in-3785ffedc951.mp3",
+      "seconds": 6.432,
+      "bytes": 77516,
+      "text_sha256": "d40f440415e0e93604645e10c0ef8a0dce4217eff95a4ce0d0c4bdf87d08d60c",
+      "fingerprint": "3785ffedc9515f98a046496c28e53e2dd742243b4d8b4412f5e2af89cc225785"
     },
     {
-      "key": "what's the plan?",
+      "key": "what are we comparing?",
       "kind": "word",
-      "url": "/audio/word-what-s-the-plan-71c8e915d6b8.mp3",
-      "seconds": 6.912,
-      "bytes": 83276,
-      "text_sha256": "3d65c0f0c1d5e1a2335d8e8d769c5d3268e2c4546fa5ac384d17ffecbf6ba66b",
-      "fingerprint": "71c8e915d6b876a6ebb09e3c248df5fbfe506376c8950945df2d290a4214fe2e"
+      "url": "/audio/word-what-are-we-comparing-859a18df6b86.mp3",
+      "seconds": 8.52,
+      "bytes": 102572,
+      "text_sha256": "fdb35387fcab82d141d9992d17447e7243a70be702f284334a732dc5c66b51bb",
+      "fingerprint": "859a18df6b866b96df0313864d6b7842ac1780b1f9116e9e7fa7d9543dca06bd"
     },
     {
-      "key": "i've got it",
+      "key": "inconclusive",
       "kind": "word",
-      "url": "/audio/word-i-ve-got-it-36374552efe1.mp3",
-      "seconds": 7.152,
-      "bytes": 86156,
-      "text_sha256": "63c247337aff556847813135f74698364ab3209ebc4f585067aeb5269dfc3661",
-      "fingerprint": "36374552efe1b2bc6761ac6eb81665ba4ca045b819936948730072fd61e7a46c"
-    },
-    {
-      "key": "running late",
-      "kind": "word",
-      "url": "/audio/word-running-late-781642fdc423.mp3",
-      "seconds": 8.088,
-      "bytes": 97388,
-      "text_sha256": "08513dc958842450087ede869da6136c7cecbc3833accaf5f1d7c931d86810a3",
-      "fingerprint": "781642fdc423d340d34e0b599c6f557356b9571dbda8fdc6d8de13684d6d81ec"
-    },
-    {
-      "key": "give me a second",
-      "kind": "word",
-      "url": "/audio/word-give-me-a-second-6cd20ed153e0.mp3",
+      "url": "/audio/word-inconclusive-7269b0e22d0b.mp3",
       "seconds": 8.16,
       "bytes": 98252,
-      "text_sha256": "ed500bdeb3e143f4a8a1159b0271db5c8eae3f287be61c27c4ba663ee10e45f8",
-      "fingerprint": "6cd20ed153e09052d02bace5ad6d467f5869f42ea826f5d945fd45795a22d184"
-    },
-    {
-      "key": "i didn't catch that",
-      "kind": "word",
-      "url": "/audio/word-i-didn-t-catch-that-e7c6844cbe16.mp3",
-      "seconds": 7.968,
-      "bytes": 95948,
-      "text_sha256": "9540301526c9703fc3bde68afeef3c9822422d4fa4f29636494942be796aec22",
-      "fingerprint": "e7c6844cbe16c13ab6b9f220476536f223800e34e6098df8b37a82d8638080b3"
-    },
-    {
-      "key": "are you joking?",
-      "kind": "word",
-      "url": "/audio/word-are-you-joking-86c8d535b185.mp3",
-      "seconds": 8.304,
-      "bytes": 99980,
-      "text_sha256": "5dc4cd6d4095deb3fedf3827373954f8bece743e88bbe990729e2fee4055d577",
-      "fingerprint": "86c8d535b1857f0850e564c6eeffdf6f838d5b2e94a059614e590bfc1d5f92eb"
-    },
-    {
-      "key": "no worries",
-      "kind": "word",
-      "url": "/audio/word-no-worries-3575949d7535.mp3",
-      "seconds": 8.208,
-      "bytes": 98828,
-      "text_sha256": "76f2341267ff94303cbe4c6c0cbe2ba75ee2b8367658496c37c1a26aa746ed3b",
-      "fingerprint": "3575949d753540acd9fd1ac90bbc538a02655b79c89fc16db361f1dc6bf7d4d7"
-    },
-    {
-      "key": "i'm not comfortable with that",
-      "kind": "word",
-      "url": "/audio/word-i-m-not-comfortable-with-that-d4a2775da37f.mp3",
-      "seconds": 9.576,
-      "bytes": 115244,
-      "text_sha256": "36f7ae4886006f00c9d931d92fd38edb045ffff685f489f8c30357d8a5f2beaf",
-      "fingerprint": "d4a2775da37fd7e02a0a8cb432e224d8519d88d774de5e3a48e28860fa8a0b97"
-    },
-    {
-      "key": "could we use something else?",
-      "kind": "word",
-      "url": "/audio/word-could-we-use-something-else-a1d4c0b9cee9.mp3",
-      "seconds": 7.992,
-      "bytes": 96236,
-      "text_sha256": "cacfc05c0dcd2ce2319012380f5973dd52a5fea22600b93ca52bc484e67a0089",
-      "fingerprint": "a1d4c0b9cee96d4c8af5fa61b5b202dc5b7401e55aab9e0141f4af274e7681a3"
-    },
-    {
-      "key": "my bad",
-      "kind": "word",
-      "url": "/audio/word-my-bad-527ac21d9ab7.mp3",
-      "seconds": 7.392,
-      "bytes": 89036,
-      "text_sha256": "b3e4fa15521d70846260ed661b2c5b5c7826c80e097fb336ff69a1479979a199",
-      "fingerprint": "527ac21d9ab77fc795be5aa42bfdc78b51841f54998d806d6ced5a9f85cab927"
-    },
-    {
-      "key": "i'm stuck on...",
-      "kind": "word",
-      "url": "/audio/word-i-m-stuck-on-e80c0851640b.mp3",
-      "seconds": 7.248,
-      "bytes": 87308,
-      "text_sha256": "d1da840f3eb2d1f12a440fe76ecc8dc37d80adc9b33e0462ea0ce2e687115716",
-      "fingerprint": "e80c0851640be92a1d0bb5debb0b30d19f4158b133d13641de30df7403565dc8"
-    },
-    {
-      "key": "catch up",
-      "kind": "word",
-      "url": "/audio/word-catch-up-30783cb39ec3.mp3",
-      "seconds": 7.848,
-      "bytes": 94508,
-      "text_sha256": "7196f47179ca7310cf7631339fb5a19ceafd74c64ceb462647a9411bab0e4acc",
-      "fingerprint": "30783cb39ec3abfd5b125a7e9794e6007df79ab7730f3770649dbfef9541edc5"
-    },
-    {
-      "key": "due",
-      "kind": "word",
-      "url": "/audio/word-due-1b8d58912281.mp3",
-      "seconds": 7.776,
-      "bytes": 93644,
-      "text_sha256": "b133a4fff907f9482a8d6a41a57bf879f200c20b9c1c8c239443c53a6ca63c72",
-      "fingerprint": "1b8d589122815dc80bf73fb9e7c83053b1ca4b7030e0e1bc2ec0c92faf4d84c7"
-    },
-    {
-      "key": "to be fair...",
-      "kind": "word",
-      "url": "/audio/word-to-be-fair-e821a0197a68.mp3",
-      "seconds": 9.288,
-      "bytes": 111788,
-      "text_sha256": "6103776b0a05ba708dab84a438bba0102328f15c2cc9afc2eeff1d0fc2edf4ca",
-      "fingerprint": "e821a0197a68679425e256ba76df9baac0f28f1ddd72a735edde8e3c94b0c703"
-    },
-    {
-      "key": "that's not what i meant",
-      "kind": "word",
-      "url": "/audio/word-that-s-not-what-i-meant-7e9563a1b8c6.mp3",
-      "seconds": 10.296,
-      "bytes": 123884,
-      "text_sha256": "dc816477a1f3d54c55b7faf3f37b3513be92a9d7933de369738c149da52946a6",
-      "fingerprint": "7e9563a1b8c6c7f6c86150fd450bda736afbe7bc3c39bf6d02b15335de220753"
-    },
-    {
-      "key": "fair point",
-      "kind": "word",
-      "url": "/audio/word-fair-point-ee16774b41b7.mp3",
-      "seconds": 6.888,
-      "bytes": 82988,
-      "text_sha256": "7efbd596fd3d43c1a34de2d75f9b6eddaa219eac882eb7f4cfcaa57cb4b076ef",
-      "fingerprint": "ee16774b41b7ee30202a46c50dfaa592edcc52c39a63d73b1dc15cb3a031cc7c"
-    },
-    {
-      "key": "i'm in",
-      "kind": "word",
-      "url": "/audio/word-i-m-in-2e4b8e46ccb3.mp3",
-      "seconds": 5.184,
-      "bytes": 62540,
-      "text_sha256": "21d3dbe6bee1fbb11b07210a2bf37eab8976670f7b4fd9c17a9601d3ed525b67",
-      "fingerprint": "2e4b8e46ccb326b8aef95dc4edc3bc2091ae0d579cb889b36eeec431ee79b467"
-    },
-    {
-      "key": "what if we...?",
-      "kind": "word",
-      "url": "/audio/word-what-if-we-309e979244c9.mp3",
-      "seconds": 8.208,
-      "bytes": 98828,
-      "text_sha256": "bb49449ff93b1cda0c8d56af8bf4d4e10fd68db1de38aa99dfb1b01726074388",
-      "fingerprint": "309e979244c973f1e947b5754dc3b2258c89aca025cdcdb9a820446636ca9b53"
-    },
-    {
-      "key": "good enough for now",
-      "kind": "word",
-      "url": "/audio/word-good-enough-for-now-058b3d80fa32.mp3",
-      "seconds": 9.672,
-      "bytes": 116396,
-      "text_sha256": "d4acd233a0712b93241aa4fac558d661dc6ac49cb29b06d158183789ba0f11e9",
-      "fingerprint": "058b3d80fa32b26ab0d191b1c922ca7183d4cfe04a31219ca0e03fbdb94f0629"
-    },
-    {
-      "key": "rough cut",
-      "kind": "word",
-      "url": "/audio/word-rough-cut-68871019b815.mp3",
-      "seconds": 7.824,
-      "bytes": 94220,
-      "text_sha256": "12970b036d21118e58859b9c13e28c578e0190b2fa5d445cb3164911db13217a",
-      "fingerprint": "68871019b8158f2fd5133165f6649bb5fb08d7fa4e1b79887ad5c3a07f86fab3"
-    },
-    {
-      "key": "separate checks, please",
-      "kind": "word",
-      "url": "/audio/word-separate-checks-please-5282160c8a2d.mp3",
-      "seconds": 8.736,
-      "bytes": 105164,
-      "text_sha256": "da8a03b77e851f97b1e12c4789e292bdb3f47f1548bcdb829d38adba2ede3171",
-      "fingerprint": "5282160c8a2def84ebf5744596d732ea05d9d49e84a803115dfb62158c2cf957"
-    },
-    {
-      "key": "split the bill",
-      "kind": "word",
-      "url": "/audio/word-split-the-bill-4bc90d67cdfd.mp3",
-      "seconds": 8.64,
-      "bytes": 104012,
-      "text_sha256": "8830c9e7e130ecea4f94af69cae2d07a5ffd672715a3b61c6a226c0a0fb0f678",
-      "fingerprint": "4bc90d67cdfd185ac4cb80e10052a8b6038629a80c92e4387743f2dcd41cd6e5"
-    },
-    {
-      "key": "i'm on a budget",
-      "kind": "word",
-      "url": "/audio/word-i-m-on-a-budget-9a5728a009fe.mp3",
-      "seconds": 7.512,
-      "bytes": 90476,
-      "text_sha256": "1e26447b46dd01140422ee11d47d745cb457291025f8a0726b9ffdcfd5533744",
-      "fingerprint": "9a5728a009fee9a5037c10ffb77485c72cdef1e90ca54e025938bb715d9cff8a"
-    },
-    {
-      "key": "i'm here for...",
-      "kind": "word",
-      "url": "/audio/word-i-m-here-for-cf8240653bdf.mp3",
-      "seconds": 7.032,
-      "bytes": 84716,
-      "text_sha256": "5795cf62fcebb7d80eeba4ff093c8766dd0cb66ae1f00681490d374e5883a1ae",
-      "fingerprint": "cf8240653bdfdcc951da0ae61315c15bb3223097aafccd990b7cd58eb3bd37ec"
-    },
-    {
-      "key": "touchdown",
-      "kind": "word",
-      "url": "/audio/word-touchdown-0ebd48d80bbe.mp3",
-      "seconds": 8.328,
-      "bytes": 100268,
-      "text_sha256": "fadff24a630cd247e18cfbe263a66b1a456727e6c891bee2840054cb2320e865",
-      "fingerprint": "0ebd48d80bbe9004bcd0a04bb76493e69de4877a4435be9ebb00c09814474678"
-    },
-    {
-      "key": "hang out",
-      "kind": "word",
-      "url": "/audio/word-hang-out-3c428e880a5c.mp3",
-      "seconds": 5.952,
-      "bytes": 71756,
-      "text_sha256": "9d76f05a1095196b0aca66607ee58973df0c7ddb1e8a5d018f1e224fb140af2d",
-      "fingerprint": "3c428e880a5c814acaaca28cc82b65a9394340f039066036391b744b506060c3"
+      "text_sha256": "e2696948d50807b331235a3b968dfead625372ecb5d3708720f953403591c011",
+      "fingerprint": "7269b0e22d0b5c0b8f8437491af879740659317d47959029a4dc5533928035b3"
     },
     {
       "key": "give someone credit",
       "kind": "word",
-      "url": "/audio/word-give-someone-credit-1124db1113fc.mp3",
+      "url": "/audio/word-give-someone-credit-b275c32c483b.mp3",
+      "seconds": 8.952,
+      "bytes": 107756,
+      "text_sha256": "1372be0b986fe6e5c4d07a556b99abe30086aa5bfbc5e5e17dadb0d4192ee902",
+      "fingerprint": "b275c32c483b9a1534571239debcf85d21900cf8c4e3476f4a2b7ffd8c20fbe4"
+    },
+    {
+      "key": "walk me through it",
+      "kind": "word",
+      "url": "/audio/word-walk-me-through-it-87230a444034.mp3",
+      "seconds": 7.92,
+      "bytes": 95372,
+      "text_sha256": "8e9bf7a47fd60a32d66ccf1db48a6370c852ce7421e818fd25507594f754b684",
+      "fingerprint": "87230a444034279c129c26bf3757c724712aae8a927b5a265b193605100bfd1b"
+    },
+    {
+      "key": "what's the tradeoff?",
+      "kind": "word",
+      "url": "/audio/word-what-s-the-tradeoff-ba0313bb1d76.mp3",
+      "seconds": 8.16,
+      "bytes": 98252,
+      "text_sha256": "ed1d17a7e91a2abc5d0399074e3f3ca95f2b04826189bd0b33f8629d28f3ffb9",
+      "fingerprint": "ba0313bb1d76e54ca4abf07d5805a32e9e782b68ec5071d28254f81b2ef7d834"
+    },
+    {
+      "key": "is everyone included?",
+      "kind": "word",
+      "url": "/audio/word-is-everyone-included-cc2a7b5ffeab.mp3",
       "seconds": 8.592,
       "bytes": 103436,
-      "text_sha256": "e77e5009ba3b1b6e801595b60e7e5e7ae805869d1bd90f939e594ac75d783d17",
-      "fingerprint": "1124db1113fc4cb92f1889442c9552b51b35a439cba994a56fb7a2f725c4b082"
+      "text_sha256": "ede350f654b046ea43101e4f0e35274f033d4b90e147038c212394d935d499f2",
+      "fingerprint": "cc2a7b5ffeab197d88d7cd892a1c89b78a6d8fed95dc9c12adce3402f78a5612"
     },
     {
-      "key": "on my way",
+      "key": "what's the point of it?",
       "kind": "word",
-      "url": "/audio/word-on-my-way-6f0aaaa7401d.mp3",
-      "seconds": 7.8,
-      "bytes": 93932,
-      "text_sha256": "0ceec129aefdb8d075509a685c07f42b34b9464a4bf6ed120e7224b8ffddfaf2",
-      "fingerprint": "6f0aaaa7401dbc8d8444e87b8647e20aac74fbf4f2c16b52bcfa358a780ea81f"
+      "url": "/audio/word-what-s-the-point-of-it-7978a555455d.mp3",
+      "seconds": 7.92,
+      "bytes": 95372,
+      "text_sha256": "9ba92d1afe96837ca92834d7996dad939c64f58d19421c05d4c2a04dbbba7400",
+      "fingerprint": "7978a555455d6deb37ae543d69603f89f80694cf8fbad24cfd877fd54bbe6827"
     },
     {
-      "key": "keep me posted",
+      "key": "on average",
       "kind": "word",
-      "url": "/audio/word-keep-me-posted-9f5082260f6d.mp3",
-      "seconds": 7.056,
-      "bytes": 85004,
-      "text_sha256": "448f9532fcfdac49b529423bf78c20a2808d43dac8c05d7fafb427f1a54fd1df",
-      "fingerprint": "9f5082260f6d7bfa5cc7cb55e9d66d39dae0e3a7d3dc8f83cf5d1542aebca4f1"
+      "url": "/audio/word-on-average-b2905b7cebc4.mp3",
+      "seconds": 10.464,
+      "bytes": 125900,
+      "text_sha256": "f7d8bbace414cf00597f56ab4aead326a7f2cfecf2568bde1d10ea4d6f5a1c88",
+      "fingerprint": "b2905b7cebc424aa50f6761120ef6e3cc142ff61cbe2ac8f4cbe6a13eb74d337"
+    },
+    {
+      "key": "could you include...?",
+      "kind": "word",
+      "url": "/audio/word-could-you-include-4669c0632c17.mp3",
+      "seconds": 8.496,
+      "bytes": 102284,
+      "text_sha256": "4278c132f1db746cc3f4a9e863d338e1eef28234928e7e33f3b889b52d4d6a09",
+      "fingerprint": "4669c0632c17437da51205bf63e6829989977c297607af7dfb3785002e6c7173"
+    },
+    {
+      "key": "before we order...",
+      "kind": "word",
+      "url": "/audio/word-before-we-order-5250c2a987ac.mp3",
+      "seconds": 8.568,
+      "bytes": 103148,
+      "text_sha256": "b64c45ee33e6ab89ecb94fc57b04f49f22f5c27850de6402656a001952ceb6d1",
+      "fingerprint": "5250c2a987aca07483b5f132371b0ec86cd9a2cfc27bfcf889a98b25dd4c731d"
+    },
+    {
+      "key": "does that add up?",
+      "kind": "word",
+      "url": "/audio/word-does-that-add-up-a66259b89e94.mp3",
+      "seconds": 9.336,
+      "bytes": 112364,
+      "text_sha256": "d62cec03afe44e5e93b3566c19878808362750f4cb102357b4797a10f09e6215",
+      "fingerprint": "a66259b89e94d3859950de2c301191c5de4103b81c0a52b856b7b38d9b0e3882"
+    },
+    {
+      "key": "that doesn't prove why",
+      "kind": "word",
+      "url": "/audio/word-that-doesn-t-prove-why-069d4ee91b82.mp3",
+      "seconds": 9.288,
+      "bytes": 111788,
+      "text_sha256": "4f9e9192970e9bf25be39768f27c2986a061def498afb5e8ececa1672e88add4",
+      "fingerprint": "069d4ee91b82ea09a63b3216b544ca7bc3c228e585c1eb118d83b1e8eb47ac7e"
+    },
+    {
+      "key": "as far as we know",
+      "kind": "word",
+      "url": "/audio/word-as-far-as-we-know-e42950586b3b.mp3",
+      "seconds": 9.168,
+      "bytes": 110348,
+      "text_sha256": "bb803acb2a699f0ed9d09cbe541391404bdcc256d67a32102ed779833529412b",
+      "fingerprint": "e42950586b3bc092bfc724c255406650bec4b09035ee892e3a0bcc125af49197"
+    },
+    {
+      "key": "what happened first?",
+      "kind": "word",
+      "url": "/audio/word-what-happened-first-d212f096003d.mp3",
+      "seconds": 7.992,
+      "bytes": 96236,
+      "text_sha256": "c559a58af8d838d0d433cb5d622ca667060b73797f0271a163b8b47e739e2599",
+      "fingerprint": "d212f096003d7e80279db8b5f514de81af52c2bc36fae4c82b3ad6890b3483a5"
+    },
+    {
+      "key": "i can confirm that",
+      "kind": "word",
+      "url": "/audio/word-i-can-confirm-that-6ec4ed14fb1c.mp3",
+      "seconds": 8.544,
+      "bytes": 102860,
+      "text_sha256": "4380eeff7738f83ebc8ee7f9bd665eeba41934c006be740d6d50b5df870331b1",
+      "fingerprint": "6ec4ed14fb1c76cfd20d1387029de1a804b570073f90d084d388d202d3132316"
+    },
+    {
+      "key": "don't take it out on me",
+      "kind": "word",
+      "url": "/audio/word-don-t-take-it-out-on-me-c10cf188e393.mp3",
+      "seconds": 8.592,
+      "bytes": 103436,
+      "text_sha256": "569f01d3f71e8cea70e3d03531e79fba0f31b550520f6495c66a9c5de8b306be",
+      "fingerprint": "c10cf188e3931e8a0d844e91a2e6db307483b730b7981ca70a568f73748d06f0"
+    },
+    {
+      "key": "can you check this setup?",
+      "kind": "word",
+      "url": "/audio/word-can-you-check-this-setup-d7e634189f1a.mp3",
+      "seconds": 9.816,
+      "bytes": 118124,
+      "text_sha256": "e51dfcbb08d1edbe21fb74fd24aaadc8d41ab1e1c2630a62cbc1c86e762e50dc",
+      "fingerprint": "d7e634189f1a9efca84d908cec6a530684b3764e4c8eb8b41c761864e844b5eb"
+    },
+    {
+      "key": "both sides",
+      "kind": "word",
+      "url": "/audio/word-both-sides-54fc49f4d3d8.mp3",
+      "seconds": 7.392,
+      "bytes": 89036,
+      "text_sha256": "f520f92eef576cefa7a3bbdad20776536075c2b08a0c822a064db72b5161528d",
+      "fingerprint": "54fc49f4d3d8c96d53cfe43e324481e448e2fdd9a51461101a34b8cffc5c76d1"
+    },
+    {
+      "key": "what needs doing first?",
+      "kind": "word",
+      "url": "/audio/word-what-needs-doing-first-856b1e16a1b3.mp3",
+      "seconds": 7.872,
+      "bytes": 94796,
+      "text_sha256": "6ee642626e0f21b66ab868b6ea66c21202ba84603265b5afa8c59b0641115491",
+      "fingerprint": "856b1e16a1b3d794920cde15a378111052813a80c3e2d310bfdddc16b9022b83"
+    },
+    {
+      "key": "give them credit",
+      "kind": "word",
+      "url": "/audio/word-give-them-credit-4e47fbf56c82.mp3",
+      "seconds": 8.424,
+      "bytes": 101420,
+      "text_sha256": "9e739eb08b540b735ddb3131c936180986eea3e07abfdb38641eeb5d05a047d7",
+      "fingerprint": "4e47fbf56c82f26b85fc9de06625c2b207fd6617b9e173bb56b05a616e7642e1"
+    },
+    {
+      "key": "we can work with that",
+      "kind": "word",
+      "url": "/audio/word-we-can-work-with-that-82821cd910f7.mp3",
+      "seconds": 8.736,
+      "bytes": 105164,
+      "text_sha256": "96b1699b89b34f56afb93c77822b5435c16dfeb13dcd321bd2abf031ed4eeb34",
+      "fingerprint": "82821cd910f7d2248b09e1ba67b436e5bdb1bb39cd8bd36558ba359010e2afef"
+    },
+    {
+      "key": "here's where we are",
+      "kind": "word",
+      "url": "/audio/word-here-s-where-we-are-3e08664a172c.mp3",
+      "seconds": 11.208,
+      "bytes": 134828,
+      "text_sha256": "8a35a71a6f62f67dcff835e7e0704c0ab92cccc07b5a7d8fdb91da82104badf7",
+      "fingerprint": "3e08664a172ce379eb4432e114020c82723ba842968db64e581517e2ca61f876"
+    },
+    {
+      "key": "can we talk for a minute?",
+      "kind": "word",
+      "url": "/audio/word-can-we-talk-for-a-minute-4f941c5b4059.mp3",
+      "seconds": 9.624,
+      "bytes": 115820,
+      "text_sha256": "10bd1b07c90ba967e4dc31cf0da12e69f19e6c978feab14320356fb23e869b39",
+      "fingerprint": "4f941c5b4059c3b48e8a69e2fb49177741cfe36834a0b752c14749210b3b959f"
+    },
+    {
+      "key": "own up to it",
+      "kind": "word",
+      "url": "/audio/word-own-up-to-it-95d22c928a74.mp3",
+      "seconds": 11.088,
+      "bytes": 133388,
+      "text_sha256": "bcbe09f8480215605b1840a3412d49d3644a39f5ba888455ed5a7527245bb5c6",
+      "fingerprint": "95d22c928a74461e9b5a383eb2977f7af432ae4a574968100bf646d55b08d880"
+    },
+    {
+      "key": "put me down for that",
+      "kind": "word",
+      "url": "/audio/word-put-me-down-for-that-e0cc789161da.mp3",
+      "seconds": 9.552,
+      "bytes": 114956,
+      "text_sha256": "0901b35a7347d6672e7d2ff73e6985a53f191beebc84ed7943272caa964bcdee",
+      "fingerprint": "e0cc789161da5d453fb000e0caaabeee0d2cebc594bf11ca50cd9a3a297e07c7"
+    },
+    {
+      "key": "the evidence supports...",
+      "kind": "word",
+      "url": "/audio/word-the-evidence-supports-2b9eda98aa4a.mp3",
+      "seconds": 10.08,
+      "bytes": 121292,
+      "text_sha256": "37b644279809b576885914d67cbbde1ba3fe53332d2f49ee21dc9a90b2b453ee",
+      "fingerprint": "2b9eda98aa4a8e517c2073b60af6eacac1baf6c838b9487e1bdf99877cedbbdb"
+    },
+    {
+      "key": "you've got the floor",
+      "kind": "word",
+      "url": "/audio/word-you-ve-got-the-floor-ef7b47b9b891.mp3",
+      "seconds": 7.416,
+      "bytes": 89324,
+      "text_sha256": "98dcfd4673a9a789536984c4c3ca0788ca8d6d0921da47a5f98cafd6981cb4ac",
+      "fingerprint": "ef7b47b9b8919612c64c7776626345da9b03b2779a2066cac9d5c68ec9a4dc06"
     }
   ],
   "summary": {
-    "scene": 15,
-    "dialogue": 15,
-    "choices": 15,
-    "reply": 45,
-    "word": 31,
-    "total_clips": 121,
-    "total_seconds": 2067.648,
-    "total_bytes": 24851948
+    "scene": 36,
+    "dialogue": 36,
+    "choices": 36,
+    "reply": 93,
+    "word": 30,
+    "total_clips": 231,
+    "total_seconds": 4355.904,
+    "total_bytes": 52347540
   }
 }

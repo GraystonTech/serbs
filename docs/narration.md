@@ -4,7 +4,7 @@ American Day plays original English narration from MP3 files served with the sit
 
 ## What the listener hears
 
-A full scene recording reads its title, scene description, character dialogue, group-chat context where present, and all three decision labels. Separate recordings support replaying only the character dialogue, the decision options, an individual choice response, or a vocabulary item with its meaning and example sentence. The recordings are in English. The visible Serbian translations remain available for reading.
+A full scene recording reads its title, scene description, character dialogue, group-chat context where present, and its decision labels with prerequisite hints. Separate recordings support replaying only the character dialogue, the decision options, an individual choice response, or a vocabulary item with its meaning and example sentence. The recordings are in English. The visible Serbian translations remain available for reading.
 
 The final `dist/audio/manifest.json` is authoritative for clip URLs, durations, voices, text fingerprints, build settings, and total asset size. It uses content-derived filenames, so a changed line receives a new recording URL and cannot silently reuse an old cached clip.
 
@@ -17,7 +17,7 @@ The final `dist/audio/manifest.json` is authoritative for clip URLs, durations, 
 | Matt | `am_fenrir` |
 | Garrett | 70% `am_michael`, 30% `am_fenrir` |
 | Jonny | 65% `am_puck`, 35% `am_fenrir` |
-| Graham | 65% `am_fenrir`, 35% `am_michael` |
+| Graham | A dog: actions described by the narrator; no human speech |
 
 These recipes use the American male presets rated most favorably among the model's male voices in the maintainer's [voice documentation](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md). Voice quality is subjective; the grades describe training-data quality and quantity rather than a listening guarantee. Narration is synthesized at normal speed, with natural punctuation pauses, a brief pause between speakers, and consistent loudness. The player offers 0.85×, 1×, and 1.15× playback while preserving pitch.
 
@@ -45,7 +45,7 @@ narrator.stop();
 narrator.destroy();
 ```
 
-The runtime reuses one `Audio` element. Starting a new passage pauses and clears the old one. A monotonically increasing request token cancels stale asynchronous playback after navigation, modal opening, stopping, or another play request. It resolves the effective scene using `scene.narrationKey || scene.id`; the three club variants have their own keys and recordings.
+The runtime reuses one `Audio` element. Starting a new passage pauses and clears the old one. A monotonically increasing request token cancels stale asynchronous playback after navigation, modal opening, stopping, or another play request. It resolves the effective scene using `scene.narrationKey || scene.id`; every branching passage has its own key and recording.
 
 `onState` receives `{ status, key, kind, message, rate }`. Status is `loading`, `playing`, `paused`, `stopped`, `ended`, `blocked`, `unavailable`, or `error`. A missing recording is reported without substituting a browser voice. Only MP3 URLs under the same site's `/audio/` directory can play through this runtime.
 
@@ -91,11 +91,12 @@ Run:
 
 ```sh
 node scripts/narration-check.mjs
+node scripts/narration-assets-check.mjs
 ```
 
 The runtime checks exercise stale-request cancellation before the manifest resolves, rapid navigation, replacement of an actively playing clip, pause/resume position, browser autoplay rejection and recovery, rate limits, variant and glossary lookup, same-origin URL restrictions, the unlock race, and destruction during a pending load. They use mock Audio and fetch implementations and make no voice-service calls.
 
-The generator checks that audio is finite, non-empty, and encoded with a plausible duration; fingerprints connect each output to the exact source and voice recipe. These structural and playback checks do not replace listening to the recordings for preferred delivery, pronunciation, or acting style.
+The asset checks require complete coverage of every scene, dialogue excerpt, choice list, individual response and glossary phrase. They verify the selected male presets, content fingerprints, file sizes and manifest totals. The generator checks that audio is finite, non-empty, and encoded with a plausible duration; fingerprints connect each output to the exact source and voice recipe. These structural and playback checks do not replace listening to the recordings for preferred delivery, pronunciation, or acting style.
 
 ## Open-source provenance
 
@@ -106,4 +107,4 @@ The generator checks that audio is finite, non-empty, and encoded with a plausib
 - [spaCy](https://github.com/explosion/spaCy): MIT license; its English model is a build-time pronunciation dependency.
 - [eSpeak NG](https://github.com/espeak-ng/espeak-ng): GPL-3.0-or-later; used only by the local pronunciation toolchain, never distributed as a site runtime.
 
-The original game script supplies all spoken text. Model and software references identify the tools that generated the recordings; they are not endorsements of this project.
+The original BubVille story supplies all spoken text. Choice consequences use the narrator, and the four human characters retain distinct male performances. Model and software references identify the tools that generated the recordings; they are not endorsements of this project.

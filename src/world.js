@@ -7,15 +7,21 @@
 const PIN_ICONS = {
   home: '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
   school: '<path d="M3 21V7l9-4 9 4v14M1 21h22M9 21v-6h6v6M7 9h1m8 0h1M7 12h1m8 0h1"/>',
+  lab: '<path d="M9 3h6M10 3v7l-6 10h16l-6-10V3M7 15h10"/>',
+  court: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5c8 4 8 10 0 14M18 5c-8 4-8 10 0 14"/>',
+  gym: '<path d="M3 8v8m3-11v14m12-14v14m3-11v8M6 12h12"/>',
   diner: '<path d="M4 3v7c0 2 6 2 6 0V3M7 3v18M18 3c-4 3-4 9 0 9v9M18 3v9"/>',
   stadium: '<path d="M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v3c0 3 2 4 5 4m7-7h4v3c0 3-2 4-5 4M12 12v6M8 21h8M9 18h6"/>',
 };
 
 const LOCATIONS = [
-  { id: 'home', label: 'Your host home', short: 'Home', position: [-8.5, 3.1, -0.7], fallback: [17, 52], color: '#ffae70' },
-  { id: 'school', label: 'Explore Ridgeway High', short: 'Ridgeway High', position: [-0.8, 7.5, -3.3], fallback: [48, 29], color: '#dbfa70' },
-  { id: 'diner', label: 'Visit the diner', short: 'The diner', position: [6.5, 2.8, 6.0], fallback: [73, 68], color: '#ff8969' },
-  { id: 'stadium', label: 'Discover game night', short: 'Game night', position: [8.2, 2.2, -4.4], fallback: [78, 42], color: '#a8b8ff' },
+  { id: 'home', label: 'Explore Max’s place: prepare and ask questions', short: 'Max’s place', position: [-8.5, 3.5, -0.7], fallback: [16, 53], color: '#ffc58d' },
+  { id: 'school', label: 'Explore Wildcat High School: investigate the schedule', short: 'Wildcat High', position: [-0.8, 7.9, -3.3], fallback: [48, 25], color: '#dbfa70' },
+  { id: 'lab', label: 'Explore the Acorn Lab: design an experiment', short: 'Acorn Lab', position: [-8.0, 4.2, -6.3], fallback: [26, 31], color: '#b6d9ff' },
+  { id: 'court', label: 'Explore BubVille Courts: analyze a shot', short: 'The courts', position: [-2.0, 1.8, 7.0], fallback: [49, 73], color: '#ffb37c' },
+  { id: 'gym', label: 'Explore the Wildcat Training Room: plan and balance', short: 'Training room', position: [-8.1, 3.1, 7.0], fallback: [22, 72], color: '#c1b5ff' },
+  { id: 'diner', label: 'Explore Bub’s Burger Diner: check a shared meal bill', short: 'Bub’s Burger', position: [6.5, 3.4, 6.0], fallback: [76, 72], color: '#ffc889' },
+  { id: 'stadium', label: 'Explore Wildcat Field: move the chains', short: 'Wildcat Field', position: [8.2, 2.2, -4.4], fallback: [78, 42], color: '#d5ed93' },
 ];
 
 const THEMES = {
@@ -75,9 +81,17 @@ export function mountWorld(container, options = {}) {
   pins.style.cssText = 'position:absolute;inset:0;pointer-events:none;';
   const hint = document.createElement('div');
   hint.className = 'world-caption';
-  hint.textContent = 'BROOKFIELD · TRACE YOUR FRIDAY';
+  hint.textContent = 'BUBVILLE · SEVEN PLACES. YOUR OBSERVATIONS.';
   hint.style.cssText = 'position:absolute;bottom:13px;left:0;width:100%;text-align:center;font:600 12px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;color:#f1f1e8;pointer-events:none;opacity:.8;';
   root.append(backdrop, fallback, canvasHost, pins, hint);
+  const turns = document.createElement('div');
+  turns.style.cssText='position:absolute;right:12px;top:12px;display:flex;gap:5px;z-index:2;';
+  for(const [direction,label,symbol] of [[-1,'Rotate town left','←'],[1,'Rotate town right','→']]){
+    const turn=document.createElement('button');turn.type='button';turn.textContent=symbol;turn.setAttribute('aria-label',label);
+    turn.style.cssText='width:36px;height:36px;border:1px solid #ffffff55;border-radius:6px;background:#142c3acc;color:#f1f1e8;font:700 20px/1 system-ui;cursor:pointer;';
+    turn.addEventListener('click',()=>{targetAzimuth=Math.max(.27,Math.min(1.15,targetAzimuth+direction*.17));redraw();});turns.append(turn);
+  }
+  root.append(turns);
   container.append(root);
 
   const pinElements = LOCATIONS.map((location) => {
@@ -157,7 +171,16 @@ export function mountWorld(container, options = {}) {
     const rect = root.getBoundingClientRect();
     width = Math.max(1, rect.width);
     height = Math.max(1, rect.height);
-    if (!renderer || !camera) return;
+    const compact = width < 430;
+    pinElements.forEach((button) => {
+      button.style.fontSize = compact ? '12px' : '13px';
+      button.querySelector('span').style.display = width < 520 ? 'none' : '';
+      button.style.minWidth = width < 520 ? '44px' : '';
+      button.style.minHeight = width < 520 ? '44px' : '36px';
+      button.style.padding = compact ? '6px 8px' : '7px 10px';
+      button.style.justifyContent = 'center';
+    });
+    if (!renderer || !camera || root.dataset.renderer==='illustration') { placeFallbackPins(); return; }
     renderer.setSize(width, height, false);
     const aspect = width / height;
     const vertical = Math.max(20.0, 33.0 / aspect);
@@ -166,13 +189,12 @@ export function mountWorld(container, options = {}) {
     camera.top = vertical / 2;
     camera.bottom = -vertical / 2;
     camera.updateProjectionMatrix();
-    const compact = width < 430;
-    pinElements.forEach((button) => {
-      button.style.fontSize = compact ? '12px' : '13px';
-      button.style.padding = compact ? '6px 8px' : '7px 10px';
-    });
   }
 
+  function placeFallbackPins() {
+    const scale=Math.min(width/900,height/560),left=(width-900*scale)/2,top=(height-560*scale)/2;
+    pinElements.forEach((button,i)=>{button.style.left=(left+LOCATIONS[i].fallback[0]*9*scale)+'px';button.style.top=(top+LOCATIONS[i].fallback[1]*5.6*scale)+'px';});
+  }
   function onContextLost() {
     stop();
     rafCallback = null;
@@ -181,12 +203,11 @@ export function mountWorld(container, options = {}) {
     fallback.hidden = false;
     fallback.style.display = 'flex';
     root.dataset.renderer = 'illustration';
-    pinElements.forEach((button, i) => {
-      button.style.left = `${LOCATIONS[i].fallback[0]}%`;
-      button.style.top = `${LOCATIONS[i].fallback[1]}%`;
-    });
+    placeFallbackPins();
+    turns.style.display='none';
   }
 
+  resize();
   const ready = initialize();
 
   async function initialize() {
@@ -203,7 +224,7 @@ export function mountWorld(container, options = {}) {
       renderer.toneMappingExposure = 1.12;
       renderer.domElement.style.cssText = 'width:100%;height:100%;display:block;';
       renderer.domElement.setAttribute('role', 'img');
-      renderer.domElement.setAttribute('aria-label', 'A miniature American town with Ridgeway High, a yellow school bus, a diner, a football field, and your host home. Use the labeled buttons to explore.');
+      renderer.domElement.setAttribute('aria-label', 'A miniature American town with Wildcat High School, a yellow school bus, the Acorn Lab, a training room, basketball courts, a diner, Wildcat Field, and Max’s place. Use the labeled buttons to explore.');
       canvasHost.style.cursor = 'grab';
       renderer.domElement.addEventListener('webglcontextlost', onContextLost, { once: true });
       canvasHost.append(renderer.domElement);
@@ -315,7 +336,7 @@ export function mountWorld(container, options = {}) {
       for (const x of [-1.86, 0.26]) cylinder(x, 1.38, -0.67, 0.13, 2.1, cream);
       box(-0.8, 2.53, -0.6, 2.8, 0.2, 1.22, cream);
       roof(-0.8, 2.63, -0.6, 2.95, 0.6, 1.3, roofColor);
-      label('RIDGEWAY HIGH', -0.8, 3.21, -0.755, 2.4, 0.39);
+      label('WILDCAT HIGH', -0.8, 3.21, -0.755, 2.4, 0.39);
       // Tower with a real readable clock face.
       box(-0.8, 4.95, -3.5, 1.85, 3.2, 1.8, brick);
       box(-0.8, 5.0, -2.58, 1.91, 0.15, 0.15, cream);
@@ -325,6 +346,48 @@ export function mountWorld(container, options = {}) {
       const hand1 = box(-0.8, 5.84, -2.48, 0.05, 0.32, 0.025, 0x294957); hand1.rotation.z = -0.05;
       const hand2 = box(-0.97, 5.7, -2.47, 0.38, 0.05, 0.025, 0x294957); hand2.rotation.z = 0.4;
       orb(-0.8, 5.7, -2.43, 0.06, 0x294957);
+      // Acorn Lab: a glass-front workshop and Jonny’s wonderfully specific mascot.
+      box(-8.0, 1.05, -6.3, 3.65, 2.05, 2.8, 0xb5cbd3);
+      box(-8.0, 2.18, -6.3, 3.92, 0.22, 3.02, 0x416b75);
+      box(-8.0, 2.36, -6.3, 3.32, 0.13, 2.5, 0x668fa0);
+      for (const x of [-9.15, -8.25, -7.35]) box(x, 1.17, -4.87, 0.72, 1.15, 0.07, windowMaterial);
+      box(-6.62, 0.86, -4.85, 0.63, 1.55, 0.1, 0x335a69);
+      label('ACORN LAB', -8.0, 2.55, -4.8, 2.45, 0.43, '#213f4f', '#c7e2e5');
+      box(-8.0, 0.07, -3.9, 1.0, 0.12, 1.7, 0xf2dcb3);
+      const acorn = new T.Group(); acorn.position.set(-6.45, 0, -3.85); world.add(acorn);
+      orb(0, 0.65, 0, 0.38, 0xc68c57, acorn, [1, 1.35, 1]);
+      cylinder(0, 0.96, 0, 0.42, 0.18, 0x78573e, acorn);
+      cylinder(0.04, 1.17, 0, 0.055, 0.28, 0x70513a, acorn);
+      orb(0, 0.76, 0.34, 0.19, 0xdfb18c, acorn, [1, 0.8, 0.4]);
+      for (const x of [-0.12, 0.12]) { box(x, 0.16, 0, 0.13, 0.28, 0.18, 0x334e62, acorn); orb(x*.6, 0.79, 0.42, 0.036, 0x274457, acorn); }
+      box(-8.1, 1.13, -4.72, 1.0, 0.1, 0.52, 0x587279);
+      // Training room: open front glazing, a demonstration rack, and readable units.
+      box(-8.15, 0.97, 7.15, 4.25, 1.85, 2.8, 0x9b99b6);
+      box(-8.15, 1.97, 7.15, 4.52, 0.24, 3.02, 0x494f67);
+      for (const x of [-9.58, -8.63, -7.68]) box(x, 1.08, 5.71, 0.74, 1.06, 0.08, windowMaterial);
+      box(-6.65, 0.89, 5.7, 0.62, 1.53, 0.1, 0x52697b);
+      label('WILDCAT TRAINING', -8.15, 2.18, 5.68, 3.8, 0.43, '#eee8fd', '#51586d');
+      const barbell = box(-8.15, 2.58, 7.15, 2.2, 0.10, 0.10, 0xb8c1c7);
+      for (const x of [-8.9, -7.4]) { const plate=cylinder(x, 2.58, 7.15, 0.31, 0.15, 0xc7b7f5); plate.rotation.z=Math.PI/2; }
+      // Courts use local geometry, two hoops, a center circle, and clear line markings.
+      box(-2.0, 0.08, 7.2, 5.2, 0.15, 3.35, 0x4a8d86);
+      box(-2.0, 0.17, 7.2, 4.72, 0.05, 2.95, 0xca8a66);
+      for (const z of [5.75, 8.65]) box(-2.0, 0.21, z, 4.72, 0.02, 0.035, 0xf2d6b1);
+      for (const x of [-4.36, -2.0, 0.36]) box(x, 0.21, 7.2, 0.035, 0.02, 2.95, 0xf2d6b1);
+      const centerRing=new T.Mesh(geometry(new T.TorusGeometry(0.48,0.018,4,24)),mat(0xf2d6b1)); centerRing.rotation.x=Math.PI/2;centerRing.position.set(-2,0.23,7.2);world.add(centerRing);
+      for (const x of [-4.06, 0.06]) {
+        cylinder(x, 0.71, 7.2, 0.035, 1.4, 0x536e75);
+        box(x, 1.44, 7.2, 0.06, 0.55, 0.72, 0xedede3);
+        const inward=x<0?1:-1, hoop=new T.Mesh(geometry(new T.TorusGeometry(0.14,0.025,4,12)),mat(0xe5885d));hoop.rotation.x=Math.PI/2;hoop.position.set(x+inward*0.2,1.27,7.2);world.add(hoop);
+        box(x+inward*0.55, 0.22, 7.2, 1.0, 0.012, 1.2, 0xdca783);
+      }
+      orb(-1.2, 0.36, 7.1, 0.14, 0xd98b4e);
+      // The original noticeboard: blue master plus orange public handouts.
+      for (const x of [1.4, 2.65]) cylinder(x, 0.75, 1.2, 0.045, 1.5, 0x76664e);
+      box(2.02, 1.56, 1.2, 1.55, 1.25, 0.14, 0x725d46);
+      box(1.76, 1.59, 1.29, 0.56, 0.9, 0.03, 0xaed3e8);
+      box(2.41, 1.59, 1.29, 0.41, 0.9, 0.03, 0xf1b27e);
+      for (const y of [1.38,1.58,1.78]) box(1.76,y,1.315,0.37,0.028,0.01,0x4f7182);
       // Football field, stripe pattern, end zones, stands and goal posts.
       box(8.15, 0.1, -3.6, 5.55, 0.22, 8.4, 0xb78766);
       box(8.15, 0.23, -3.6, 4.82, 0.1, 7.6, 0x529878);
@@ -369,11 +432,24 @@ export function mountWorld(container, options = {}) {
       }
       // The front of this building faces the middle of town.
       box(6.3, 2.68, 6.96, 3.42, 0.75, 0.14, 0xc65a54);
-      label('SUNNY’S DINER', 6.3, 2.68, 7.04, 3.3, 0.63, '#fff1c8', '#c65a54');
+      label('BUB’S BURGER', 6.3, 2.68, 7.04, 3.3, 0.63, '#fff1c8', '#c65a54');
       for (const x of [4.8, 6.3, 7.8]) {
         box(x, 1.05, 8.31, 1.14, 0.96, 0.08, 0xffe2ad);
         box(x, 1.05, 8.36, 0.97, 0.78, 0.03, windowMaterial);
       }
+      // Enclosed diner courtyard: Graham, the red pouch, and public orange sheets.
+      box(9.85, 0.08, 6.9, 2.35, 0.12, 2.85, 0xceb99b);
+      for (let z=5.6;z<=8.25;z+=.38)box(11.03,.48,z,.08,.9,.1,0xf0dbad);
+      box(11.03,.67,6.9,.1,.09,2.85,0xf0dbad);
+      for (let x=8.8;x<=11.05;x+=.38)box(x,.48,8.3,.08,.9,.1,0xf0dbad);
+      box(9.9,.67,8.3,2.4,.09,.1,0xf0dbad);
+      const dog = new T.Group();dog.position.set(9.65,0,6.7);dog.rotation.y=-.5;world.add(dog);
+      orb(0,.43,0,.31,0xb08765,dog,[1.4,.8,.75]);orb(.4,.64,0,.22,0xc8a17b,dog);
+      orb(.54,.6,.03,.17,0xead0aa,dog,[1,.6,.8]);orb(.68,.62,.03,.05,0x354345,dog);
+      for(const x of [-.25,.25])for(const z of [-.13,.13])box(x,.2,z,.09,.35,.09,0x7a654f,dog);
+      orb(.27,.66,-.16,.13,0x765b48,dog,[.6,1.4,.55]);orb(.43,.71,.17,.028,0x273c41,dog);
+      const tail=box(-.48,.62,0,.35,.09,.1,0xa58462,dog);tail.rotation.z=-.65;
+      box(10.25,.18,6.55,.48,.28,.35,0xb14e4a);box(10.11,.12,6.1,.34,.025,.44,0xf1b27e);box(10.51,.12,6.3,.31,.025,.4,0xf0bc86);
       // Picnic table, parasol and bike rack.
       cylinder(2.2, 0.45, 6.8, 0.05, 0.9, 0x6a6355);
       cylinder(2.2, 0.85, 6.8, 0.72, 0.12, 0xf1c277);
@@ -420,13 +496,13 @@ export function mountWorld(container, options = {}) {
         }
       }
       [
-        [-11, -6.1, 1.13, 0x4f8a70, true], [-9.4, -6.7, 0.95, 0x689974, true],
-        [-6.6, -6.9, 0.85, 0xd7a365, false], [-3.8, -7.5, 0.8, 0x619b7b, true],
+        [-11.3, -7.1, 1.0, 0x4f8a70, true], [-10.7, -4.1, 0.65, 0x689974, true],
+        [-6.4, -8.1, 0.65, 0xd7a365, false], [-3.8, -7.5, 0.8, 0x619b7b, true],
         [1.8, -7.25, 0.95, 0x538d74, true], [4.4, -6.9, 0.75, 0x7aab7f, false],
         [-11.0, 1.2, 0.8, 0xe1ae6e, false], [-6.0, 0.9, 0.74, 0x579c79, false],
-        [-11.1, 6.7, 0.92, 0x5a9b7f, false], [-8.1, 7.5, 1.12, 0xdcaa6d, false],
-        [-4.3, 7.5, 0.78, 0x639b74, true], [-0.3, 7.9, 0.75, 0x74a781, false],
-        [10.2, 7.45, 0.7, 0x629a76, false], [11.2, 2.1, 0.7, 0xcda56c, false],
+        [-11.4, 7.1, 0.72, 0x5a9b7f, false], [-5.4, 8.2, 0.52, 0xdcaa6d, false],
+        [1.1, 8.2, 0.55, 0x639b74, true], [3.1, 8.4, 0.55, 0x74a781, false],
+        [11.6, 8.0, 0.65, 0x629a76, false], [11.2, 2.1, 0.7, 0xcda56c, false],
       ].forEach((args) => tree(...args));
       for (const [x, z] of [[-4.6, -0.5], [2.9, -0.5], [-9.6, 1.4], [4.9, 6.1], [-6.1, -4.6], [4.6, -7.1]]) orb(x, 0.34, z, 0.46, 0x5f9e72, world, [1.4, 0.7, 1]);
       // Original little people: no photos or external avatars.
@@ -503,7 +579,8 @@ export function mountWorld(container, options = {}) {
       fallback.hidden = false;
       fallback.style.display = 'flex';
       root.dataset.renderer = 'illustration';
-      pinElements.forEach((button, i) => { button.style.left = `${LOCATIONS[i].fallback[0]}%`; button.style.top = `${LOCATIONS[i].fallback[1]}%`; });
+      placeFallbackPins();
+      turns.style.display='none';
       options.onFallback?.(error);
       return 'illustration';
     }
@@ -533,24 +610,35 @@ export function mountWorld(container, options = {}) {
     root.remove();
   }
 
-  return { ready, dispose, setPeriod: period };
+  function setFocus(id) {
+    const selected=LOCATIONS.findIndex(location=>location.id===id);
+    pinElements.forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===selected));button.style.filter=i===selected?'brightness(1.14)':'';button.style.outline=i===selected?'2px solid #fff8df':'';button.style.outlineOffset='3px';});
+  }
+  function setVisited(ids=[]) {
+    const visited=new Set(ids);
+    pinElements.forEach((button,i)=>{const location=LOCATIONS[i],done=visited.has(location.id);button.dataset.observed=String(done);button.setAttribute('aria-label',location.label+(done?'. Observation saved.':''));button.title=location.label+(done?' · Observation saved':'');});
+  }
+  return { ready, dispose, setPeriod: period, setFocus, setVisited };
 }
 
 function campusIllustration() {
-  // Deterministic SVG fallback. Actual game controls are separate accessible buttons.
-  return `<svg viewBox="0 0 900 560" role="img" aria-label="Illustrated Brookfield, with a school, a yellow bus, a home, a diner, and a playing field" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;max-height:100%">
-  <defs><linearGradient id="ad-ground" x2="0" y2="1"><stop stop-color="#afd0a0"/><stop offset="1" stop-color="#80ab88"/></linearGradient><linearGradient id="ad-roof" x2="0" y2="1"><stop stop-color="#43676a"/><stop offset="1" stop-color="#294f56"/></linearGradient><filter id="ad-shadow"><feDropShadow dx="0" dy="15" stdDeviation="12" flood-color="#426864" flood-opacity=".18"/></filter></defs>
-  <g fill="#fff" opacity=".8"><ellipse cx="188" cy="104" rx="48" ry="15"/><ellipse cx="207" cy="93" rx="26" ry="22"/><ellipse cx="684" cy="78" rx="58" ry="16"/><ellipse cx="670" cy="63" rx="30" ry="24"/></g>
-  <g filter="url(#ad-shadow)"><path d="M95 300 410 160 819 302 505 498 95 354Z" fill="#719a7d"/><path d="m95 300 315-140 409 142-314 165Z" fill="url(#ad-ground)"/><path d="m139 327 300-141 30 12-294 146Z" fill="#e8d9b2"/><path d="m170 375 321-151 255 92-318 162Z" fill="#7b8d98"/><path d="m196 385 312-149" stroke="#ffe3a2" stroke-width="4" stroke-dasharray="13 12"/></g>
-  <g><path d="m567 263 110-53 110 41-110 63Z" fill="#c59878"/><path d="m576 261 101-45 99 37-100 54Z" fill="#64a583"/><path d="m588 264 88-39 87 31-87 46Z" fill="none" stroke="#e1eed4" stroke-width="2"/><path d="m607 249 88 34m-67-43 88 33m-66-43 87 32m-111-8 88 33" stroke="#d6e9ca" stroke-width="2"/><path d="M581 269v-37m-13 4 26-12m-26 12v-17m26 5v-17M777 255v-37m-13 3 26-12m-26 12v-17m26 5v-17" fill="none" stroke="#ffdc88" stroke-width="4"/></g>
-  <g><path d="m280 226 173-69 125 43v123l-172 74-126-51Z" fill="#d38b75"/><path d="m280 226 126 47v124l-126-51Z" fill="#e8a58e"/><path d="m406 273 172-73v123l-172 74Z" fill="#d9977e"/><path d="m269 224 183-78 139 51-184 83Z" fill="url(#ad-roof)"/><path d="m269 224 83-117 100 39Z" fill="#466e71"/><path d="m352 107 135 44 104 46-139-51Z" fill="#5d8180"/><path d="m281 317 125 50 172-73v12l-172 74-125-50Z" fill="#f7dfb2"/>
-  <g fill="#f9e4bc"><path d="m296 246 22 8v31l-22-8Zm39 15 22 8v31l-22-8Zm39 15 20 7v31l-20-8Zm-78 28 22 8v30l-22-8Zm39 15 22 8v30l-22-8Z"/><path d="m430 278 23-10v31l-23 10Zm42-18 23-10v31l-23 10Zm43-18 23-10v31l-23 10Zm-85 79 23-10v31l-23 10Zm85-36 23-10v31l-23 10Z"/></g><g fill="#8ac7cd"><path d="m300 252 14 5v20l-14-5Zm39 15 14 5v20l-14-5Zm39 15 12 4v20l-12-5Zm-78 28 14 5v20l-14-5Zm39 15 14 5v20l-14-5Z"/><path d="m434 281 15-6v22l-15 6Zm42-18 15-6v22l-15 6Zm43-18 15-6v22l-15 6Zm-85 79 15-6v22l-15 6Zm85-36 15-6v22l-15 6Z"/></g>
-  <path d="m467 316 34-15v58l-34 15Z" fill="#315b68"/><path d="m453 318 61-25 13 8-62 27Z" fill="#f9e3b4"/><path d="m459 320 5-2v48l-5 2m46-69 5-2v49l-5 2" stroke="#fce9c3" stroke-width="6"/>
-  <path d="m391 193 42-19 38 14v-83l-38-14-42 18Z" fill="#e0a083"/><path d="m433 174 38 14v-83l-38-14Z" fill="#c88b72"/><path d="m385 108 48-67 43 65-43-15Z" fill="#315b62"/><path d="m385 108 48-67v50Z" fill="#487178"/><ellipse cx="415" cy="139" rx="15" ry="20" transform="rotate(12 415 139)" fill="#ffe9b7"/><path d="M415 127v13l-10 6" stroke="#365660" stroke-width="3" fill="none"/>
-  </g>
-  <g><path d="m136 288 64-28 69 26v65l-65 32-68-31Z" fill="#efc98e"/><path d="m204 383 65-32v-65l-65 30Z" fill="#dfaf74"/><path d="m126 286 43-57 111 53-76 34Z" fill="#7e7067"/><path d="m169 229 75-30 36 83Z" fill="#625e5c"/><path d="m159 310 21 9v26l-21-9m61-15 20-9v26l-20 9" fill="#8ec9ca"/><path d="m187 332 17 7v44l-17-8" fill="#568c89"/></g>
-  <g><path d="m576 375 94-48 90 35v68l-93 52-91-38Z" fill="#e78f7d"/><path d="m667 414 93-52v68l-93 52Z" fill="#cf7668"/><path d="m568 373 103-54 100 41-103 58Z" fill="#396b70"/><path d="m576 390 91 38 93-54v-12l-93 52-91-39Z" fill="#ffe5b6"/><path d="m590 403 24 10v27l-24-10m34-13 26 11v27l-26-11m58-3 24-13v27l-24 14m34-48 23-13v27l-23 13" fill="#9fd1cb"/><path d="m600 357 65 24v29l-65-25Z" fill="#cb6256"/><text x="609" y="378" font-size="12" font-family="Arial,sans-serif" font-weight="bold" fill="#ffecbb" transform="skewY(20)">DINER</text></g>
-  <g transform="translate(250 350)"><path d="m0 0 97-42 48 17v48L49 68 0 48Z" fill="#f3b949"/><path d="m0 0 97-42 48 17-96 45Z" fill="#ffda73"/><path d="m49 20 96-45v30L49 50Z" fill="#f6c54e"/><path d="m57 22 13-6v15l-13 7m18-25 13-6v15l-13 7m18-25 13-6v15l-13 7m18-25 13-6v15l-13 7" fill="#426777"/><path d="m7 8 32 12v22L7 29Z" fill="#426777"/><ellipse cx="65" cy="56" rx="10" ry="13" fill="#34515a"/><ellipse cx="128" cy="27" rx="10" ry="13" fill="#34515a"/><ellipse cx="65" cy="56" rx="4" ry="6" fill="#b8c2b6"/><ellipse cx="128" cy="27" rx="4" ry="6" fill="#b8c2b6"/></g>
-  <g stroke="#8b7355" stroke-width="6"><path d="M165 227v-45m48 35v-64m-96 152v-55m46 181v-53m370-171v-54m233 164v-40m-45 209v-40"/></g><g fill="#639776"><circle cx="165" cy="178" r="25"/><circle cx="212" cy="150" r="29"/><circle cx="117" cy="249" r="21"/><circle cx="533" cy="150" r="25"/><circle cx="766" cy="262" r="22"/><circle cx="721" cy="423" r="24"/></g><g fill="#d6aa6d"><circle cx="163" cy="373" r="27"/><circle cx="562" cy="161" r="19"/></g>
+  // A complete lightweight map remains usable without a GPU. All controls live in HTML.
+  return `<svg viewBox="0 0 900 560" role="img" aria-label="BubVille map: Max’s place, Wildcat High School, the Acorn Lab, training room, basketball courts, Bub’s Burger Diner, and Wildcat Field." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+  <defs><linearGradient id="town-ground" x2="0" y2="1"><stop stop-color="#98b99a"/><stop offset="1" stop-color="#6a9b86"/></linearGradient><filter id="town-shadow"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#183741" flood-opacity=".25"/></filter></defs>
+  <g fill="#fff" opacity=".65"><ellipse cx="161" cy="69" rx="55" ry="16"/><ellipse cx="182" cy="58" rx="29" ry="21"/><ellipse cx="712" cy="75" rx="58" ry="17"/><ellipse cx="693" cy="63" rx="30" ry="24"/></g>
+  <rect x="50" y="112" width="800" height="418" rx="52" fill="#507768"/><rect x="50" y="101" width="800" height="418" rx="52" fill="url(#town-ground)" filter="url(#town-shadow)"/>
+  <path d="M78 366H823M297 125v366" stroke="#e4d0a6" stroke-width="45" fill="none"/><path d="M78 366H823M297 125v366" stroke="#6f818a" stroke-width="31" fill="none"/><path d="M82 366H822M297 130v361" stroke="#f2d98d" stroke-width="2" stroke-dasharray="12 14" fill="none"/>
+  <path d="M350 354h68m-68 8h68m-68 8h68m-68 8h68" stroke="#eee9cf" stroke-width="4"/>
+  <g filter="url(#town-shadow)"><rect x="347" y="182" width="204" height="124" fill="#d39179"/><rect x="337" y="169" width="224" height="25" fill="#f3d9b5"/><path d="M328 170 367 135h151l52 35z" fill="#3e6368"/><rect x="424" y="130" width="48" height="53" fill="#dfab85"/><path d="m417 132 32-41 31 41z" fill="#3e6368"/><circle cx="449" cy="151" r="14" fill="#f4e3b6"/><path d="M449 142v10l-7 5" fill="none" stroke="#355563" stroke-width="2"/><rect x="431" y="259" width="35" height="47" fill="#345c67"/>
+  ${[367,404,478,515].map(x=>`<g fill="#a5d1ce" stroke="#f2dabb" stroke-width="5"><rect x="${x}" y="209" width="24" height="28"/><rect x="${x}" y="260" width="24" height="28"/></g>`).join('')}
+  <rect x="386" y="190" width="126" height="16" fill="#e8d5ad"/><text x="449" y="202" fill="#355563" font-family="sans-serif" font-weight="700" font-size="11" text-anchor="middle">WILDCAT HIGH</text></g>
+  <g filter="url(#town-shadow)"><rect x="180" y="200" width="91" height="74" fill="#b9d0d5"/><path d="M174 192h103v16H174z" fill="#4a7b84"/><rect x="192" y="219" width="23" height="33" fill="#83b8c5"/><rect x="222" y="219" width="23" height="33" fill="#83b8c5"/><rect x="248" y="228" width="15" height="46" fill="#4e7883"/><circle cx="173" cy="269" r="14" fill="#b77f4d"/><path d="M158 261q15-18 30 0z" fill="#70563d"/><path d="M172 252v-9" stroke="#70563d" stroke-width="4"/></g>
+  <g filter="url(#town-shadow)"><rect x="90" y="303" width="112" height="78" fill="#e9c18b"/><path d="m78 307 68-49 69 49z" fill="#716760"/><rect x="139" y="335" width="25" height="46" fill="#568f8b"/><rect x="100" y="329" width="26" height="26" fill="#a6d4d3"/><rect x="175" y="329" width="18" height="26" fill="#a6d4d3"/></g>
+  <g filter="url(#town-shadow)"><rect x="622" y="241" width="176" height="106" rx="4" fill="#c0a07b"/><rect x="632" y="250" width="156" height="87" fill="#4c916b"/><rect x="632" y="250" width="17" height="87" fill="#305e62"/><rect x="771" y="250" width="17" height="87" fill="#305e62"/>${[660,680,700,720,740,760].map(x=>`<path d="M${x} 254v78" stroke="#c7dfb7" stroke-width="2"/>`).join('')}<path d="M638 281v25m-8-25h16m132 0h16m-8 0v25" stroke="#f5d184" stroke-width="4" fill="none"/></g>
+  <g filter="url(#town-shadow)"><rect x="131" y="430" width="129" height="65" fill="#a2a3bc"/><path d="M123 419h145v16H123z" fill="#505970"/><rect x="142" y="444" width="84" height="30" fill="#a8cbd3"/><rect x="234" y="444" width="17" height="51" fill="#596c80"/><path d="M172 408h54" stroke="#c3c9cd" stroke-width="5"/><path d="M181 397v22m35-22v22" stroke="#bdadef" stroke-width="10"/></g>
+  <g><rect x="350" y="426" width="204" height="75" rx="3" fill="#b27a59" stroke="#e8cfac" stroke-width="3"/><path d="M452 426v75M350 448h41v31h-41m204-31h-41v31h41" fill="none" stroke="#e8cfac" stroke-width="2"/><circle cx="452" cy="464" r="15" fill="none" stroke="#e8cfac" stroke-width="2"/><circle cx="493" cy="475" r="6" fill="#e7a66a"/><path d="M362 449v29m180-29v29" stroke="#f6e9cd" stroke-width="5"/></g>
+  <g filter="url(#town-shadow)"><rect x="624" y="421" width="137" height="75" fill="#df8e78"/><rect x="615" y="408" width="155" height="17" fill="#416b72"/><rect x="634" y="442" width="83" height="30" fill="#a4d1cb"/><rect x="728" y="440" width="21" height="56" fill="#436876"/><path d="M621 430h145v12H621z" fill="#f1dab1"/>${[625,646,667,688,709,730,751].map(x=>`<rect x="${x}" y="430" width="10" height="12" fill="#cf6b5d"/>`).join('')}<rect x="651" y="397" width="84" height="18" fill="#b9584d"/><text x="693" y="410" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#ffe5ad">BUB’S BURGER</text></g>
+  <g transform="translate(427 351)"><rect width="76" height="28" rx="5" fill="#edb94f"/><rect x="5" y="3" width="51" height="13" fill="#5b7e89"/><path d="M16 3v13m14-13v13m14-13v13" stroke="#edb94f" stroke-width="4"/><circle cx="14" cy="29" r="6" fill="#294955"/><circle cx="63" cy="29" r="6" fill="#294955"/></g>
+  ${[[104,164,21],[144,204,17],[574,128,18],[584,304,17],[811,416,20],[789,489,16],[92,468,17],[332,491,12]].map(([x,y,r])=>`<g><path d="M${x} ${y}v24" stroke="#7d634b" stroke-width="6"/><circle cx="${x}" cy="${y}" r="${r}" fill="#54856c"/><circle cx="${x-5}" cy="${y-5}" r="${r*.65}" fill="#6c9b77"/></g>`).join('')}
   </svg>`;
 }

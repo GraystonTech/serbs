@@ -27,7 +27,6 @@ VOICE_RECIPES = {
     'Matt': {'am_fenrir': 1.0},
     'Garrett': {'am_michael': 0.7, 'am_fenrir': 0.3},
     'Jonny': {'am_puck': 0.65, 'am_fenrir': 0.35},
-    'Graham': {'am_fenrir': 0.65, 'am_michael': 0.35},
 }
 
 def normalized(value):
@@ -60,11 +59,12 @@ def main():
         raise SystemExit('Keep the WAV cache outside the source repository.')
     if args.model_dir.resolve().is_relative_to(project):
         raise SystemExit('Keep the model weights outside the source repository.')
-    source_script = """const s = await import(process.argv[1]); console.log(JSON.stringify({scenes:s.SCENES, variants:s.CLUB_VARIANTS, words:s.GLOSSARY || s.WORDS}));"""
+    source_script = """const s = await import(process.argv[1]); const words=[...new Map([...(s.GLOSSARY||s.WORDS||[]),...s.SCENES.map(x=>x.word)].filter(Boolean).map(x=>[x.term,x])).values()]; console.log(JSON.stringify({scenes:s.SCENES, variants:s.CLUB_VARIANTS||{}, words}));"""
     source = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', source_script, (project / 'src/story.js').as_uri()], text=True))
     scenes = list(source['scenes'])
-    base = next(item for item in scenes if item['id'] == 'afterschool')
+    base = next((item for item in scenes if item['id'] == 'afterschool'), None)
     for name, variant in source['variants'].items():
+        if base is None: raise SystemExit('Variants require an afterschool base scene.')
         effective = {**base, **variant}
         effective['narrationKey'] = variant.get('narrationKey') or {'sports':'club-sport','art':'club-art','games':'club-games'}[name]
         scenes.append(effective)
@@ -75,20 +75,24 @@ def main():
         key = scene.get('narrationKey') or scene['id']
         if key in used_keys: raise SystemExit(f'Duplicate narration key: {key}')
         used_keys.add(key)
-        speaker = scene['character']['name']
+        character = scene.get('character') or {'name': 'Narrator', 'line': scene.get('subtitle', '')}
+        # Graham is Matt's dog. His actions are described, never performed as a
+        # talking human. Other descriptive/non-cast lines use the narrator too.
+        speaker = 'Narrator' if character['name'] == 'Graham' else character['name']
         if speaker not in VOICE_RECIPES: raise SystemExit(f'Unexpected cast member {speaker!r}. Wait for the frozen cast rewrite.')
         description = sentence(scene['title']) + ' ' + normalized(scene['description'])
-        dialogue = normalized(scene['character']['line'])
-        option_labels = ['Option one', 'Option two', 'Option three']
-        choices = 'What do you do? ' + ' '.join(f"{option_labels[i]}. {sentence(choice['label'])}" for i, choice in enumerate(scene['choices']))
+        dialogue = normalized(character['line'])
+        option_labels = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight']
+        choices = 'What do you do? ' + ' '.join(f"Option {option_labels[i] if i < len(option_labels) else i+1}. {sentence(choice['label'])} {sentence(choice['requiresHint']) if choice.get('requires') and choice.get('requiresHint') else ''}" for i, choice in enumerate(scene.get('choices', [])))
+        if not scene.get('choices'): choices = 'This is one version of your Friday. Open your route to explore another possibility.'
         whole_scene = [('Narrator', description), (speaker, dialogue)]
         if scene.get('chat'):
             whole_scene.append(('Narrator', 'You check the group chat. Here are the latest messages.'))
             for message in scene['chat']:
                 name = message['name']
-                if name not in VOICE_RECIPES and name != 'You':
+                if name not in VOICE_RECIPES and name not in ['You', 'Graham']:
                     raise SystemExit(f'Unexpected chat speaker: {name!r}')
-                whole_scene.append(('Narrator', f'A message from {name}.'))
+                whole_scene.append(('Narrator', f'A message from {name}.' if name != 'Graham' else 'An update about Graham.'))
                 whole_scene.append((name if name in VOICE_RECIPES else 'Narrator', normalized(message['text'])))
         whole_scene.append(('Narrator', choices))
         parts = {
@@ -100,8 +104,8 @@ def main():
         for kind, segments in parts.items():
             tasks.append({'key': key, 'kind': kind, 'segments': segments})
         if not args.skip_replies:
-            for choice in scene['choices']:
-                tasks.append({'key': key, 'kind': 'reply', 'choice': choice['id'], 'segments': [(speaker, normalized(choice['reply']))]})
+            for choice in scene.get('choices', []):
+                tasks.append({'key': key, 'kind': 'reply', 'choice': choice['id'], 'segments': [('Narrator', normalized(choice['reply']))]})
     for word in source['words']:
         term = unicodedata.normalize('NFKC', word['term']).replace('’', "'").replace('‘', "'").strip().lower()
         spoken = sentence(word['term']) + ' ' + sentence(word['meaning']) + ' For example. ' + sentence(word['example'])
@@ -191,7 +195,7 @@ def main():
         'version': 1, 'generated_at': dt.datetime.now(dt.timezone.utc).isoformat(),
         'source_sha256': source_fingerprint, 'generator': generator,
         'voices': VOICE_RECIPES, 'synthetic_voices': True, 'voice_cloning': False,
-        'scene_contents': ['title', 'description', 'character.line', 'group chat names and messages', 'all three choice labels'],
+        'scene_contents': ['title', 'description', 'character.line', 'group chat names and messages', 'choice labels and prerequisite hints'],
         **lookup, 'clips': audio_stats,
         'summary': {**counts, 'total_clips': len(tasks), 'total_seconds': round(sum(item['seconds'] for item in audio_stats), 3), 'total_bytes': sum(item['bytes'] for item in audio_stats)},
     }

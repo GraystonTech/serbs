@@ -4,6 +4,7 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } fro
 mkdirSync('dist/vendor', {recursive:true});
 await build({entryPoints:['src/app.js'],bundle:true,format:'esm',target:['es2022'],outfile:'dist/app.js',external:['./world.js'],minify:true,legalComments:'eof',sourcemap:false});
 copyFileSync('src/styles.css','dist/styles.css');
+for (const name of ['v3-visuals.css','adventure.css','missions.css','town.css']) copyFileSync('src/'+name,'dist/'+name);
 copyFileSync('src/index.html','dist/index.html');
 copyFileSync('src/world.js','dist/world.js');
 for(const name of ['three.module.js','three.core.js']) copyFileSync('node_modules/three/build/'+name,'dist/vendor/'+name);
