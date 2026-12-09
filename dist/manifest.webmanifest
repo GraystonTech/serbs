@@ -1,1 +1,17 @@
-{"name":"American Day","short_name":"American Day","start_url":"/","display":"standalone","background_color":"#f5f7f8","theme_color":"#173c3c","icons":[{"src":"/assets/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "American Day",
+  "short_name": "American Day",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101113",
+  "theme_color": "#101113",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "description": "24 hours. Five new friends. One unfinished plan. An interactive English story."
+}

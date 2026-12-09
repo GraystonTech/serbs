@@ -178,7 +178,7 @@ test('saved phrases survive reload for every branch, with duplicates and unknown
 
 test('corrupted persisted values produce bounded integer counters and safe defaults', () => {
   const raw = {
-    version: 1, started: 'yes', completed: true, scene: Infinity,
+    version: 2, started: 'yes', completed: true, scene: Infinity,
     player: { name: '  ' + 'X'.repeat(80), avatar: 3.9, level: 'expert', mode: 'network' },
     answers: { 0: { choiceId: SCENES[0].choices[0].id, quiz: 0.5 }, 99: { choiceId: 'x', quiz: 1 } },
     arcade: { matchBest: 999, hoopsBest: -1, locker: 'true', budget: 1 },
@@ -197,7 +197,7 @@ test('corrupted persisted values produce bounded integer counters and safe defau
   assert.deepEqual(restored.arcade, { matchBest: 6, hoopsBest: 0, locker: false, budget: false });
   assert.deepEqual(restored.host.teams.map(team => team.score), [9999, 7, 0]);
   assert.equal(restored.host.duration, 15);
-  assert.deepEqual(restored.settings, { sound: false, serbian: true });
+  assert.deepEqual(restored.settings, { sound: false, serbian: true, autoplay: false, voiceRate: 1 });
   assert.ok(Object.values(getProgress(restored, SCENES).stats).every(value => Number.isInteger(value) && value >= 0 && value <= 100));
   assert.equal(getProgress(restored, SCENES).xp, 120);
   for (const value of [NaN, Infinity, -Infinity, '5', true, [], {}]) {
@@ -221,7 +221,7 @@ test('all rewards remain finite and capped at the published arcade limits', () =
 });
 
 test('unknown versions reset cleanly and new sessions do not share mutable progress', () => {
-  for (const raw of [null, [], 'saved', 42, { version: 2, completed: true }, { version: '1' }]) {
+  for (const raw of [null, [], 'saved', 42, { version: 9, completed: true }, { version: '1' }]) {
     assert.deepEqual(normalizeState(raw, SCENES, GLOSSARY), newState());
   }
   const first = newState();
@@ -245,4 +245,40 @@ test('the project contains no GitHub Actions workflow files', () => {
   };
   if (existsSync(workflows)) walk(workflows);
   assert.deepEqual(files, [], 'This side project must not create GitHub Actions workflows.');
+});
+
+
+test('edition 1 keeps preferences but cannot award choices from the rewritten story', () => {
+  const old = playTo(11, 'art', true);
+  old.version = 1;
+  old.completed = true;
+  old.player.name = 'Max';
+  old.settings = { sound: true, serbian: true };
+  old.arcade.hoopsBest = 3;
+  const restored = reload(old);
+  assert.equal(restored.version, 2);
+  assert.equal(restored.started, false);
+  assert.equal(restored.completed, false);
+  assert.equal(restored.scene, 0);
+  assert.deepEqual(restored.answers, {});
+  assert.equal(restored.player.name, 'Max');
+  assert.equal(restored.arcade.hoopsBest, 3);
+  assert.deepEqual(restored.settings, { sound: true, serbian: true, autoplay: false, voiceRate: 1 });
+});
+
+test('autoplay remains opt-in and narration speed persists within supported values', () => {
+  const state = newState();
+  assert.equal(state.settings.autoplay, false);
+  state.settings.autoplay = true;
+  for (const rate of [0.85, 1, 1.15]) {
+    state.settings.voiceRate = rate;
+    assert.equal(reload(state).settings.voiceRate, rate);
+    assert.equal(reload(state).settings.autoplay, true);
+  }
+  for (const invalid of [NaN, Infinity, -1, 99, '0.85', null]) {
+    state.settings.voiceRate = invalid;
+    assert.equal(reload(state).settings.voiceRate, 1);
+  }
+  state.settings.autoplay = 'true';
+  assert.equal(reload(state).settings.autoplay, false);
 });

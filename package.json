@@ -1,12 +1,12 @@
 {
   "name": "american-day",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "An interactive American school-day English adventure for Serbian students",
+  "description": "An interactive teen story with recorded male narration and real-life English",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs && node scripts/narration-check.mjs && node scripts/offline-check.mjs"
   },
   "dependencies": {
     "three": "0.187.0",

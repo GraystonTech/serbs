@@ -19,5 +19,45 @@ files.sort();
 const digest=createHash('sha256');
 for(const file of files){digest.update(file);digest.update(readFileSync('dist'+file));}
 const version=digest.digest('hex').slice(0,16);
-writeFileSync('dist/sw.js',`const CACHE='american-day-${version}';const FILES=${JSON.stringify(files)};self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('american-day-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==='navigate'?caches.match('/index.html'):Response.error()))))});`);
+writeFileSync('dist/sw.js', `const CACHE='american-day-${version}';
+const FILES=${JSON.stringify(files)};
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('american-day-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+async function audioResponse(request,cache){
+ const stored=await cache.match(request.url);
+ if(!stored)return null;
+ const range=request.headers.get('range');
+ if(!range)return stored;
+ const match=/^bytes=(\\d*)-(\\d*)$/.exec(range);
+ if(!match||(!match[1]&&!match[2]))return null;
+ const bytes=await stored.arrayBuffer(),size=bytes.byteLength;
+ let start=match[1]?Number(match[1]):Math.max(0,size-Number(match[2]));
+ let end=match[1]&&match[2]?Number(match[2]):size-1;
+ if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>=size||start>end)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+ end=Math.min(end,size-1);
+ const headers=new Headers(stored.headers);
+ headers.set('Content-Range','bytes '+start+'-'+end+'/'+size);
+ headers.set('Content-Length',String(end-start+1));
+ headers.set('Accept-Ranges','bytes');
+ headers.delete('Content-Encoding');
+ return new Response(bytes.slice(start,end+1),{status:206,headers});
+}
+self.addEventListener('fetch',event=>{
+ const request=event.request,url=new URL(request.url);
+ if(request.method!=='GET'||url.origin!==self.location.origin)return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE);
+  if(url.pathname.startsWith('/audio/')&&url.pathname.endsWith('.mp3')){
+   const audio=await audioResponse(request,cache);if(audio)return audio;
+  }
+  try{
+   const response=await fetch(request);
+   if(response.status===200&&!request.headers.has('range'))event.waitUntil(cache.put(request,response.clone()).catch(()=>{}));
+   return response;
+  }catch{
+   return await cache.match(request)||(request.mode==='navigate'?await cache.match('/index.html'):null)||Response.error();
+  }
+ })());
+});
+`);
 console.log('Built American Day static experience: '+files.length+' files, local assets and offline cache.');

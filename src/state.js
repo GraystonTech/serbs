@@ -3,7 +3,7 @@ import { CLUB_VARIANTS, getSceneVariant } from './story.js';
 export const STORAGE_KEY = 'american-day-v1';
 
 export const newState = () => ({
-  version: 1,
+  version: 2,
   started: false,
   completed: false,
   scene: 0,
@@ -11,9 +11,9 @@ export const newState = () => ({
   answers: {},
   savedWords: [],
   arcade: { matchBest: 0, hoopsBest: 0, locker: false, budget: false },
-  settings: { sound: false, serbian: false },
+  settings: { sound: false, serbian: false, autoplay: false, voiceRate: 1 },
   host: {
-    teams: [{ id: 'a', name: 'Sunrise Squad', score: 0 }, { id: 'b', name: 'Night Owls', score: 0 }],
+    teams: [{ id: 'a', name: 'Day Shift', score: 0 }, { id: 'b', name: 'Night Shift', score: 0 }],
     duration: 60,
   },
 });
@@ -60,14 +60,16 @@ function validatedPath(rawAnswers, scenes) {
 
 export function normalizeState(raw, scenes = [], glossary = []) {
   const next = newState();
-  if (!isRecord(raw) || raw.version !== 1) return next;
+  if (!isRecord(raw) || ![1, 2].includes(raw.version)) return next;
 
-  const { entries } = validatedPath(raw.answers, scenes);
+  // Edition 2 tells a different story. Keep preferences and arcade records, but
+  // never reinterpret choices made in the previous script as new choices.
+  const { entries } = validatedPath(raw.version === 2 ? raw.answers : {}, scenes);
   for (const { index, answer } of entries) next.answers[index] = answer;
   const unlocked = Math.max(0, Math.min(entries.length, scenes.length - 1));
-  next.started = raw.started === true || entries.length > 0;
-  next.scene = boundedInteger(raw.scene, 0, unlocked, unlocked);
-  next.completed = raw.completed === true && scenes.length > 0 && entries.length === scenes.length;
+  next.started = raw.version === 2 && (raw.started === true || entries.length > 0);
+  next.scene = raw.version === 2 ? boundedInteger(raw.scene, 0, unlocked, unlocked) : 0;
+  next.completed = raw.version === 2 && raw.completed === true && scenes.length > 0 && entries.length === scenes.length;
 
   next.player.name = typeof raw.player?.name === 'string'
     ? raw.player.name.trim().slice(0, 24) || 'Explorer'
@@ -85,7 +87,12 @@ export function normalizeState(raw, scenes = [], glossary = []) {
     .filter(term => typeof term === 'string' && knownWords.has(term)))];
 
   next.arcade = normalizedArcade(raw.arcade);
-  next.settings = { sound: raw.settings?.sound === true, serbian: raw.settings?.serbian === true };
+  next.settings = {
+    sound: raw.settings?.sound === true,
+    serbian: raw.settings?.serbian === true,
+    autoplay: raw.settings?.autoplay === true,
+    voiceRate: [0.85, 1, 1.15].includes(raw.settings?.voiceRate) ? raw.settings.voiceRate : 1,
+  };
   if (Array.isArray(raw.host?.teams)) {
     next.host.teams = raw.host.teams.filter(team => isRecord(team) && typeof team.name === 'string')
       .slice(0, 6)

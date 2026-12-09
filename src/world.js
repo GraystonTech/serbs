@@ -12,16 +12,16 @@ const PIN_ICONS = {
 };
 
 const LOCATIONS = [
-  { id: 'home', label: 'Your host home', short: 'Home', position: [-8.5, 3.1, -0.7], fallback: [17, 52], color: '#f5a664' },
-  { id: 'school', label: 'Explore Ridgeway High', short: 'Ridgeway High', position: [-0.8, 7.5, -3.3], fallback: [48, 29], color: '#ffe58c' },
-  { id: 'diner', label: 'Visit the diner', short: 'The diner', position: [6.5, 2.8, 6.0], fallback: [73, 68], color: '#ff947e' },
-  { id: 'stadium', label: 'Discover game night', short: 'Game night', position: [8.2, 2.2, -4.4], fallback: [78, 42], color: '#9de0b9' },
+  { id: 'home', label: 'Your host home', short: 'Home', position: [-8.5, 3.1, -0.7], fallback: [17, 52], color: '#ffae70' },
+  { id: 'school', label: 'Explore Ridgeway High', short: 'Ridgeway High', position: [-0.8, 7.5, -3.3], fallback: [48, 29], color: '#dbfa70' },
+  { id: 'diner', label: 'Visit the diner', short: 'The diner', position: [6.5, 2.8, 6.0], fallback: [73, 68], color: '#ff8969' },
+  { id: 'stadium', label: 'Discover game night', short: 'Game night', position: [8.2, 2.2, -4.4], fallback: [78, 42], color: '#a8b8ff' },
 ];
 
 const THEMES = {
-  morning: { sky: '#d9f0eb', bottom: '#f1f5dd', sun: 0xffe7bd, ambient: 0xd0f0f0, power: 3.3, ambientPower: 2.25, windows: 0x9ed7d8 },
-  afternoon: { sky: '#d4eceb', bottom: '#ecf0d0', sun: 0xffead5, ambient: 0xbde1ee, power: 3.6, ambientPower: 2.15, windows: 0x90c8d1 },
-  evening: { sky: '#243b5f', bottom: '#996d87', sun: 0xffbd86, ambient: 0x7d92cb, power: 2.1, ambientPower: 2.1, windows: 0xffde8a },
+  morning: { sky: '#374b52', bottom: '#798074', sun: 0xffe7bd, ambient: 0xd0f0f0, power: 3.3, ambientPower: 2.25, windows: 0x9ed7d8 },
+  afternoon: { sky: '#49626c', bottom: '#97a083', sun: 0xffead5, ambient: 0xbde1ee, power: 3.6, ambientPower: 2.15, windows: 0x90c8d1 },
+  evening: { sky: '#111524', bottom: '#59455b', sun: 0xffbd86, ambient: 0x7d92cb, power: 2.1, ambientPower: 2.1, windows: 0xffde8a },
 };
 
 /**
@@ -75,8 +75,8 @@ export function mountWorld(container, options = {}) {
   pins.style.cssText = 'position:absolute;inset:0;pointer-events:none;';
   const hint = document.createElement('div');
   hint.className = 'world-caption';
-  hint.textContent = 'BROOKFIELD · YOUR WORLD FOR A DAY';
-  hint.style.cssText = 'position:absolute;bottom:13px;left:0;width:100%;text-align:center;font:600 12px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;color:#294d55;pointer-events:none;opacity:.65;';
+  hint.textContent = 'BROOKFIELD · TRACE YOUR FRIDAY';
+  hint.style.cssText = 'position:absolute;bottom:13px;left:0;width:100%;text-align:center;font:600 12px/1.4 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;color:#f1f1e8;pointer-events:none;opacity:.8;';
   root.append(backdrop, fallback, canvasHost, pins, hint);
   container.append(root);
 
@@ -86,7 +86,7 @@ export function mountWorld(container, options = {}) {
     button.className = `world-hotspot world-hotspot-${location.id}`;
     button.setAttribute('aria-label', location.label);
     button.title = location.label;
-    button.style.cssText = `position:absolute;left:${location.fallback[0]}%;top:${location.fallback[1]}%;transform:translate(-50%,-100%);display:flex;align-items:center;gap:5px;min-height:32px;padding:7px 10px;border:1px solid rgba(255,255,255,.8);border-radius:50px;background:${location.color};color:#16343e;box-shadow:0 4px 12px #14343e22;font:700 13px/1.1 ui-sans-serif,system-ui,sans-serif;white-space:nowrap;cursor:pointer;pointer-events:auto;transition:box-shadow 160ms,filter 160ms;`;
+    button.style.cssText = `position:absolute;left:${location.fallback[0]}%;top:${location.fallback[1]}%;transform:translate(-50%,-100%);display:flex;align-items:center;gap:5px;min-height:32px;padding:7px 10px;border:1px solid rgba(255,255,255,.8);border-radius:6px;background:${location.color};color:#16343e;box-shadow:0 4px 12px #14343e22;font:700 13px/1.1 ui-sans-serif,system-ui,sans-serif;white-space:nowrap;cursor:pointer;pointer-events:auto;transition:box-shadow 160ms,filter 160ms;`;
     button.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PIN_ICONS[location.id]}</svg><span>${location.short}</span>`;
     button.addEventListener('click', () => options.onSelect?.(location.id));
     button.addEventListener('focus', () => { button.style.boxShadow = '0 0 0 3px white,0 0 0 5px #16343e'; });
@@ -100,7 +100,7 @@ export function mountWorld(container, options = {}) {
     currentPeriod = value;
     const theme = THEMES[value];
     backdrop.style.background = `radial-gradient(ellipse at 72% 10%, ${value === 'evening' ? '#efb89466' : '#fff8ddbb'} 0, transparent 45%),linear-gradient(180deg,${theme.sky},${theme.bottom})`;
-    hint.style.color = value === 'evening' ? '#f7f1e4' : '#294d55';
+    hint.style.color = '#f1f1e8';
     if (sun) { sun.color.setHex(theme.sun); sun.intensity = theme.power; }
     if (hemisphere) { hemisphere.color.setHex(theme.ambient); hemisphere.intensity = theme.ambientPower; }
     if (windowMaterial) { windowMaterial.color.setHex(theme.windows); windowMaterial.emissive.setHex(value === 'evening' ? 0xffaa40 : 0x000000); windowMaterial.emissiveIntensity = value === 'evening' ? 0.6 : 0; }
